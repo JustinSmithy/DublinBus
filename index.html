@@ -2981,6 +2981,365 @@ html[data-layout="new"] .more-menu button:hover,html[data-layout="new"] .more-me
   html[data-layout="dash"] .pf-header .prof-hero-name{ overflow-wrap:anywhere; min-width:0; }
   html[data-layout="dash"] .pf-main{ grid-template-columns:minmax(0,1fr); }
   html[data-layout="dash"] .pf-sections{ width:100%; }
+
+  /* =====================================================================
+     MOBILE BUG-FIX PATCH — Layout 3 only. Desktop (>= 700px) is untouched except the
+     "On break" state colours, which only appear while a scheduled break is in progress.
+     ===================================================================== */
+  html[data-layout="dash"] .ring-side{ display:none; }
+  html[data-layout="dash"] .is-live.is-break .df-pill{ color:#FFD25A; background:rgba(255,200,40,.14); border-color:rgba(255,200,40,.45); }
+  html[data-layout="dash"] .is-live.is-break .df-pill i{ background:#FFC72C; animation:none; box-shadow:none; }
+  html[data-layout="dash"] .is-live.is-break .df-head::after{ background:linear-gradient(90deg,#FFC72C,color-mix(in srgb,#FFC72C 30%,var(--good))); }
+  html[data-layout="dash"] .board-status.on-duty.on-break{ color:#FFD25A; background:color-mix(in srgb,#FFC72C 14%,var(--paper-raised)); border-color:color-mix(in srgb,#FFC72C 45%,transparent); animation:none; }
+  html[data-layout="dash"] .dash-side-status.is-live .ss-top{ color:#5CF0B0; }
+
+  @media (max-width:699px){
+    html[data-layout="dash"]{ --dash-nav-h:62px; }
+
+    /* safe areas: header grows by the notch/status-bar height instead of squeezing its content, and stays opaque behind the clock */
+    html[data-layout="dash"] .board-bar{ min-height:calc(var(--dash-head-h) + env(safe-area-inset-top,0px)); box-sizing:border-box; background:color-mix(in srgb, var(--paper) 95%, transparent); gap:10px; }
+    html[data-layout="dash"] .board-left{ flex:1 1 0; min-width:0; gap:10px; }
+    html[data-layout="dash"] .board-left > div{ min-width:0; }
+    html[data-layout="dash"] .board-title{ font-size:15px; overflow:hidden; text-overflow:ellipsis; }
+    html[data-layout="dash"] .board-sub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    html[data-layout="dash"] .board-status{ flex:none; font-size:11.5px; padding:7px 12px; white-space:nowrap; letter-spacing:.04em; }
+
+    /* bottom navigation: fixed, predictable height; page content always clears it */
+    /* root cause of "content behind the status bar": the shared stylesheet pins body to height:100%, so the sticky header only
+       stays stuck inside one screen-height and then scrolls away. Letting body grow with its content keeps the header (and its
+       safe-area padding) in place for the whole page. */
+    html[data-layout="dash"] body{ height:auto; min-height:100vh; min-height:100dvh; padding-bottom:calc(var(--dash-nav-h) + 24px + env(safe-area-inset-bottom,0px)); }
+    html[data-layout="dash"] .bottom-nav{ box-sizing:border-box; height:calc(var(--dash-nav-h) + env(safe-area-inset-bottom,0px)); padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px)); gap:2px; }
+    html[data-layout="dash"] .nav-btn{ font-size:10.5px; line-height:1.15; letter-spacing:0; min-height:0; padding:3px 1px; gap:3px; overflow:hidden; }
+    html[data-layout="dash"] .nav-btn > span:not(.nav-icon){ display:block; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
+    html[data-layout="dash"] .nav-btn .nav-icon svg{ width:22px; height:22px; }
+
+    /* duty card header: duty number + login on one row, status pill on its own row — nothing can overlap */
+    html[data-layout="dash"] .df-head{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 10px; padding:12px 14px; min-height:0; }
+    html[data-layout="dash"] .df-head .df-duty{ grid-column:1; grid-row:1; min-width:0; gap:4px 10px; flex-wrap:wrap; align-items:center; }
+    html[data-layout="dash"] .df-head .df-icon{ grid-column:2; grid-row:1; }
+    html[data-layout="dash"] .df-head .df-spacer{ display:none; }
+    html[data-layout="dash"] .df-head .df-pill{ grid-column:1 / -1; grid-row:2; justify-self:start; padding:5px 12px; font-size:11.5px; letter-spacing:.08em; gap:7px; }
+    html[data-layout="dash"] .df-head .notice-badge{ grid-column:1 / -1; grid-row:3; justify-self:start; }
+    html[data-layout="dash"] .df-duty .df-num{ font-size:38px; }
+    html[data-layout="dash"] .df-duty .df-label{ align-self:center; margin-bottom:0; }
+    html[data-layout="dash"] .df-login{ font-size:12.5px; padding:3px 10px; white-space:nowrap; }
+
+    /* cockpit: destination board full width; ring + caption share one compact row (no dead space) */
+    html[data-layout="dash"] .df-body{ padding:14px 14px 16px; gap:12px; }
+    html[data-layout="dash"] .df-cockpit{ grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:center; }
+    html[data-layout="dash"] .df-cockpit > .df-blind{ grid-column:1 / -1; }
+    html[data-layout="dash"] .blind-route{ min-width:80px; padding:10px 14px 8px; }
+    html[data-layout="dash"] .blind-route b{ font-size:46px; }
+    html[data-layout="dash"] .blind-dest{ padding:10px 14px; }
+    html[data-layout="dash"] .blind-dest strong{ font-size:clamp(20px, 6.2vw, 26px); }
+    html[data-layout="dash"] .df-ring{ width:86px; height:86px; }
+    html[data-layout="dash"] .df-ring .ring-track, html[data-layout="dash"] .df-ring .ring-arc{ stroke-width:11; }
+    html[data-layout="dash"] .ring-in{ width:86px; }
+    html[data-layout="dash"] .ring-in b{ font-size:14px; letter-spacing:-.04em; }
+    html[data-layout="dash"] .ring-in span, html[data-layout="dash"] .ring-in small{ display:none; }
+    html[data-layout="dash"] .ring-side{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+    html[data-layout="dash"] .rs-k{ font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--text-secondary); }
+    html[data-layout="dash"] .rs-v{ font-size:14px; line-height:1.3; color:var(--text); overflow-wrap:anywhere; }
+    html[data-layout="dash"] .rs-v time{ font-family:var(--font-mono); font-weight:700; }
+    html[data-layout="dash"] .rs-s{ font-size:12.5px; font-family:var(--font-mono); font-weight:700; color:var(--good); }
+    html[data-layout="dash"] .df-day{ grid-column:1 / -1; width:auto; height:auto; flex-direction:row; justify-content:flex-start; gap:10px; padding:8px 16px; border-radius:16px; }
+    html[data-layout="dash"] .df-day b{ font-size:30px; }
+    html[data-layout="dash"] .df-sched{ font-size:12px; line-height:1.4; }
+    html[data-layout="dash"] .dp-h{ letter-spacing:.06em; }
+
+    /* welcome banner: full-width copy and tighter spacing so the duty card is reachable without scrolling past a poster */
+    html[data-layout="dash"] .dh-copy{ width:100%; }
+    html[data-layout="dash"] .dash-hero{ padding:18px 16px; }
+    html[data-layout="dash"] .dh-eyebrow{ font-size:12px; letter-spacing:.14em; gap:8px; white-space:nowrap; }
+    html[data-layout="dash"] .dh-eyebrow::before{ width:20px; }
+    html[data-layout="dash"] .dh-title{ font-size:30px; margin:8px 0 6px; }
+    html[data-layout="dash"] .dh-line{ font-size:15px; margin:0 0 14px; }
+    html[data-layout="dash"] .dh-chips{ gap:8px; }
+    html[data-layout="dash"] .dh-chip{ padding:9px 12px; gap:10px; }
+    html[data-layout="dash"] .dh-chip-ico{ width:32px; height:32px; }
+    html[data-layout="dash"] .jt .tb-time{ white-space:nowrap; font-size:15px; }
+  }
+  @media (max-width:359px){
+    html[data-layout="dash"] .board-badge{ display:none; }
+    html[data-layout="dash"] .bottom-nav{ padding-left:2px; padding-right:2px; gap:0; }
+    html[data-layout="dash"] .nav-btn{ font-size:10px; }
+    html[data-layout="dash"] .df-duty .df-num{ font-size:34px; }
+    html[data-layout="dash"] .blind-route b{ font-size:40px; }
+  }
+
+
+  /* =====================================================================
+     DRIVER ANALYTICS — Layout 3 only (Phase 4)
+     ===================================================================== */
+  html[data-layout="dash"] .prof-pane[data-pane="stats"] > :not(#nsAnalytics){ display:none !important; }
+  html:not([data-layout="dash"]) #nsAnalytics{ display:none; }
+  #nsAnalytics{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .nsa-top{ display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; justify-content:space-between; }
+  .nsa-seg{ display:inline-flex; gap:2px; padding:4px; border-radius:14px; background:var(--dash-well); border:1px solid var(--dash-edge-soft); max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .nsa-seg::-webkit-scrollbar{ display:none; }
+  .nsa-seg button{ appearance:none; border:0; background:transparent; color:var(--text-secondary); font:600 13.5px var(--font-body); padding:8px 15px; border-radius:10px; cursor:pointer; white-space:nowrap; min-height:36px; }
+  .nsa-seg button:hover{ color:var(--text); }
+  .nsa-seg button.on{ background:var(--amber); color:#11182B; box-shadow:0 2px 10px -2px var(--dash-glow-a); }
+  .nsa-nav{ display:inline-flex; align-items:center; gap:6px; }
+  .nsa-nav button{ appearance:none; cursor:pointer; min-width:40px; min-height:40px; border-radius:12px; border:1px solid var(--dash-edge); background:var(--dash-surf-1); color:var(--text); font:600 18px var(--font-body); }
+  .nsa-nav button.lbl{ font:700 14px var(--font-body); padding:0 16px; min-width:0; }
+  .nsa-nav button:disabled{ opacity:.35; cursor:default; }
+  .nsa-nav.static .lbl{ font:700 14px var(--font-body); color:var(--text); padding:0 4px; }
+  .nsa-custom{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:13px; color:var(--text-secondary); }
+  .nsa-custom input{ font:600 14px var(--font-body); color:var(--text); background:var(--dash-surf-1); border:1px solid var(--dash-edge); border-radius:10px; padding:8px 10px; min-height:40px; color-scheme:light dark; }
+  .nsa-hint{ font-size:12.5px; }
+  .nsa-q{ display:flex; flex-direction:column; gap:6px; }
+  .nsa-q span{ font-size:13px; line-height:1.4; padding:8px 12px; border-radius:10px; border:1px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text-secondary); }
+  .nsa-q span.warn{ border-color:color-mix(in srgb,var(--amber) 55%,transparent); color:var(--text); background:color-mix(in srgb,var(--amber) 9%,var(--dash-surf-2)); }
+  .nsa-q b{ color:var(--text); }
+  .nsa-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+  .nsa-kpi{ background:var(--dash-surf-1); border:1px solid var(--dash-edge); border-radius:var(--dash-r-md); padding:14px 16px; display:flex; flex-direction:column; gap:4px; box-shadow:var(--dash-card-shadow); min-width:0; overflow:hidden; }
+  .nsa-kpi .k{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font:700 11px var(--font-body); letter-spacing:.1em; text-transform:uppercase; color:var(--text-secondary); }
+  .nsa-kpi b{ font:700 26px var(--font-mono); color:var(--text); letter-spacing:-.02em; line-height:1.15; overflow-wrap:anywhere; }
+  .nsa-kpi.hero b{ color:var(--amber); }
+  .nsa-kpi small{ font-size:12.5px; line-height:1.35; color:var(--text-secondary); }
+  .nsa-tag{ font:700 9.5px var(--font-body); letter-spacing:.08em; text-transform:uppercase; padding:3px 7px; border-radius:999px; border:1px solid var(--dash-edge); white-space:nowrap; text-transform:uppercase; }
+  .nsa-tag.est{ color:var(--amber); border-color:color-mix(in srgb,var(--amber) 50%,transparent); }
+  .nsa-tag.proj{ color:var(--depot-blue); border-color:color-mix(in srgb,var(--depot-blue) 50%,transparent); }
+  .nsa-tag.act{ color:var(--good); border-color:color-mix(in srgb,var(--good) 50%,transparent); }
+  .nsa-tag.rec{ color:var(--text-secondary); }
+  .nsa-cols2{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .nsa-cols3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  @media (max-width:1399px){ .nsa-cols3{ grid-template-columns:repeat(2,minmax(0,1fr)); } .nsa-cols3 > :nth-child(3):last-child{ grid-column:1 / -1; } }
+  @media (max-width:760px){ .nsa-cols3{ grid-template-columns:1fr; } }
+  .nsa-card{ background:var(--dash-surf-1); border:1px solid var(--dash-edge); border-radius:var(--dash-r-lg); padding:18px 20px; box-shadow:var(--dash-card-shadow); min-width:0; display:flex; flex-direction:column; gap:14px; }
+  .nsa-card > header{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .nsa-card h3{ margin:0; font:700 16px var(--font-body); color:var(--text); letter-spacing:-.005em; }
+  .nsa-card header p{ margin:4px 0 0; font-size:12.5px; line-height:1.4; color:var(--text-secondary); max-width:62ch; }
+  .nsa-note{ margin:0; font-size:12.5px; line-height:1.45; color:var(--text-secondary); }
+  .nsa-empty{ display:flex; flex-direction:column; gap:6px; padding:22px 8px; text-align:center; color:var(--text-secondary); font-size:13.5px; }
+  .nsa-empty b{ color:var(--text); font-size:14.5px; }
+  .nsa-dim{ color:var(--text-secondary); }
+  /* charts */
+  .nsa-chart{ --xh:32px; display:grid; grid-template-columns:34px minmax(0,1fr); height:236px; gap:6px; }
+  .nsa-y, .nsa-plot{ position:relative; }
+  .nsa-y span{ position:absolute; right:0; transform:translateY(50%); font:600 10.5px var(--font-mono); color:var(--text-secondary); }
+  .nsa-grid{ position:absolute; left:0; right:0; height:1px; background:var(--dash-edge-soft); }
+  .nsa-plot::after{ content:""; position:absolute; left:0; right:0; bottom:var(--xh); height:1px; background:var(--dash-edge); }
+  .nsa-cols{ position:absolute; inset:0; display:flex; gap:6px; justify-content:space-evenly; }
+  .nsa-chart.dense .nsa-col{ max-width:none; }
+  .nsa-chart.dense .nsa-cols{ gap:2px; }
+  .nsa-col{ flex:1 1 0; min-width:0; max-width:92px; display:flex; flex-direction:column; }
+  .nsa-hit{ appearance:none; border:0; background:transparent; padding:0; margin:0; position:relative; flex:1; min-height:0; cursor:pointer; border-radius:6px; }
+  .nsa-hit:hover, .nsa-hit:focus-visible{ background:color-mix(in srgb,var(--amber) 9%,transparent); outline:none; }
+  .nsa-hit:focus-visible{ box-shadow:0 0 0 2px var(--amber); }
+  .nsa-bar-wrap{ position:absolute; left:14%; right:14%; top:0; bottom:0; display:flex; flex-direction:column-reverse; }
+  .nsa-chart.dense .nsa-bar-wrap{ left:8%; right:8%; }
+  .nsa-seg-fix{ }
+  .nsa-seg.done, .nsa-seg.up, .nsa-seg.actual{ display:block; flex:none; width:100%; }
+  .nsa-seg.done{ background:var(--depot-blue); border-radius:4px 4px 0 0; }
+  .nsa-seg.up{ background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--depot-blue) 55%,transparent) 0 4px,transparent 4px 8px); border:1px dashed color-mix(in srgb,var(--depot-blue) 70%,transparent); border-bottom:0; box-sizing:border-box; border-radius:4px 4px 0 0; }
+  .nsa-seg.actual{ background:var(--amber); border-radius:4px 4px 0 0; }
+  .nsa-col.c-ok .nsa-seg.done{ background:var(--good); }
+  .nsa-col.c-low .nsa-seg.done{ background:var(--amber); }
+  .nsa-col.cur .nsa-x{ color:var(--amber); font-weight:800; }
+  .nsa-tick{ position:absolute; left:-12%; right:-12%; height:0; border-top:2px solid var(--text); opacity:.75; }
+  .nsa-mark{ position:absolute; left:50%; width:12px; height:12px; margin:0 0 -6px -6px; transform:rotate(45deg); background:var(--paper-raised); border:2.5px solid var(--text); border-radius:2px; }
+  .nsa-val{ position:absolute; left:50%; transform:translate(-50%,-3px); font:700 10.5px var(--font-mono); color:var(--text); white-space:nowrap; pointer-events:none; }
+  .nsa-x{ height:var(--xh); font:600 10.5px/1.2 var(--font-body); color:var(--text-secondary); display:flex; justify-content:center; padding-top:5px; white-space:nowrap; }
+  .nsa-x > span{ flex:none; text-align:center; }
+  .nsa-nodata{ position:absolute; left:20%; right:20%; bottom:0; height:100%; background:repeating-linear-gradient(0deg,transparent 0 6px,var(--dash-edge-soft) 6px 7px); opacity:.55; }
+  .nsa-zero{ position:absolute; left:20%; right:20%; bottom:0; height:3px; border-radius:2px; background:var(--dash-edge); }
+  .nsa-legend{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px; color:var(--text-secondary); }
+  .nsa-legend i{ display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-2px; background:var(--dash-edge); }
+  .nsa-legend .l-done, .nsa-legend .l-duty{ background:var(--depot-blue); }
+  .nsa-legend .l-up{ background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--depot-blue) 55%,transparent) 0 3px,transparent 3px 6px); border:1px dashed var(--depot-blue); box-sizing:border-box; }
+  .nsa-legend .l-none{ height:3px; margin-top:0; vertical-align:2px; }
+  .nsa-legend .l-before{ background:repeating-linear-gradient(0deg,transparent 0 3px,var(--dash-edge) 3px 4px); }
+  .nsa-legend .l-ok{ background:var(--good); } .nsa-legend .l-low{ background:var(--amber); } .nsa-legend .l-prog{ background:var(--depot-blue); }
+  .nsa-legend .l-tickk{ height:0; border-top:2px solid var(--text); border-radius:0; background:none; vertical-align:3px; }
+  .nsa-legend .l-actual{ background:var(--amber); } .nsa-legend .l-est{ background:var(--paper-raised); border:2.5px solid var(--text); transform:rotate(45deg) scale(.75); border-radius:2px; }
+  .nsa-legend .l-route{ background:#2E6FD8; } .nsa-legend .l-brk{ background:repeating-linear-gradient(135deg,var(--amber) 0 3px,transparent 3px 6px); border:1px solid var(--amber); box-sizing:border-box; } .nsa-legend .l-mid{ background:var(--alert); width:2px; margin-left:5px; margin-right:7px; }
+  /* mini stat grids */
+  .nsa-mini{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+  .nsa-mini div{ background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); border-radius:12px; padding:9px 12px; display:flex; flex-direction:column; gap:2px; }
+  .nsa-mini span{ font:700 10.5px var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--text-secondary); }
+  .nsa-mini b{ font:700 16px var(--font-mono); color:var(--text); }
+  .nsa-pts{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+  .nsa-pt{ background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); border-radius:12px; padding:11px 14px; display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .nsa-pt span{ font:700 10.5px var(--font-body); letter-spacing:.09em; text-transform:uppercase; color:var(--text-secondary); }
+  .nsa-pt b{ font:700 19px var(--font-mono); color:var(--text); overflow-wrap:anywhere; }
+  .nsa-pt small{ font-size:12px; color:var(--text-secondary); line-height:1.35; }
+  .nsa-hist{ display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:var(--text-secondary); padding:10px 12px; border-radius:12px; background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); }
+  .nsa-hist b{ color:var(--text); font-size:12px; letter-spacing:.04em; }
+  .nsa-hist.warnlist{ border-color:color-mix(in srgb,var(--amber) 55%,transparent); }
+  /* table */
+  .nsa-table{ display:flex; flex-direction:column; font-size:13px; border:1px solid var(--dash-edge-soft); border-radius:12px; overflow:hidden; }
+  .nsa-table > div{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:8px; padding:8px 12px; border-top:1px solid var(--dash-edge-soft); font-family:var(--font-mono); align-items:center; }
+  .nsa-table > div > span:first-child{ font-family:var(--font-body); }
+  .nsa-table .th{ border-top:0; background:var(--dash-surf-2); font:700 10.5px var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--text-secondary); }
+  .nsa-table .pos{ color:var(--good); } .nsa-table .neg{ color:var(--alert); }
+  .nsa-table i{ font-style:normal; color:var(--amber); cursor:help; }
+  /* horizontal bars, split bar, legend list */
+  .nsa-hbar{ appearance:none; width:100%; border:0; background:transparent; display:grid; grid-template-columns:52px 1fr 36px; gap:10px; align-items:center; padding:4px 2px; cursor:pointer; border-radius:8px; color:var(--text); }
+  .nsa-hbar:hover, .nsa-hbar:focus-visible{ background:color-mix(in srgb,var(--amber) 8%,transparent); outline:none; }
+  .nsa-hbar .tr{ height:14px; border-radius:7px; background:var(--dash-well); overflow:hidden; display:block; }
+  .nsa-hbar .tr i{ display:block; height:100%; border-radius:7px; background:linear-gradient(90deg,var(--depot-blue),color-mix(in srgb,var(--depot-blue) 60%,var(--amber))); }
+  .nsa-hbar em{ font:700 13px var(--font-mono); font-style:normal; text-align:right; }
+  .nsa-split{ display:flex; height:40px; border-radius:12px; overflow:hidden; gap:2px; }
+  .nsa-split button{ appearance:none; border:0; cursor:pointer; font:700 12px var(--font-mono); color:#0C1222; min-width:6px; }
+  .sh-early{ background:#FFC72C; } .sh-day{ background:#6CA9FF; } .sh-late{ background:#FF9F6B; } .sh-night{ background:#8E8AF2; }
+  .nsa-leg{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .nsa-leg li{ display:grid; grid-template-columns:14px 1fr auto; gap:2px 8px; align-items:center; font-size:13px; color:var(--text); padding:8px 10px; background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); border-radius:10px; }
+  .nsa-leg i{ width:12px; height:12px; border-radius:3px; } .nsa-leg b{ font-family:var(--font-mono); } .nsa-leg small{ grid-column:2 / 4; color:var(--text-secondary); font-size:11.5px; }
+  /* recent activity */
+  .nsa-recent-list{ display:flex; flex-direction:column; gap:6px; }
+  .nsa-recent{ appearance:none; width:100%; text-align:left; cursor:pointer; color:var(--text); background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); border-radius:12px; padding:10px 14px; display:grid; grid-template-columns:70px 90px minmax(80px,1fr) 100px 80px 90px 90px 96px; gap:10px; align-items:center; font:500 13.5px var(--font-body); min-height:48px; }
+  .nsa-recent:hover, .nsa-recent:focus-visible{ border-color:var(--amber); outline:none; }
+  .nsa-recent small{ display:block; color:var(--text-secondary); font-size:11px; }
+  .nsa-recent .d, .nsa-recent .n{ font-weight:700; } .nsa-recent .t, .nsa-recent .h, .nsa-recent .e{ font-family:var(--font-mono); font-size:13px; }
+  .nsa-recent .s{ font-size:12px; color:var(--good); } .nsa-recent .go{ color:var(--amber); font-weight:700; font-size:12.5px; text-align:right; }
+  .nsa-recent .rt{ display:flex; gap:4px; flex-wrap:wrap; } .nsa-recent i{ font-style:normal; color:var(--amber); }
+  /* method */
+  .nsa-method{ padding:0; gap:0; }
+  .nsa-method > summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:16px 20px; font:700 14.5px var(--font-body); color:var(--text); min-height:52px; }
+  .nsa-method > summary::-webkit-details-marker{ display:none; }
+  .nsa-method[open] > summary i{ transform:rotate(180deg); } .nsa-method > summary i{ font-style:normal; color:var(--amber); transition:transform .2s; }
+  .nsa-mbody{ padding:0 20px 20px; } .nsa-mgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+  .nsa-mgrid h4{ margin:0 0 8px; font:700 12px var(--font-body); letter-spacing:.1em; text-transform:uppercase; color:var(--amber); }
+  .nsa-mgrid ul{ margin:0; padding:0 0 0 16px; display:flex; flex-direction:column; gap:7px; font-size:13px; line-height:1.45; color:var(--text-secondary); } .nsa-mgrid b{ color:var(--text); }
+  /* timeline */
+  .nsa-tl{ display:flex; flex-direction:column; gap:10px; }
+  .nsa-tl-axis{ position:relative; height:18px; margin-left:96px; font:600 10.5px var(--font-mono); color:var(--text-secondary); }
+  .nsa-tl-axis span{ position:absolute; transform:translateX(-50%); } .nsa-tl-axis span:first-child{ transform:none; } .nsa-tl-axis sup{ font-size:8px; color:var(--alert); }
+  .nsa-tl-row{ display:grid; grid-template-columns:90px 1fr; gap:6px; align-items:center; }
+  .nsa-tl-lbl b{ display:block; font:700 13px var(--font-body); color:var(--text); } .nsa-tl-lbl span{ font-size:10.5px; color:var(--text-secondary); line-height:1.25; display:block; }
+  .nsa-tl-track{ position:relative; height:44px; border-radius:10px; background:var(--dash-well); background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),var(--dash-edge-soft) calc(12.5% - 1px) 12.5%); }
+  .nsa-mid{ position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--alert); opacity:.8; z-index:1; }
+  .nsa-tl-duty{ position:absolute; top:12px; height:20px; border-radius:6px; background:color-mix(in srgb,var(--depot-blue) 45%,transparent); border:1px solid var(--depot-blue); box-sizing:border-box; }
+  .nsa-tl-blk{ appearance:none; border:0; position:absolute; top:6px; height:32px; border-radius:7px; background:#2E6FD8; color:#fff; font:800 12px var(--font-mono); cursor:pointer; overflow:hidden; padding:0 4px; box-shadow:0 0 0 1px rgba(255,255,255,.18) inset; }
+  .nsa-tl-brk{ appearance:none; position:absolute; top:6px; height:32px; border-radius:7px; border:1.5px dashed var(--amber); background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--amber) 55%,transparent) 0 4px,transparent 4px 8px); cursor:pointer; padding:0; z-index:2; }
+  .nsa-tl-pin{ position:absolute; top:2px; bottom:2px; width:3px; margin-left:-1.5px; border-radius:2px; z-index:3; } .nsa-tl-pin.on{ background:var(--good); } .nsa-tl-pin.off{ background:var(--alert); }
+  .nsa-tl-meta{ margin-left:96px; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12px; color:var(--text-secondary); } .nsa-tl-meta b{ font-family:var(--font-mono); color:var(--text); } .nsa-tl-meta em{ font-style:normal; color:var(--alert); font-size:11px; }
+  /* tooltip */
+  .nsa-tip{ position:fixed; z-index:9999; max-width:270px; padding:9px 12px; border-radius:12px; background:#0A1020; color:#EAF0FA; border:1px solid rgba(255,203,46,.5); box-shadow:0 12px 32px rgba(0,0,0,.45); font:500 12.5px/1.4 var(--font-body); display:flex; flex-direction:column; gap:2px; pointer-events:none; }
+  .nsa-tip[hidden]{ display:none; } .nsa-tip b{ color:#FFCB2E; font-weight:700; }
+  @media (max-width:1099px){ .nsa-cols2{ grid-template-columns:1fr; } }
+  @media (max-width:760px){
+    .nsa-card{ padding:14px; border-radius:16px; } .nsa-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .nsa-kpi{ padding:12px; } .nsa-kpi b{ font-size:20px; }
+    .nsa-chart{ height:200px; grid-template-columns:30px minmax(0,1fr); } .nsa-top{ flex-direction:column; align-items:stretch; } .nsa-nav{ justify-content:space-between; } .nsa-nav .lbl{ flex:1; }
+    .nsa-recent{ grid-template-columns:1fr auto; grid-template-areas:"n h" "d rt" "t e" "s go"; gap:4px 10px; } .nsa-recent .n{ grid-area:n; } .nsa-recent .d{ grid-area:d; } .nsa-recent .rt{ grid-area:rt; justify-content:flex-end; } .nsa-recent .t{ grid-area:t; } .nsa-recent .h{ grid-area:h; text-align:right; } .nsa-recent .e{ grid-area:e; text-align:right; } .nsa-recent .s{ grid-area:s; } .nsa-recent .go{ grid-area:go; }
+    .nsa-tl-axis, .nsa-tl-meta{ margin-left:0; } .nsa-tl-row{ grid-template-columns:1fr; gap:2px; } .nsa-tl-lbl{ display:flex; gap:8px; align-items:baseline; }
+    .nsa-table > div{ grid-template-columns:1.3fr 1fr 1fr 1fr; font-size:12px; padding:8px; } .nsa-leg{ grid-template-columns:1fr 1fr; }
+  }
+
+
+  /* =====================================================================
+     PREFERENCES & SETTINGS 2.0 — Layout 3 only (Phase 5)
+     ===================================================================== */
+  html[data-layout="dash"] .prof-pane[data-pane="settings"] > :not(#nsSettings){ display:none !important; }
+  html:not([data-layout="dash"]) #nsSettings{ display:none; }
+  html.nss-modal-open{ overflow:hidden; }
+  #nsSettings{ min-width:0; }
+  .nss-shell{ display:grid; grid-template-columns:228px minmax(0,1fr); gap:28px; align-items:start; }
+  .nss-nav{ position:sticky; top:calc(var(--dash-head-h, 64px) + 16px); display:flex; flex-direction:column; gap:4px; padding:8px; border-radius:16px; background:var(--dash-surf-1); border:1px solid var(--dash-edge); box-shadow:var(--dash-card-shadow); }
+  .nss-nav button{ appearance:none; border:0; cursor:pointer; display:flex; align-items:center; gap:12px; text-align:left; min-height:44px; padding:0 14px; border-radius:11px; background:transparent; color:var(--text-secondary); font:600 14px var(--font-body); }
+  .nss-nav button svg{ flex:none; opacity:.85; }
+  .nss-nav button:hover{ color:var(--text); background:var(--dash-surf-2); }
+  .nss-nav button.on{ color:var(--text); background:var(--dash-well); box-shadow:inset 3px 0 0 var(--amber); }
+  .nss-nav button.on svg{ color:var(--amber); opacity:1; }
+  .nss-nav button:focus-visible, .nss-btn:focus-visible, .nss-opt:focus-visible, .nss-pill:focus-visible, .nss-link:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  .nss-panel{ min-width:0; display:flex; flex-direction:column; gap:16px; outline:none; }
+  .nss-phead h2{ margin:0; font:700 22px var(--font-body); color:var(--text); letter-spacing:-.01em; }
+  .nss-phead p{ margin:4px 0 0; font-size:13.5px; color:var(--text-secondary); }
+  .nss-grid{ display:flex; flex-direction:column; gap:14px; max-width:820px; }
+  .nss-card{ background:var(--dash-surf-1); border:1px solid var(--dash-edge); border-radius:var(--dash-r-lg); padding:18px 20px; box-shadow:var(--dash-card-shadow); display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .nss-card > header h3{ margin:0; font:700 15.5px var(--font-body); color:var(--text); }
+  .nss-card > header p{ margin:4px 0 0; font-size:13px; line-height:1.45; color:var(--text-secondary); max-width:64ch; }
+  .nss-note{ margin:0; font-size:12.5px; line-height:1.5; color:var(--text-secondary); }
+  .nss-row{ display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--dash-edge-soft); font-size:14px; }
+  .nss-card > header + .nss-row{ border-top:0; }
+  .nss-row span{ color:var(--text-secondary); flex:1; } .nss-row b{ color:var(--text); font-weight:600; text-align:right; }
+  .nss-actions{ display:flex; flex-wrap:wrap; gap:10px; } .nss-actions.sm .nss-btn{ min-height:38px; font-size:13px; }
+  .nss-btn{ appearance:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:0 18px; border-radius:11px; border:1px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); font:600 14px var(--font-body); white-space:nowrap; }
+  .nss-btn:hover{ border-color:var(--amber); }
+  .nss-btn.primary{ background:var(--amber); color:#11182B; border-color:transparent; box-shadow:0 2px 10px -3px var(--dash-glow-a); }
+  .nss-btn.ghost{ background:transparent; }
+  .nss-btn.danger{ background:#C62F3C; color:#fff; border-color:transparent; } .nss-btn.danger:hover{ background:#DB3A48; }
+  .nss-btn:disabled{ opacity:.4; cursor:not-allowed; } .nss-btn:disabled:hover{ border-color:var(--dash-edge); }
+  .nss-link{ appearance:none; border:0; background:none; padding:0; color:var(--amber); font:inherit; font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+  /* previews */
+  .nss-opts{ display:grid; gap:12px; } .nss-opts.three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .nss-opt{ appearance:none; cursor:pointer; position:relative; text-align:left; padding:10px; border-radius:14px; background:var(--dash-surf-2); border:1.5px solid var(--dash-edge-soft); color:var(--text); display:flex; flex-direction:column; gap:10px; font:inherit; min-width:0; transition:border-color .15s, box-shadow .15s; }
+  .nss-opt:hover{ border-color:var(--dash-edge); }
+  .nss-opt.on{ border-color:var(--amber); box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 22%,transparent); }
+  .nss-opt .t{ display:flex; flex-direction:column; gap:2px; padding:0 4px 4px; } .nss-opt b{ font:700 14px var(--font-body); } .nss-opt small{ font-size:12px; line-height:1.4; color:var(--text-secondary); }
+  .nss-opt .chk{ position:absolute; top:16px; right:16px; width:22px; height:22px; border-radius:50%; border:2px solid rgba(255,255,255,.55); background:rgba(10,16,32,.5); }
+  .nss-opt.on .chk{ background:var(--amber); border-color:var(--amber); } .nss-opt.on .chk::after{ content:""; position:absolute; left:6px; top:2.5px; width:5px; height:10px; border:solid #11182B; border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+  .nss-opt .cur{ position:absolute; top:16px; left:16px; font:700 10px var(--font-body); letter-spacing:.08em; text-transform:uppercase; font-style:normal; padding:3px 8px; border-radius:999px; background:rgba(10,16,32,.78); color:#FFCB2E; border:1px solid rgba(255,203,46,.5); }
+  .nss-mock, .nss-mock-split{ width:100%; aspect-ratio:16/10; border-radius:9px; overflow:hidden; position:relative; }
+  .nss-mock{ padding:8px; display:flex; flex-direction:column; gap:5px; box-sizing:border-box; }
+  .nss-mock .mb{ height:9px; border-radius:3px; } .nss-mock .mh{ flex:1; border-radius:6px; } .nss-mock span{ display:flex; gap:5px; height:20%; } .nss-mock span i{ flex:1; border-radius:4px; }
+  .t-light{ background:#E9EEF6; } .t-light .mb{ background:#fff; } .t-light .mh{ background:linear-gradient(135deg,#fff 40%,#FFE08A); box-shadow:inset 0 0 0 1px #D5DDEA; } .t-light span i{ background:#fff; box-shadow:inset 0 0 0 1px #D5DDEA; }
+  .t-dark{ background:#0A1226; } .t-dark .mb{ background:#17233F; } .t-dark .mh{ background:linear-gradient(135deg,#14213D 40%,#7A5A12); box-shadow:inset 0 0 0 1px #233256; } .t-dark span i{ background:#14213D; box-shadow:inset 0 0 0 1px #233256; }
+  .nss-mock-split .nss-mock{ position:absolute; inset:0; height:100%; } .nss-mock-split .t-dark{ clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%); }
+  .nss-lm{ width:100%; aspect-ratio:16/10; border-radius:9px; overflow:hidden; position:relative; box-sizing:border-box; }
+  .nss-lm i, .nss-lm span, .nss-lm div{ display:block; }
+  .lm-classic{ background:#F1F4F9; padding:7px; display:flex; flex-direction:column; gap:5px; } .lm-classic .top{ height:11%; border-radius:3px; background:#12203E; } .lm-classic .c{ height:22%; border-radius:5px; background:#fff; box-shadow:inset 0 0 0 1px #D5DDEA; } .lm-classic .c.s{ height:14%; } .lm-classic .nav{ position:absolute; left:0; right:0; bottom:0; height:13%; background:#12203E; }
+  .lm-new{ background:#EAF0F8; padding:7px; display:flex; flex-direction:column; gap:5px; } .lm-new .top{ height:11%; border-radius:6px; background:#fff; box-shadow:inset 0 0 0 1px #D5DDEA; } .lm-new .cols{ flex:1; display:grid; grid-template-columns:1.6fr 1fr; gap:5px; margin-bottom:12%; } .lm-new .cols span{ display:flex; flex-direction:column; gap:5px; } .lm-new .c{ flex:1; border-radius:6px; background:#fff; box-shadow:inset 0 0 0 1px #D5DDEA; } .lm-new .c.big{ flex:2; background:linear-gradient(135deg,#fff 45%,#FFE08A); } .lm-new .nav{ position:absolute; left:7px; right:7px; bottom:6px; height:10%; border-radius:8px; background:#12203E; }
+  .lm-dash{ background:#080F20; display:flex; } .lm-dash .side{ width:21%; background:#0E1A33; padding:7px 5px; display:flex; flex-direction:column; gap:5px; border-right:1px solid #1B2A4C; } .lm-dash .side b{ display:block; height:9px; border-radius:3px; background:#1F2F52; } .lm-dash .side b:first-child{ background:#FFC72C; } .lm-dash .main{ flex:1; padding:7px; display:flex; flex-direction:column; gap:5px; min-width:0; } .lm-dash .head{ height:9%; border-radius:3px; background:#14213D; width:60%; } .lm-dash .hero{ flex:1.6; border-radius:6px; background:linear-gradient(120deg,#14213D 35%,#6B4E10); box-shadow:inset 0 -3px 0 #FFC72C; } .lm-dash .chips{ display:flex; gap:4px; height:17%; } .lm-dash .chips i{ flex:1; border-radius:4px; background:#14213D; box-shadow:inset 0 0 0 1px #233256; } .lm-dash .c{ height:15%; border-radius:4px; background:#14213D; box-shadow:inset 0 0 0 1px #233256; }
+  .nss-apply{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:12px; background:color-mix(in srgb,var(--amber) 10%,var(--dash-surf-2)); border:1px solid color-mix(in srgb,var(--amber) 45%,transparent); font-size:13.5px; } .nss-apply > span:last-child{ display:flex; gap:8px; }
+  /* chips, pills, lists */
+  .nss-chip{ display:inline-flex; align-items:center; gap:6px; font:700 11px var(--font-body); letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; border:1px solid var(--dash-edge); color:var(--text-secondary); }
+  .nss-chip.ok{ color:var(--good); border-color:color-mix(in srgb,var(--good) 55%,transparent); background:color-mix(in srgb,var(--good) 10%,transparent); } .nss-chip.warn{ color:var(--amber); border-color:color-mix(in srgb,var(--amber) 55%,transparent); background:color-mix(in srgb,var(--amber) 10%,transparent); } .nss-chip.bad{ color:var(--alert); border-color:color-mix(in srgb,var(--alert) 55%,transparent); background:color-mix(in srgb,var(--alert) 10%,transparent); }
+  .nss-status{ display:flex; gap:10px; }
+  .nss-pills{ display:flex; flex-wrap:wrap; gap:8px; }
+  .nss-pill{ appearance:none; cursor:pointer; min-height:40px; padding:0 18px; border-radius:999px; border:1.5px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); font:600 13.5px var(--font-body); }
+  .nss-pill.on{ background:var(--amber); color:#11182B; border-color:transparent; }
+  .nss-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; } .nss-list li{ display:grid; grid-template-columns:1fr auto; gap:0 12px; padding:9px 0; border-top:1px solid var(--dash-edge-soft); font-size:13.5px; } .nss-list li:first-child{ border-top:0; } .nss-list b{ font-family:var(--font-mono); color:var(--amber); } .nss-list small{ grid-column:1 / 3; color:var(--text-secondary); font-size:12px; }
+  .nss-bul{ margin:0; padding:0 0 0 18px; display:flex; flex-direction:column; gap:8px; font-size:13.5px; line-height:1.5; color:var(--text-secondary); } .nss-bul b{ color:var(--text); }
+  .nss-bul.del li::marker{ color:var(--alert); } .nss-bul.ok li::marker{ color:var(--good); }
+  .nss-table table{ width:100%; border-collapse:collapse; font-size:13.5px; } .nss-table th{ text-align:left; font:700 10.5px var(--font-body); letter-spacing:.09em; text-transform:uppercase; color:var(--text-secondary); padding:6px 0; } .nss-table td{ padding:8px 0; border-top:1px solid var(--dash-edge-soft); color:var(--text); } .nss-table td:nth-child(2){ color:var(--text-secondary); } .nss-table td:last-child, .nss-table th:last-child{ text-align:right; font-family:var(--font-mono); } .nss-table tfoot td{ font-weight:700; border-top:1px solid var(--dash-edge); }
+  /* backup */
+  .nss-bstat > div{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; } .nss-bstat b{ font:700 15px var(--font-body); color:var(--text); } .nss-bstat p{ margin:0; font-size:13px; color:var(--text-secondary); line-height:1.45; }
+  .nss-passbox, .nss-incl{ border:1px solid var(--dash-edge-soft); border-radius:12px; background:var(--dash-surf-2); }
+  .nss-passbox summary, .nss-incl summary{ cursor:pointer; padding:12px 14px; font:600 13.5px var(--font-body); color:var(--text); min-height:44px; box-sizing:border-box; display:flex; align-items:center; }
+  .nss-passbox > .nss-field, .nss-incl > *:not(summary){ margin:0 14px 14px; }
+  .nss-field{ display:flex; flex-direction:column; gap:6px; } .nss-field label{ font:600 12.5px var(--font-body); color:var(--text-secondary); } .nss-field small{ color:var(--text-secondary); font-size:12px; }
+  .nss-field input, .nss-modal input[type=text]{ font:500 15px var(--font-body); color:var(--text); background:var(--dash-surf-1); border:1px solid var(--dash-edge); border-radius:10px; padding:0 12px; min-height:44px; max-width:340px; width:100%; box-sizing:border-box; }
+  .nss-inc{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 18px; } .nss-inc li{ display:flex; justify-content:space-between; gap:10px; font-size:13px; padding:6px 0; border-bottom:1px solid var(--dash-edge-soft); } .nss-inc span{ color:var(--text-secondary); } .nss-inc b{ color:var(--text); font-weight:600; text-align:right; }
+  .nss-file{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; } .nss-file:focus-visible + *{ outline:2px solid var(--amber); }
+  label.nss-btn:focus-within{ outline:2px solid var(--amber); outline-offset:2px; }
+  /* danger */
+  .nss-danger{ border-color:color-mix(in srgb,var(--alert) 55%,var(--dash-edge)); background:color-mix(in srgb,var(--alert) 5%,var(--dash-surf-1)); margin-top:10px; } .nss-danger > header h3{ color:var(--alert); }
+  .nss-dz{ display:flex; gap:20px; align-items:flex-start; justify-content:space-between; } .nss-dz b{ color:var(--text); font-size:14.5px; } .nss-dz p{ margin:6px 0 0; font-size:13px; line-height:1.5; color:var(--text-secondary); max-width:56ch; }
+  /* modal */
+  .nss-ov{ position:fixed; inset:0; z-index:9000; background:rgba(4,8,18,.72); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .nss-modal{ width:min(560px,100%); max-height:min(88vh,760px); display:flex; flex-direction:column; background:var(--dash-surf-1); color:var(--text); border:1px solid var(--dash-edge); border-radius:20px; box-shadow:0 30px 80px rgba(0,0,0,.55); } .nss-modal.danger{ border-color:color-mix(in srgb,var(--alert) 60%,var(--dash-edge)); }
+  .nss-modal > header{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px 22px 6px; } .nss-modal h3{ margin:0; font:700 18px var(--font-body); } .nss-modal.danger h3{ color:var(--alert); }
+  .nss-x{ appearance:none; border:0; background:var(--dash-surf-2); color:var(--text); width:36px; height:36px; border-radius:10px; font-size:22px; line-height:1; cursor:pointer; }
+  .nss-mbody{ padding:10px 22px 16px; overflow:auto; display:flex; flex-direction:column; gap:14px; font-size:14px; } .nss-modal footer{ display:flex; justify-content:flex-end; gap:10px; padding:14px 22px 18px; border-top:1px solid var(--dash-edge-soft); flex-wrap:wrap; }
+  .nss-lead{ margin:0; color:var(--text); } .nss-confirm{ font-size:13.5px; color:var(--text-secondary); } .nss-confirm b{ color:var(--alert); font-family:var(--font-mono); letter-spacing:.06em; }
+  .nss-bk{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 14px; border-radius:12px; font-size:13.5px; background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); } .nss-bk.warn{ border-color:color-mix(in srgb,var(--amber) 55%,transparent); background:color-mix(in srgb,var(--amber) 8%,var(--dash-surf-2)); } .nss-bk.ok{ border-color:color-mix(in srgb,var(--good) 50%,transparent); }
+  .nss-tech{ font-size:12.5px; color:var(--text-secondary); } .nss-tech summary{ cursor:pointer; } .nss-tech code{ display:block; margin-top:6px; padding:8px 10px; border-radius:8px; background:var(--dash-well); font:12px/1.6 var(--font-mono); max-height:120px; overflow:auto; word-break:break-all; }
+  .nss-val{ padding:10px 14px; border-radius:12px; font-size:13px; line-height:1.5; border:1px solid var(--dash-edge-soft); background:var(--dash-surf-2); } .nss-val ul{ margin:0; padding-left:18px; } .nss-val p{ margin:0 0 8px; }
+  .nss-val.warn{ border-color:color-mix(in srgb,var(--amber) 55%,transparent); background:color-mix(in srgb,var(--amber) 8%,var(--dash-surf-2)); } .nss-val.bad{ border-color:color-mix(in srgb,var(--alert) 55%,transparent); background:color-mix(in srgb,var(--alert) 8%,var(--dash-surf-2)); }
+  .nss-fileinfo{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .nss-fileinfo div{ padding:8px 10px; border-radius:10px; background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); display:flex; flex-direction:column; gap:2px; min-width:0; } .nss-fileinfo span{ font:700 10px var(--font-body); letter-spacing:.09em; text-transform:uppercase; color:var(--text-secondary); } .nss-fileinfo b{ font:700 13.5px var(--font-mono); overflow-wrap:anywhere; }
+  .nss-mode{ border:0; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; } .nss-mode legend{ font:700 12px var(--font-body); letter-spacing:.06em; text-transform:uppercase; color:var(--text-secondary); padding:0 0 8px; }
+  .nss-mode label{ display:flex; gap:10px; align-items:flex-start; padding:11px 12px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); cursor:pointer; } .nss-mode label.on{ border-color:var(--amber); } .nss-mode input{ flex:none; margin-top:3px; accent-color:var(--amber); width:18px; height:18px; } .nss-mode span{ display:flex; flex-direction:column; gap:2px; } .nss-mode small, .nss-ck small{ font-size:12px; line-height:1.4; color:var(--text-secondary); }
+  .nss-ckgrp{ display:flex; flex-direction:column; gap:6px; } .nss-sub{ font:700 12px var(--font-body); letter-spacing:.06em; text-transform:uppercase; color:var(--text-secondary); }
+  .nss-ck{ display:flex; gap:10px; align-items:flex-start; padding:9px 12px; border-radius:11px; background:var(--dash-surf-2); border:1px solid var(--dash-edge-soft); cursor:pointer; min-height:44px; box-sizing:border-box; } .nss-ck input{ margin-top:3px; accent-color:var(--amber); width:18px; height:18px; flex:none; } .nss-ck span{ display:flex; flex-direction:column; gap:2px; }
+  .nss-sum{ padding:12px 14px; border-radius:12px; background:var(--dash-well); border:1px solid var(--dash-edge-soft); font-size:13px; } .nss-sum b{ display:block; margin-bottom:6px; } .nss-sum ul{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:3px; color:var(--text-secondary); }
+  .nss-toast{ position:fixed; left:50%; bottom:calc(var(--dash-nav-h, 0px) + 28px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:9500; background:#0A1020; color:#EAF0FA; border:1px solid rgba(255,203,46,.5); border-radius:12px; padding:11px 18px; font:600 13.5px var(--font-body); box-shadow:0 12px 32px rgba(0,0,0,.45); transition:opacity .4s; } .nss-toast.out{ opacity:0; }
+  @media (max-width:900px){
+    .nss-shell{ grid-template-columns:minmax(0,1fr); gap:14px; }
+    .nss-nav{ position:static; flex-direction:row; overflow-x:auto; padding:6px; gap:4px; scrollbar-width:none; border-radius:14px; } .nss-nav::-webkit-scrollbar{ display:none; }
+    .nss-nav button{ flex:none; padding:0 14px; min-height:42px; box-shadow:none !important; } .nss-nav button.on{ background:var(--amber); color:#11182B; } .nss-nav button.on svg{ color:#11182B; }
+    .nss-opts.three{ grid-template-columns:minmax(0,1fr); } .nss-opt{ flex-direction:row; align-items:center; } .nss-opt .nss-mock, .nss-opt .nss-mock-split, .nss-opt .nss-lm{ width:118px; flex:none; } .nss-opt .chk{ top:12px; right:12px; } .nss-opt .cur{ position:static; align-self:flex-start; }
+    .nss-opt .t{ flex:1; padding-right:30px; } .nss-opt.layout .cur{ position:absolute; top:auto; bottom:12px; right:12px; left:auto; }
+  }
+  @media (max-width:640px){
+    .nss-card{ padding:14px; border-radius:16px; } .nss-phead h2{ font-size:19px; } .nss-inc{ grid-template-columns:1fr; } .nss-dz{ flex-direction:column; } .nss-dz .nss-btn{ width:100%; }
+    .nss-ov{ padding:0; align-items:flex-end; } .nss-modal{ width:100%; max-height:92vh; border-radius:20px 20px 0 0; } .nss-mbody{ padding:8px 16px 14px; } .nss-modal > header{ padding:16px 16px 4px; } .nss-modal footer{ padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px)); } .nss-modal footer .nss-btn{ flex:1; }
+    .nss-fileinfo{ grid-template-columns:repeat(2,minmax(0,1fr)); } .nss-mode{ grid-template-columns:1fr; } .nss-actions .nss-btn{ flex:1 1 140px; } .nss-apply > span:last-child{ width:100%; } .nss-apply .nss-btn{ flex:1; }
+  }
+
 </style>
 </head>
 <body>
@@ -3945,15 +4304,39 @@ if(GARAGE_PACK){(function(){
     if(days >= 1) return days + 'd ' + h + 'h';
     return h ? h + 'h ' + (m < 10 ? '0' : '') + m + 'm' : m + 'm';
   }
-  function renderNextDuty(){
-    var el = document.getElementById('nextDutyCard'); if(!el) return;
-    var now = Date.now(), live = null, next = null, nextAt = Infinity;
+  /* ---- ONE source of truth for "what is the driver doing right now" ----
+     Used by the header status chip, the sidebar status, the Layout 3 duty card and the next-duty card, so they can never disagree.
+     A duty is live from its real sign-on moment (on its own date, so overnight duties that started yesterday count) until sign-off.
+     Scheduled breaks inside a live duty are reported as `brk`; a break marked "worked through" is not a break. */
+  function dutyBreakNow(d, startMs, now){
+    var bl = d && d.breaks; if(!Array.isArray(bl)) return null;
+    var mid = new Date(startMs); mid.setHours(0, 0, 0, 0);
+    var base = mid.getTime();
+    for(var i = 0; i < bl.length; i++){
+      var b = bl[i]; if(!b || b.worked) continue;
+      var bm = timeToMinutes(b.start), em = timeToMinutes(b.end);
+      if(bm == null || em == null || isNaN(bm) || isNaN(em)) continue;
+      var len = em - bm; if(len < 0) len += 1440; if(len === 0) continue;
+      var bs = base + bm * 60000; if(bs < startMs) bs += 86400000;
+      var be = bs + len * 60000;
+      if(now >= bs && now < be) return { start: bs, end: be, loc: b.loc || b.label || '' };
+    }
+    return null;
+  }
+  function dutyScan(){
+    var now = Date.now(), live = null, nexts = [];
     duties.forEach(function(d){
       var s = dutyStartDate(d); if(!s) return;
-      var startMs = s.getTime(), endMs = startMs + dutySpreadMins(d) * 60000;
-      if(now >= startMs && now < endMs){ live = { d: d, startMs: startMs, endMs: endMs }; }
-      else if(startMs > now && startMs < nextAt){ next = d; nextAt = startMs; }
+      var st = s.getTime(), en = st + dutySpreadMins(d) * 60000;
+      if(now >= st && now < en){ if(!live || st > live.startMs) live = { d: d, startMs: st, endMs: en, live: true, brk: dutyBreakNow(d, st, now) }; }
+      else if(st > now) nexts.push({ d: d, startMs: st, endMs: en, live: false });
     });
+    nexts.sort(function(a, b){ return a.startMs - b.startMs; });
+    return { live: live, nexts: nexts };
+  }
+  function renderNextDuty(){
+    var el = document.getElementById('nextDutyCard'); if(!el) return;
+    var now = Date.now(), sc = dutyScan(), live = sc.live, next = sc.nexts[0] ? sc.nexts[0].d : null, nextAt = sc.nexts[0] ? sc.nexts[0].startMs : Infinity;
     if(live){
       var d1 = live.d;
       el.className = 'next-duty live';
@@ -3984,14 +4367,7 @@ if(GARAGE_PACK){(function(){
   var DASH_RING_C = 2 * Math.PI * 52;
   function dashGreeting(){ var h = new Date().getHours(); return h < 5 ? 'Hello' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
   function dashPick(){
-    var now = Date.now(), live = null, nexts = [];
-    duties.forEach(function(d){
-      var s = dutyStartDate(d); if(!s) return;
-      var st = s.getTime(), en = st + dutySpreadMins(d) * 60000;
-      if(now >= st && now < en){ if(!live || st > live.startMs) live = { d:d, startMs:st, endMs:en, live:true }; }
-      else if(st > now) nexts.push({ d:d, startMs:st, endMs:en, live:false });
-    });
-    nexts.sort(function(a, b){ return a.startMs - b.startMs; });
+    var sc = dutyScan(), live = sc.live, nexts = sc.nexts;
     var featured = live || nexts[0] || null;
     // "after" = the duty that follows the featured one (so the summary card never repeats it)
     return { featured: featured, after: live ? (nexts[0] || null) : (nexts[1] || null), firstNext: nexts[0] || null, lastKnown: nexts.length ? nexts[nexts.length - 1] : live };
@@ -4157,6 +4533,16 @@ if(GARAGE_PACK){(function(){
     return '<div class="df-ring ' + (live ? 'is-live' : 'is-next') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="dashRingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ring-a)"/><stop offset="1" style="stop-color:var(--ring-b)"/></linearGradient></defs>' +
       '<circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke="url(#dashRingG)" stroke-dasharray="' + DASH_RING_C.toFixed(2) + '" stroke-dashoffset="' + DASH_RING_C.toFixed(2) + '" data-dash-arc="' + pct + '"/></svg>';
   }
+  // compact text that sits beside the ring on phones (hidden on desktop, where the ring carries its own caption)
+  function dashClock(ms){ var t = new Date(ms); return pad(t.getHours()) + ':' + pad(t.getMinutes()); }
+  function dashRingSide(pk, live, pct){
+    var h = '<div class="ring-side">';
+    if(live && pk.brk) h += '<b class="rs-k">On break</b><span class="rs-v">Back on at <time>' + dashClock(pk.brk.end) + '</time>' + (pk.brk.loc ? ' · ' + escapeHtml(pk.brk.loc) : '') + '</span>';
+    else if(live) h += '<b class="rs-k">Left on duty</b><span class="rs-v">Finishes <time>' + dashClock(pk.endMs) + '</time></span>';
+    else h += '<b class="rs-k">Until sign on</b><span class="rs-v">Signs on <time>' + dashClock(pk.startMs) + '</time></span>';
+    if(live) h += '<span class="rs-s"><span data-dash-pct>' + pct + '</span>% of duty elapsed</span>';
+    return h + '</div>';
+  }
   function dashSetArcs(root){
     var arcs = root.querySelectorAll('[data-dash-arc]');
     if(!arcs.length) return;
@@ -4199,10 +4585,10 @@ if(GARAGE_PACK){(function(){
     if(hl.garage && !hl.dest) subs.push('<span class="bs"><i>Returning to</i> garage <time>' + dashFmtAbs(hl.garage.t) + '</time></span>');
     if(hl.ends) subs.push('<span class="bs"><i>Block ends</i> ' + escapeHtml(hl.ends.l) + ' <time>' + dashFmtAbs(hl.ends.t) + '</time></span>');
     var blindAria = (hl.route ? 'Route ' + hl.route : 'Route') + (hl.dest ? ', ' + hl.label.toLowerCase() + ' ' + hl.dest : ', destination not listed');
-    var h = '<section class="dash-feature ' + (live ? 'is-live' : 'is-next') + '" data-id="' + escapeAttr(d.id) + '" aria-label="' + escapeAttr((live ? 'Current duty ' : 'Next duty ') + (d.dutyNumber || '')) + '">' +
+    var h = '<section class="dash-feature ' + (live ? 'is-live' : 'is-next') + (live && pk.brk ? ' is-break' : '') + '" data-id="' + escapeAttr(d.id) + '" aria-label="' + escapeAttr((live ? 'Current duty ' : 'Next duty ') + (d.dutyNumber || '')) + '">' +
       '<header class="df-head"><div class="df-duty"><span class="df-label">Duty</span><h2 class="df-num" id="dashFeatTitle">' + escapeHtml(d.dutyNumber || '—') + '</h2>' +
         (login ? '<span class="df-login">Login ' + escapeHtml(login) + '</span>' : '') + '</div><span class="df-spacer"></span>' +
-      '<span class="df-pill"><i aria-hidden="true"></i>' + (live ? 'On duty now' : (dayTag(d.date) === 'TODAY' ? 'Up next today' : 'Up next')) + '</span>' + noticeBadgeHtml(d) +
+      '<span class="df-pill"><i aria-hidden="true"></i>' + (live ? (pk.brk ? 'On break' : 'On duty now') : (dayTag(d.date) === 'TODAY' ? 'Up next today' : 'Up next')) + '</span>' + noticeBadgeHtml(d) +
       '<button type="button" class="df-icon" data-dash-edit="' + escapeAttr(d.id) + '" aria-label="Edit duty ' + escapeAttr(d.dutyNumber || '') + '">' + dashIcon('edit') + '</button></header>' +
       '<div class="df-body"><div class="df-cockpit">' +
         '<div class="df-blind" role="group" aria-label="' + escapeAttr(blindAria) + '">' +
@@ -4210,7 +4596,7 @@ if(GARAGE_PACK){(function(){
           (hl.dest ? '<div class="blind-dest"><span class="blind-lbl">' + escapeHtml(hl.label) + '</span><strong>' + escapeHtml(hl.dest) + '</strong>' + (subs.length ? '<span class="blind-subs">' + subs.join('') + '</span>' : '') + '</div>'
                    : '<div class="blind-dest is-none"><span class="blind-lbl">' + escapeHtml(hl.label) + '</span><strong class="blind-none">' + (hl.garage ? 'Garage' : 'Not listed in the route sheet') + '</strong>' + (subs.length ? '<span class="blind-subs">' + subs.join('') + '</span>' : '') + '</div>') +
         '</div>' +
-        (useRing ? dashRing(pct, live) + '<div class="ring-in"><b data-dash-count>' + escapeHtml(count) + '</b><span data-dash-countlbl>' + (live ? 'left on duty' : 'until sign on') + '</span>' + (live ? '<small><span data-dash-pct>' + pct + '</span>% of duty elapsed</small>' : '') + '</div></div>'
+        (useRing ? dashRing(pct, live) + '<div class="ring-in"><b data-dash-count>' + escapeHtml(count) + '</b><span data-dash-countlbl>' + (live ? 'left on duty' : 'until sign on') + '</span>' + (live ? '<small><span data-dash-pct>' + pct + '</span>% of duty elapsed</small>' : '') + '</div></div>' + dashRingSide(pk, live, pct)
                   : '<div class="df-day"><span>' + escapeHtml(dt.toLocaleDateString('en-IE', { weekday:'short' })) + '</span><b>' + dt.getDate() + '</b><small>in <span data-dash-count>' + escapeHtml(count) + '</span></small></div>') +
       '</div>' +
       '<div class="df-seq"><span class="df-seqdate">' + escapeHtml(fmtDateDisplay(d.date)) + '</span>' + shiftChipHtml(d) + (pl.journey ? '<span class="df-seqchips" role="group" aria-label="Duty sequence">' + dashSeqHtml(pl.journey) + '</span>' : '') + '</div>' +
@@ -4339,7 +4725,8 @@ if(GARAGE_PACK){(function(){
   function dashHeroHtml(pick, w){
     var name = ''; try{ name = (loadProfile().name || '').trim().split(/\s+/)[0] || ''; }catch(e){}
     var f = pick.featured, line;
-    if(f && f.live) line = 'You’re on duty. Duty ' + escapeHtml(f.d.dutyNumber || '') + ' finishes at <b>' + escapeHtml(fmtTime(f.d.end)) + '</b>.';
+    if(f && f.live && f.brk) line = 'You’re on a scheduled break until <b>' + escapeHtml(dashClock(f.brk.end)) + '</b>. Duty ' + escapeHtml(f.d.dutyNumber || '') + ' finishes at <b>' + escapeHtml(fmtTime(f.d.end)) + '</b>.';
+    else if(f && f.live) line = 'You’re on duty. Duty ' + escapeHtml(f.d.dutyNumber || '') + ' finishes at <b>' + escapeHtml(fmtTime(f.d.end)) + '</b>.';
     else if(f) line = 'Next up: Duty ' + escapeHtml(f.d.dutyNumber || '') + ', ' + escapeHtml(dashDayLabel(f.d)) + ' at <b>' + escapeHtml(fmtTime(f.d.start)) + '</b>.';
     else line = 'No upcoming duties logged yet. Add one to get started.';
     var today = todayStr(), td = duties.filter(function(d){ return d.date === today; }).sort(function(a, b){ return (a.start || '').localeCompare(b.start || ''); });
@@ -4355,7 +4742,7 @@ if(GARAGE_PACK){(function(){
     var f = pick.featured, now = Date.now();
     if(f && f.live){
       var pct = Math.max(0, Math.min(100, Math.round((now - f.startMs) / (f.endMs - f.startMs) * 100)));
-      return '<span class="ss-top"><i aria-hidden="true"></i>On duty</span><b>Duty ' + escapeHtml(f.d.dutyNumber || '') + '</b><span class="ss-count"><span data-dash-sidecount>' + escapeHtml(fmtCountdown(f.endMs - now)) + '</span> left</span><span class="ss-bar"><u data-dash-sidebar style="width:' + pct + '%"></u></span>';
+      return '<span class="ss-top"><i aria-hidden="true"></i>' + (f.brk ? 'On break' : 'On duty') + '</span><b>Duty ' + escapeHtml(f.d.dutyNumber || '') + '</b><span class="ss-count"><span data-dash-sidecount>' + escapeHtml(fmtCountdown(f.endMs - now)) + '</span> left</span><span class="ss-bar"><u data-dash-sidebar style="width:' + pct + '%"></u></span>';
     }
     if(f) return '<span class="ss-top"><i aria-hidden="true"></i>Up next</span><b>Duty ' + escapeHtml(f.d.dutyNumber || '') + '</b><span class="ss-count">' + escapeHtml(dashDayLabel(f.d)) + ' · ' + escapeHtml(fmtTime(f.d.start)) + '</span>';
     return '<span class="ss-top"><i aria-hidden="true"></i>Off duty</span><b>No duties logged</b><span class="ss-count">Add one to get started</span>';
@@ -4386,7 +4773,7 @@ if(GARAGE_PACK){(function(){
     if(sec && sec.classList.contains('section-head')) sec.classList.toggle('dash-hide', !hasCards);
     if(list) list.classList.toggle('dash-hide', !hasCards && !!pick.featured);
   }
-  function dashSigNow(pick){ pick = pick || dashPick(); return (pick.featured ? pick.featured.d.id + (pick.featured.live ? 'L' : 'N') : 'none') + '|' + (pick.after ? pick.after.d.id : '') + '|' + todayStr() + '|' + new Date().getHours(); }
+  function dashSigNow(pick){ pick = pick || dashPick(); return (pick.featured ? pick.featured.d.id + (pick.featured.live ? (pick.featured.brk ? 'B' : 'L') : 'N') : 'none') + '|' + (pick.after ? pick.after.d.id : '') + '|' + todayStr() + '|' + new Date().getHours(); }
   function dashTick(){
     if(!DASH_ON) return;
     var host = document.getElementById('dashHome'); if(!host) return;
@@ -4398,7 +4785,7 @@ if(GARAGE_PACK){(function(){
       var pct = f.live ? Math.max(0, Math.min(100, Math.round((now - f.startMs) / (f.endMs - f.startMs) * 100))) : Math.round(Math.max(0, Math.min(100, (1 - (f.startMs - now) / 86400000) * 100)));
       var arc = host.querySelector('[data-dash-arc]'); if(arc) arc.style.strokeDashoffset = (DASH_RING_C * (1 - pct / 100)).toFixed(2);
       if(f.live){
-        var p = host.querySelector('[data-dash-pct]'); if(p) p.textContent = pct;
+        host.querySelectorAll('[data-dash-pct]').forEach(function(p){ p.textContent = pct; });
         var dn = host.querySelector('[data-dash-done]'); if(dn) dn.style.width = pct + '%';
         var sc = document.querySelector('[data-dash-sidecount]'); if(sc) sc.textContent = fmtCountdown(f.endMs - now);
         var sb = document.querySelector('[data-dash-sidebar]'); if(sb) sb.style.width = pct + '%';
@@ -4610,7 +4997,7 @@ if(GARAGE_PACK){(function(){
     var zl = pfEl('profZoneField').querySelector('label'); if(zl) zl.textContent = 'My zone';
     var bn = pfEl('profBogey').nextElementSibling;
     if(bn && bn.tagName === 'DIV'){ var dt = document.createElement('details'); dt.className = 'pf-help'; dt.innerHTML = '<summary>How is bogey pay used?</summary>'; bn.removeAttribute('style'); bn.className = 'pf-help-b'; pfEl('profBogey').parentNode.insertBefore(dt, bn); dt.appendChild(bn); }
-    var st = document.querySelector('#profTabs .prof-tab[data-pane="stats"]'); if(st) st.textContent = 'Statistics';
+    var st = document.querySelector('#profTabs .prof-tab[data-pane="stats"]'); if(st) st.textContent = 'Analytics';
     // events: hold back save-as-you-type while editing; section buttons; history controls
     ['input','change','click'].forEach(function(ev){ document.addEventListener(ev, pfBlock, true); });
     pfEl('pfSaveBtn').addEventListener('click', pfSave); pfEl('pfCancelBtn').addEventListener('click', pfCancel);
@@ -7137,6 +7524,7 @@ if(GARAGE_PACK){(function(){
       panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== name; });
       try{ localStorage.setItem('dublinbus_profpane', name); }catch(e){}
       if(scroll) window.scrollTo(0, 0);
+      if(name === 'settings' && document.documentElement.getAttribute('data-layout') === 'dash') setTimeout(function(){ try{ nssRender(); }catch(e){ if(window.console) console.error('Settings', e); } }, 0);
     }
     tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.getAttribute('data-pane'), true); }); });
     var saved = 'profile'; try{ saved = localStorage.getItem('dublinbus_profpane') || 'profile'; }catch(e){}
@@ -7266,7 +7654,817 @@ if(GARAGE_PACK){(function(){
     }).join('') : '<p class="stats-empty">No duties logged this month.</p>';
   }
 
+  /* =====================================================================
+     DRIVER ANALYTICS (Layout 3 only) — Phase 4
+     Reuses the app's own calculators so My Duties, Pay and Analytics agree:
+       paid time  -> dutyPaidMins()        (same as My Duties contract progress)
+       duty pay   -> estimateDutyPay()     (uses the settings in force on the duty's own date)
+       weekly OT  -> overtimeEstimate()    (evaluated with the settings in force on the week's Saturday)
+       contract   -> contractMins()        (evaluated with the settings in force on the week's Saturday)
+     Reporting conventions (application conventions, not payroll rules):
+       * Weeks run Sunday-Saturday. A week's contract + weekly overtime belong to the period that contains its Saturday.
+       * Individual duties, daily hours and duty earnings stay on their own dates, so nothing is double counted.
+     ===================================================================== */
+  function nsaS(){ return window.__nsaS || (window.__nsaS = { range: 'week', off: 0, from: '', to: '' }); }
+  var NSA_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], NSA_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function nsaAdd(s, n){ var d = parseDateLocal(s); d.setDate(d.getDate() + n); return ymdStr(d); }
+  function nsaSun(s){ var d = parseDateLocal(s); d.setDate(d.getDate() - d.getDay()); return ymdStr(d); }
+  function nsaDiffDays(a, b){ return Math.round((parseDateLocal(b) - parseDateLocal(a)) / 86400000); }
+  function nsaDM(s){ var d = parseDateLocal(s); return d.getDate() + ' ' + NSA_MON[d.getMonth()]; }
+  function nsaDMY(s){ var d = parseDateLocal(s); return NSA_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + NSA_MON[d.getMonth()] + ' ' + d.getFullYear(); }
+  function nsaEur(v){ return '€' + (Math.round(v * 100) / 100).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function nsaHrs(mins){ return fmtHM(Math.round(mins)); }
+  function nsaHd(mins){ return (Math.round(mins / 6) / 10) + 'h'; }
+  function nsaClock(m){ m = Math.round(m); var next = m >= 1440; m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60) + (next ? ' (+1)' : ''); }
+  function nsaA(s){ return escapeAttr(s); }
+  function nsaToday(){ return ymdStr(new Date()); }
+
+  /* ---- period ---- */
+  function nsaFirstLast(recs){ var f = '', l = ''; recs.forEach(function(r){ if(!f || r.date < f) f = r.date; if(!l || r.date > l) l = r.date; }); return { first: f, last: l }; }
+  function nsaPeriod(recs){
+    var S = nsaS(), t = nsaToday(), p = { range: S.range, from: t, to: t, label: '', nav: true };
+    if(S.range === 'day'){ p.from = p.to = nsaAdd(t, S.off); p.label = nsaDMY(p.from); }
+    else if(S.range === 'week'){ var sun = nsaAdd(nsaSun(t), S.off * 7); p.from = sun; p.to = nsaAdd(sun, 6); p.label = nsaDM(p.from) + ' – ' + nsaDM(p.to) + ' ' + parseDateLocal(p.to).getFullYear(); }
+    else if(S.range === 'month'){ var d = parseDateLocal(t); d = new Date(d.getFullYear(), d.getMonth() + S.off, 1); p.from = ymdStr(d); p.to = ymdStr(new Date(d.getFullYear(), d.getMonth() + 1, 0)); p.label = ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()] + ' ' + d.getFullYear(); }
+    else if(S.range === 'year'){ var y = parseDateLocal(t).getFullYear() + S.off; p.from = y + '-01-01'; p.to = y + '-12-31'; p.label = String(y); }
+    else if(S.range === 'all'){ var fl = nsaFirstLast(recs); p.nav = false; p.from = fl.first || t; p.to = (fl.last && fl.last > t) ? fl.last : t; p.label = 'All time'; }
+    else { p.nav = false; var a = S.from || nsaAdd(t, -27), b = S.to || t; if(a > b){ var x = a; a = b; b = x; } p.from = a; p.to = b; p.label = nsaDM(a) + ' ' + parseDateLocal(a).getFullYear() + ' – ' + nsaDM(b) + ' ' + parseDateLocal(b).getFullYear(); p.custom = true; }
+    return p;
+  }
+
+  /* ---- records ---- */
+  function nsaBasis(date){
+    var h = loadHistory(); if(histPeriodFor(date)) return 'hist';
+    if(h.currentFrom && date >= h.currentFrom) return 'current';
+    if(!h.periods.length && !h.currentFrom) return 'none';
+    return 'fallback';
+  }
+  function nsaRecs(){
+    var out = [];
+    duties.forEach(function(d){
+      if(!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')) return;
+      var st = dutyStartDate(d), spread = dutySpreadMins(d), work = dutyWorkMins(d), pay = null;
+      try{ pay = estimateDutyPay(d); }catch(e){}
+      var r = { d: d, id: d.id, date: d.date, spread: spread, work: Math.max(0, work), brk: Math.max(0, spread - work), paid: Math.max(0, dutyPaidMins(d)), pay: pay,
+                done: isPastDuty(d), startMs: st ? st.getTime() : null, endMs: st ? st.getTime() + spread * 60000 : null, startMin: timeToMinutes(d.start), endMin: timeToMinutes(d.end),
+                shift: shiftOf(d.start), basis: nsaBasis(d.date), noTimes: !(spread > 0) };
+      r.endAbs = (r.startMin != null) ? r.startMin + spread : null;
+      out.push(r);
+    });
+    out.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : ((a.startMin || 0) - (b.startMin || 0)); });
+    return out;
+  }
+  function nsaSum(recs, f){ var s = 0; recs.forEach(function(r){ s += f(r) || 0; }); return s; }
+
+  /* ---- weeks (Sun-Sat) ---- */
+  function nsaWeek(sun, recs){
+    var sat = nsaAdd(sun, 6), t = nsaToday(), rs = recs.filter(function(r){ return r.date >= sun && r.date <= sat; });
+    var contract = withHist(sat, function(){ return contractMins(); });
+    var ids = {}, c = {}; for(var i = 0; i < 7; i++){ var dd = nsaAdd(sun, i), p = histPeriodFor(dd); ids[p ? p.id || p.from : '-'] = 1; c[withHist(dd, function(){ return contractMins(); })] = 1; }
+    var changed = Object.keys(ids).length > 1 && Object.keys(c).length > 1;
+    var doneP = nsaSum(rs.filter(function(r){ return r.done; }), function(r){ return r.paid; }), upP = nsaSum(rs.filter(function(r){ return !r.done; }), function(r){ return r.paid; });
+    var ot = null; try{ ot = withHist(sat, function(){ return overtimeEstimate(rs.map(function(r){ return r.d; })); }); }catch(e){}
+    var status = sat < t ? 'ended' : (sun <= t ? 'progress' : 'future');
+    var priced = rs.filter(function(r){ return r.pay != null; });
+    var duty$ = nsaSum(priced, function(r){ return r.pay; }), dutyDone$ = nsaSum(priced.filter(function(r){ return r.done; }), function(r){ return r.pay; });
+    return { sun: sun, sat: sat, recs: rs, contract: contract, changed: changed, doneP: doneP, upP: upP, projP: doneP + upP, status: status, n: rs.length,
+             ot: ot ? ot.amount : 0, duty$: duty$, dutyDone$: dutyDone$, cycle: (window.__GARAGE && window.__GARAGE !== 'ringsend') ? 0 : currentCycleWeek(parseDateLocal(sun)),
+             addDone: Math.max(0, doneP - contract), addProj: Math.max(0, doneP + upP - contract) };
+  }
+  function nsaWeeksEnding(from, to, recs, firstDate){
+    var out = []; // every week whose Saturday falls inside [from,to]
+    for(var w = nsaSun(from); ; w = nsaAdd(w, 7)){ var sat = nsaAdd(w, 6); if(sat < from) continue; if(sat > to) break; out.push(nsaWeek(w, recs)); if(out.length > 600) break; }
+    return out;
+  }
+
+  /* ---- buckets for the hours / earnings charts ---- */
+  function nsaBuckets(p, recs){
+    var days = nsaDiffDays(p.from, p.to) + 1, mode = 'day';
+    if(p.range === 'year') mode = 'month';
+    else if(p.range === 'all' || p.custom){ mode = days <= 62 ? 'day' : (days <= 400 ? 'week' : (days <= 365 * 4 ? 'month' : 'year')); }
+    var list = [], cur, end;
+    function mk(from, to, label, sub){ return { from: from, to: to, label: label, sub: sub }; }
+    if(mode === 'day'){ for(cur = p.from; cur <= p.to; cur = nsaAdd(cur, 1)){ var dd = parseDateLocal(cur); list.push(mk(cur, cur, (days <= 8 ? NSA_DAYS[dd.getDay()] : '') + '\n' + dd.getDate(), nsaDMY(cur))); } }
+    else if(mode === 'week'){ for(cur = nsaSun(p.from); cur <= p.to; cur = nsaAdd(cur, 7)){ list.push(mk(cur < p.from ? p.from : cur, nsaAdd(cur, 6) > p.to ? p.to : nsaAdd(cur, 6), nsaDM(cur), 'Week of ' + nsaDM(cur))); } }
+    else if(mode === 'month'){ var m = parseDateLocal(p.from); m = new Date(m.getFullYear(), m.getMonth(), 1); while(ymdStr(m) <= p.to){ var f = ymdStr(m), l = ymdStr(new Date(m.getFullYear(), m.getMonth() + 1, 0)); list.push(mk(f < p.from ? p.from : f, l > p.to ? p.to : l, NSA_MON[m.getMonth()] + (days > 400 ? ' ' + String(m.getFullYear()).slice(2) : ''), NSA_MON[m.getMonth()] + ' ' + m.getFullYear())); m = new Date(m.getFullYear(), m.getMonth() + 1, 1); } }
+    else { for(var y = parseDateLocal(p.from).getFullYear(); y <= parseDateLocal(p.to).getFullYear(); y++){ list.push(mk(y + '-01-01', y + '-12-31', String(y), String(y))); } }
+    var fl = nsaFirstLast(recs), idx = {};
+    list.forEach(function(b){ b.recs = []; });
+    recs.forEach(function(r){ for(var i = 0; i < list.length; i++){ if(r.date >= list[i].from && r.date <= list[i].to){ list[i].recs.push(r); break; } } });
+    list.forEach(function(b){
+      b.n = b.recs.length; b.doneP = nsaSum(b.recs.filter(function(r){ return r.done; }), function(r){ return r.paid; }); b.upP = nsaSum(b.recs.filter(function(r){ return !r.done; }), function(r){ return r.paid; });
+      b.doneE = nsaSum(b.recs.filter(function(r){ return r.done && r.pay != null; }), function(r){ return r.pay; }); b.upE = nsaSum(b.recs.filter(function(r){ return !r.done && r.pay != null; }), function(r){ return r.pay; });
+      b.state = b.n ? 'data' : (!fl.first || b.to < fl.first ? 'before' : 'none');
+    });
+    return { mode: mode, list: list };
+  }
+
+  /* ---- tooltip + chart building blocks ---- */
+  function nsaTip(lines){ return nsaA(lines.filter(function(x){ return x != null && x !== ''; }).join('\n')); }
+  function nsaStack(items, o){
+    // items: {label, sub, segs:[{v,cls}], tip, state, marker:{v,cls,tip}, tick}
+    var max = 0; items.forEach(function(it){ var t = 0; (it.segs || []).forEach(function(s){ t += s.v; }); it.total = t; if(t > max) max = t; if(it.tick && it.tick > max) max = it.tick; if(it.marker && it.marker.v > max) max = it.marker.v; });
+    if(!(max > 0)) max = o.minMax || 1; max = max * 1.12;
+    var step = o.step || nsaNice(max / 3); var lines = []; for(var g = step; g < max; g += step) lines.push(g);
+    var every = items.length > 14 ? Math.ceil(items.length / 12) : 1, dense = items.length > 40;
+    var h = '<div class="nsa-chart' + (dense ? ' dense' : '') + '" role="group" aria-label="' + nsaA(o.aria || '') + '"><div class="nsa-y">';
+    lines.forEach(function(v){ h += '<span style="bottom:calc(var(--xh) + (100% - var(--xh)) * ' + (v / max) + ')">' + o.fmtY(v) + '</span>'; });
+    h += '</div><div class="nsa-plot">';
+    lines.forEach(function(v){ h += '<i class="nsa-grid" style="bottom:calc(var(--xh) + (100% - var(--xh)) * ' + (v / max) + ')"></i>'; });
+    h += '<div class="nsa-cols">';
+    items.forEach(function(it, i){
+      var col = '<div class="nsa-col ' + (it.state || 'data') + (it.cls ? ' ' + it.cls : '') + '">';
+      if(it.state === 'before'){ col += '<button type="button" class="nsa-hit" data-tip="' + nsaTip([it.sub, 'No data — before your first logged duty']) + '" aria-label="' + nsaA(it.sub + ': before first logged duty') + '"><span class="nsa-bar-wrap"><span class="nsa-nodata"></span></span></button>'; }
+      else {
+        col += '<button type="button" class="nsa-hit" data-tip="' + it.tip + '" aria-label="' + nsaA((it.sub || '') + ': ' + (it.aria || '')) + '"><span class="nsa-bar-wrap">';
+        var acc = 0; (it.segs || []).forEach(function(s){ if(s.v > 0){ col += '<span class="nsa-seg ' + s.cls + '" style="height:' + (s.v / max * 100) + '%"></span>'; } acc += s.v; });
+        if(it.state === 'none') col += '<span class="nsa-zero" title="No duty logged"></span>';
+        if(it.tick != null) col += '<span class="nsa-tick" style="bottom:' + (it.tick / max * 100) + '%"></span>';
+        if(it.marker && it.marker.v != null) col += '<span class="nsa-mark ' + (it.marker.cls || '') + '" style="bottom:' + (it.marker.v / max * 100) + '%"></span>';
+        if(items.length <= 14 && it.top != null && it.state === 'data') col += '<span class="nsa-val" style="bottom:' + (it.total / max * 100) + '%">' + it.top + '</span>';
+        col += '</span></button>';
+      }
+      col += '<span class="nsa-x">' + (i % every === 0 ? '<span>' + String(it.label).replace(/\n/g, '<br>') + '</span>' : '') + '</span></div>';
+      h += col;
+    });
+    return h + '</div></div></div>';
+  }
+  function nsaNice(v){ var p = Math.pow(10, Math.floor(Math.log10(v || 1))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+  function nsaCard(title, sub, body, cls, tag){ return '<section class="nsa-card' + (cls ? ' ' + cls : '') + '"><header><div><h3>' + title + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (tag || '') + '</header>' + body + '</section>'; }
+  function nsaEmpty(msg, hint){ return '<div class="nsa-empty"><b>' + msg + '</b>' + (hint ? '<span>' + hint + '</span>' : '') + '</div>'; }
+  function nsaTag(k){ var m = { est: ['Estimate', 'Calculated from your pay settings'], proj: ['Projected', 'Includes scheduled duties not yet worked'], act: ['Actual', 'Taken from payslips you recorded'], rec: ['Recorded', 'From your logged duties'] }[k]; return '<span class="nsa-tag ' + k + '" title="' + nsaA(m[1]) + '">' + m[0] + '</span>'; }
+  function nsaLegend(items){ return '<div class="nsa-legend">' + items.map(function(i){ return '<span><i class="' + i[0] + '"></i>' + i[1] + '</span>'; }).join('') + '</div>'; }
+
+  /* ---- circular average of clock times (so 23:30 and 00:30 average to midnight, not noon) ---- */
+  function nsaCircMean(mins){
+    if(!mins.length) return null; var sx = 0, sy = 0; mins.forEach(function(m){ var a = m / 1440 * 2 * Math.PI; sx += Math.cos(a); sy += Math.sin(a); });
+    if(Math.abs(sx) < 1e-9 && Math.abs(sy) < 1e-9) return null; var a = Math.atan2(sy, sx); if(a < 0) a += 2 * Math.PI; return a / (2 * Math.PI) * 1440;
+  }
+
+  /* ---- 24-hour timeline for the Day view ---- */
+  function nsaDayTimeline(date, all){
+    var prev = nsaAdd(date, -1);
+    var rows = all.filter(function(r){ return r.date === date || (r.date === prev && r.startMin != null && r.endAbs > 1440); });
+    if(!rows.length) return '';
+    var maxEnd = 1440; rows.forEach(function(r){ var off = r.date === prev ? -1440 : 0; if(r.endAbs != null && r.endAbs + off > maxEnd) maxEnd = r.endAbs + off; });
+    var minStart = 0, total = Math.ceil(maxEnd / 60) * 60 - minStart, pc = function(m){ return Math.max(0, Math.min(100, (m - minStart) / total * 100)); };
+    var h = '<div class="nsa-tl" role="group" aria-label="24-hour duty timeline"><div class="nsa-tl-axis">';
+    for(var m = 0; m <= total; m += 360){ h += '<span style="left:' + pc(m) + '%">' + nsaClock(m).replace(' (+1)', '<sup>+1</sup>') + '</span>'; }
+    h += '</div>';
+    rows.forEach(function(r){
+      var off = r.date === prev ? -1440 : 0, s = (r.startMin || 0) + off, e = (r.endAbs != null ? r.endAbs : r.startMin) + off, d = r.d;
+      var info = null; try{ info = dashRoutes(d); }catch(x){}
+      var blocks = []; try{ blocks = dashBlocks(info.g || []); }catch(x){}
+      h += '<div class="nsa-tl-row"><div class="nsa-tl-lbl"><b>Duty ' + escapeHtml(d.dutyNumber || '—') + '</b><span>' + (r.date === prev ? 'from ' + nsaDM(prev) + ' · continues past midnight' : nsaDM(r.date)) + '</span></div><div class="nsa-tl-track">';
+      h += '<i class="nsa-mid" style="left:' + pc(1440) + '%"></i>';
+      h += '<span class="nsa-tl-duty" style="left:' + pc(s) + '%;width:' + (pc(e) - pc(s)) + '%"></span>';
+      blocks.forEach(function(b){ var bs = b.start + off, be = b.end + off; if(bs < s) bs = s; if(be > e) be = e; if(be <= bs) return; h += '<button type="button" class="nsa-tl-blk ' + routeCls(b.r) + '" style="left:' + pc(bs) + '%;width:' + (pc(be) - pc(bs)) + '%" data-tip="' + nsaTip(['Route ' + b.r, nsaClock(b.start) + ' – ' + nsaClock(b.end)]) + '">' + escapeHtml(b.r) + '</button>'; });
+      (d.breaks || []).forEach(function(b){ var bm = timeToMinutes(b.start), em = timeToMinutes(b.end); if(bm == null || em == null) return; if(bm < (r.startMin || 0)) bm += 1440; var len = em - timeToMinutes(b.start); if(len < 0) len += 1440; var bs = bm + off, be = bs + len; h += '<button type="button" class="nsa-tl-brk" style="left:' + pc(bs) + '%;width:' + Math.max(0.8, pc(be) - pc(bs)) + '%" data-tip="' + nsaTip(['Scheduled break' + (b.worked ? ' (worked through)' : ''), fmtTime(b.start) + ' – ' + fmtTime(b.end) + ' · ' + len + ' min', b.loc || '']) + '"></button>'; });
+      h += '<span class="nsa-tl-pin on" style="left:' + pc(s) + '%" data-tip="' + nsaTip(['Sign on ' + fmtTime(d.start)]) + '"></span><span class="nsa-tl-pin off" style="left:' + pc(e) + '%" data-tip="' + nsaTip(['Sign off ' + fmtTime(d.end) + (e > 1440 ? ' (next day)' : '')]) + '"></span></div></div>';
+      h += '<div class="nsa-tl-meta"><span>On <b>' + fmtTime(d.start) + '</b></span><span>Off <b>' + fmtTime(d.end) + '</b>' + (r.endAbs > 1440 && r.date !== prev ? ' <em>next day</em>' : '') + '</span><span>Spread <b>' + nsaHrs(r.spread) + '</b></span><span>Paid <b>' + nsaHrs(r.paid) + '</b></span><span>Breaks <b>' + nsaHrs(r.brk) + '</b></span></div>';
+    });
+    return h + nsaLegend([['l-duty', 'Duty'], ['l-route', 'Route block'], ['l-brk', 'Scheduled break'], ['l-mid', 'Midnight']]) + '</div>';
+  }
+
+  /* ---- main render ---- */
+  function nsaRender(){
+    var pane = document.querySelector('.prof-pane[data-pane="stats"]'); if(!pane) return;
+    var host = document.getElementById('nsAnalytics');
+    if(!host){ host = document.createElement('div'); host.id = 'nsAnalytics'; pane.insertBefore(host, pane.firstChild); nsaWire(host); }
+    var all = nsaRecs(), p = nsaPeriod(all), S = nsaS(), t = nsaToday(), fl = nsaFirstLast(all);
+    var hasPay = false; try{ hasPay = hasPaySource(); }catch(e){}
+    var inR = all.filter(function(r){ return r.date >= p.from && r.date <= p.to; });
+    var done = inR.filter(function(r){ return r.done; }), up = inR.filter(function(r){ return !r.done; });
+    // weeks whose Saturday falls in the period (day view: the week containing the day, for context only)
+    var wkFrom = p.from, wkTo = p.to; if(p.range === 'day'){ wkFrom = nsaAdd(nsaSun(p.from), 6); wkTo = wkFrom; }
+    var weeks = nsaWeeksEnding(wkFrom, wkTo, all).filter(function(w){ return fl.first && w.sat >= nsaSun(fl.first) && w.sun <= nsaAdd(fl.last > t ? fl.last : t, 0); });
+    var weeksNoDay = p.range === 'day';
+    var otPeriod = !weeksNoDay;
+    var ot$ = otPeriod ? nsaSum(weeks, function(w){ return w.ot; }) : 0, otDone$ = otPeriod ? nsaSum(weeks.filter(function(w){ return w.status === 'ended'; }), function(w){ return w.ot; }) : 0;
+    var doneP = nsaSum(done, function(r){ return r.paid; }), upP = nsaSum(up, function(r){ return r.paid; });
+    var priced = inR.filter(function(r){ return r.pay != null; }), unpriced = inR.length - priced.length;
+    var estDone = nsaSum(done.filter(function(r){ return r.pay != null; }), function(r){ return r.pay; }) + otDone$;
+    var estProj = nsaSum(priced, function(r){ return r.pay; }) + ot$;
+    var fallback = done.filter(function(r){ return r.basis === 'fallback'; }).length, histN = done.filter(function(r){ return r.basis === 'hist'; }).length;
+    var noTimes = inR.filter(function(r){ return r.noTimes; }).length;
+
+    /* controls */
+    var seg = [['day','Day'],['week','Week'],['month','Month'],['year','Year'],['all','All time'],['custom','Custom']];
+    var h = '<div class="nsa-top"><div class="nsa-seg" role="tablist" aria-label="Reporting period">' + seg.map(function(s){ return '<button type="button" role="tab" aria-selected="' + (S.range === s[0]) + '" class="' + (S.range === s[0] ? 'on' : '') + '" data-nsa-range="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    if(p.nav){ h += '<div class="nsa-nav"><button type="button" data-nsa-nav="-1" aria-label="Previous period">‹</button><button type="button" class="lbl" data-nsa-nav="0" title="Jump to the current period">' + escapeHtml(p.label) + '</button><button type="button" data-nsa-nav="1" aria-label="Next period"' + (S.off >= 0 && S.range !== 'day' && S.range !== 'week' && S.range !== 'month' && S.range !== 'year' ? ' disabled' : '') + '>›</button></div>'; }
+    else if(p.custom){ h += '<div class="nsa-custom"><label>From <input type="date" id="nsaFrom" value="' + p.from + '"></label><label>To <input type="date" id="nsaTo" value="' + p.to + '"></label><span class="nsa-hint">' + (nsaDiffDays(p.from, p.to) + 1) + ' days</span></div>'; }
+    else { h += '<div class="nsa-nav static"><span class="lbl">' + escapeHtml(p.label) + (fl.first ? ' · since ' + nsaDM(fl.first) + ' ' + parseDateLocal(fl.first).getFullYear() : '') + '</span></div>'; }
+    h += '</div>';
+
+    if(!all.length){ host.innerHTML = h + nsaCard('No duties logged yet', '', nsaEmpty('Analytics builds itself from the duties you log.', 'Add a duty from My Duties and your hours, earnings and patterns will appear here.')); return; }
+    if(fl.first && p.to < fl.first){ host.innerHTML = h + nsaCard('Before your records begin', '', nsaEmpty('Nothing to report for ' + escapeHtml(p.label) + '.', 'Your first logged duty is on ' + nsaDMY(fl.first) + '. This period is shown as no data, not as zero hours.')); return; }
+    if(!inR.length && p.range === 'day'){
+      var carry = all.filter(function(r){ return r.date === nsaAdd(p.from, -1) && r.startMin != null && r.endAbs > 1440; });
+      if(carry.length){ host.innerHTML = h + nsaCard('24-hour timeline', 'No duty signs on this day. A duty from the previous evening is still running into it.', nsaDayTimeline(p.from, all)); return; }
+    }
+    if(!inR.length){ host.innerHTML = h + nsaCard('No duty logged', '', nsaEmpty('No duty logged in ' + escapeHtml(p.label) + '.', 'This is not treated as a day off or zero hours — the app can only report duties that were logged. Try another period.')); return; }
+
+    /* data-quality strip */
+    var q = [];
+    if(!hasPay) q.push('<span class="warn">Pay settings not set — earnings can’t be estimated. Choose a contract type in Profile.</span>');
+    else {
+      if(unpriced) q.push('<span class="warn">' + unpriced + ' duty' + (unpriced === 1 ? '' : 's') + ' could not be priced and ' + (unpriced === 1 ? 'is' : 'are') + ' left out of earnings.</span>');
+      if(fallback) q.push('<span class="note">' + fallback + ' completed ' + (fallback === 1 ? 'duty uses' : 'duties use') + ' <b>current settings</b> because no historical settings cover ' + (fallback === 1 ? 'its date' : 'their dates') + '.</span>');
+      else if(!histN && done.length && loadHistory().periods.length === 0) q.push('<span class="note">All estimates use your <b>current settings</b>. Add historical periods in Profile for older weeks.</span>');
+    }
+    if(noTimes) q.push('<span class="warn">' + noTimes + ' duty' + (noTimes === 1 ? ' has' : 's have') + ' no sign-on/off time and count as 0 hours.</span>');
+    if(weeks.some(function(w){ return w.changed; })) q.push('<span class="note">A contract or pay setting changed inside at least one week — flagged below.</span>');
+    if(q.length) h += '<div class="nsa-q">' + q.join('') + '</div>';
+
+    /* KPIs */
+    var addDone = nsaSum(weeks, function(w){ return w.addDone; }), addProj = nsaSum(weeks, function(w){ return w.addProj; });
+    var remaining = null; var cur = weeks.filter(function(w){ return w.status === 'progress'; })[0] || (weeks.length === 1 ? weeks[0] : null);
+    if(cur && cur.status !== 'ended') remaining = { done: Math.max(0, cur.contract - cur.doneP), proj: Math.max(0, cur.contract - cur.projP) };
+    var psAll = loadPayslips(), psIn = psAll.filter(function(x){ var e = x.end || nsaAdd(x.start, 6); return e >= p.from && e <= p.to; });
+    var psGross = nsaSum(psIn, function(x){ return +x.gross; });
+    function kpi(label, val, sub, tag, cls){ return '<div class="nsa-kpi ' + (cls || '') + '"><span class="k">' + label + (tag || '') + '</span><b>' + val + '</b><small>' + sub + '</small></div>'; }
+    h += '<div class="nsa-kpis">' +
+      kpi('Paid hours worked', nsaHrs(doneP), done.length + ' completed duties · spread ' + nsaHd(nsaSum(done, function(r){ return r.spread; })), nsaTag('rec'), 'hero') +
+      kpi('Scheduled ahead', nsaHrs(upP), up.length + ' upcoming ' + (up.length === 1 ? 'duty' : 'duties') + (up.some(function(r){ return r.startMs && r.startMs < Date.now(); }) ? ' · incl. one in progress' : ''), nsaTag('proj')) +
+      kpi('Projected paid hours', nsaHrs(doneP + upP), 'worked + scheduled', nsaTag('proj')) +
+      kpi('Est. earnings so far', hasPay ? nsaEur(estDone) : '—', hasPay ? (otPeriod ? 'incl. ' + nsaEur(otDone$) + ' weekly overtime from ended weeks' : 'weekly overtime is counted with its week, not a single day') : 'Set pay in Profile', nsaTag('est')) +
+      kpi('Projected earnings', hasPay ? nsaEur(estProj) : '—', hasPay ? 'incl. ' + nsaEur(ot$) + ' est. weekly overtime' : '', nsaTag('proj')) +
+      kpi('Payslips recorded', psIn.length ? nsaEur(psGross) : '—', psIn.length ? psIn.length + ' payslip' + (psIn.length === 1 ? '' : 's') + ' ending in this period' : 'None for this period', nsaTag('act')) +
+      kpi('Additional hours', nsaHrs(addDone), 'beyond contract so far · projected ' + nsaHrs(addProj), nsaTag('rec')) +
+      (remaining ? kpi('Contract remaining', nsaHrs(remaining.done), 'this week · ' + nsaHrs(remaining.proj) + ' after scheduled duties', nsaTag('proj')) : kpi('Weeks at contract', weeks.filter(function(w){ return w.status === 'ended' && w.n && w.doneP >= w.contract; }).length + ' / ' + weeks.filter(function(w){ return w.status === 'ended' && w.n; }).length, 'completed weeks with duties logged', nsaTag('rec'))) +
+    '</div>';
+
+    /* Day timeline OR hours chart */
+    var bk = nsaBuckets(p, all), rowsHtml = '';
+    if(p.range === 'day'){
+      var tl = nsaDayTimeline(p.from, all);
+      h += '<div class="nsa-cols2">' + nsaCard('24-hour timeline', 'Sign-on, route blocks, scheduled breaks and sign-off. Overnight duties continue past midnight.', tl || nsaEmpty('No duty on this day.')) +
+        nsaCard('Day summary', '', nsaDaySummary(inR), '') + '</div>';
+    } else {
+      var hrsItems = bk.list.map(function(b){
+        var tip = [b.sub, b.state === 'none' ? 'No duty logged' : '', b.n ? b.n + ' ' + (b.n === 1 ? 'duty' : 'duties') : '', b.doneP ? 'Worked ' + nsaHrs(b.doneP) + ' paid' : '', b.upP ? 'Scheduled ' + nsaHrs(b.upP) + ' paid' : '', b.n && hasPay ? 'Est. ' + nsaEur(b.doneE + b.upE) : ''];
+        return { label: b.label, sub: b.sub, state: b.state, segs: [{ v: b.doneP / 60, cls: 'done' }, { v: b.upP / 60, cls: 'up' }], tip: nsaTip(tip), aria: nsaHrs(b.doneP + b.upP), top: (b.doneP + b.upP) ? nsaHd(b.doneP + b.upP).replace('h', '') : null };
+      });
+      var anyHrs = bk.list.some(function(b){ return b.doneP + b.upP > 0; });
+      h += '<div class="nsa-cols2">' + nsaCard('Working hours', 'Paid hours per ' + ({ day: 'day', week: 'week', month: 'month', year: 'year' })[bk.mode] + (bk.mode === 'week' ? ' (Sun–Sat, trimmed at the period edges)' : ''),
+          anyHrs ? nsaStack(hrsItems, { fmtY: function(v){ return Math.round(v * 10) / 10 + 'h'; }, aria: 'Paid hours', minMax: 8 }) + nsaLegend([['l-done', 'Worked'], ['l-up', 'Scheduled'], ['l-none', 'No duty logged'], ['l-before', 'Before records']]) : nsaEmpty('No paid hours in this period.', 'Duties without sign-on/off times count as zero.'), '', nsaTag('rec'));
+      var estItems = bk.list.map(function(b){
+        var wk = null;
+        return { label: b.label, sub: b.sub, state: b.state, segs: [{ v: b.doneE, cls: 'done' }, { v: b.upE, cls: 'up' }], tip: nsaTip([b.sub, b.state === 'none' ? 'No duty logged' : '', b.n ? 'Duty earnings (own dates)' : '', b.doneE ? 'Worked ' + nsaEur(b.doneE) : '', b.upE ? 'Scheduled ' + nsaEur(b.upE) : '', 'Weekly overtime not included']), aria: nsaEur(b.doneE + b.upE), top: (b.doneE + b.upE) ? Math.round(b.doneE + b.upE) : null };
+      });
+      h += nsaCard('Earnings trend', 'Estimated duty earnings by date. Weekly overtime is shown in the totals above and the week table, not spread across days.',
+          hasPay && bk.list.some(function(b){ return b.doneE + b.upE > 0; }) ? nsaStack(estItems, { fmtY: function(v){ return '€' + Math.round(v); }, aria: 'Estimated earnings', minMax: 100 }) + nsaLegend([['l-done', 'Estimated, worked'], ['l-up', 'Projected']]) : nsaEmpty(hasPay ? 'No priced duties in this period.' : 'Pay settings are not set.', hasPay ? '' : 'Choose a contract type in Profile to see estimated earnings.'), '', nsaTag('est')) + '</div>';
+    }
+
+    /* Contract performance */
+    h += '<div class="nsa-cols2">' + nsaContractCard(weeks, p, all) + nsaPayCard(psIn, all, hasPay) + '</div>';
+
+    /* Patterns */
+    h += nsaPatternsCard(done, inR, all, p) ;
+
+    /* distributions */
+    h += '<div class="nsa-cols3">' + nsaRouteCard(inR) + nsaShiftCard(inR) + (p.range === 'day' ? '' : nsaWeekdayCard(inR)) + '</div>';
+    if(p.range !== 'day') h += nsaRotaCard(weeks, p);
+    h += nsaRecentCard(all);
+    h += nsaMethod(weeks, inR, fallback);
+    host.innerHTML = h;
+  }
+  function nsaDaySummary(rs){
+    var done = rs.filter(function(r){ return r.done; });
+    return '<div class="nsa-mini">' + [['Duties', rs.length], ['Spread', nsaHrs(nsaSum(rs, function(r){ return r.spread; }))], ['Working time', nsaHrs(nsaSum(rs, function(r){ return r.work; }))], ['Breaks', nsaHrs(nsaSum(rs, function(r){ return r.brk; }))], ['Paid hours', nsaHrs(nsaSum(rs, function(r){ return r.paid; }))], ['Est. duty pay', (rs.some(function(r){ return r.pay != null; })) ? nsaEur(nsaSum(rs, function(r){ return r.pay; })) : '—']].map(function(x){ return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' + (done.length < rs.length ? '<p class="nsa-note">Includes duties not yet worked (' + (rs.length - done.length) + ').</p>' : '');
+  }
+  function nsaContractCard(weeks, p, all){
+    var title = 'Contract performance';
+    if(!weeks.length) return nsaCard(title, '', nsaEmpty('No weeks end inside this period.', 'Weekly contract performance is reported for the period containing each week’s Saturday.'));
+    var shown = weeks.length > 52 ? weeks.slice(weeks.length - 52) : weeks;
+    var items = shown.map(function(w){
+      var cls = !w.n ? 'none' : w.status === 'ended' ? (w.doneP >= w.contract ? 'ok' : 'low') : 'prog';
+      var diff = w.projP - w.contract;
+      var tip = [nsaDM(w.sun) + ' – ' + nsaDM(w.sat) + (w.cycle ? ' · rota week ' + w.cycle : ''), !w.n ? 'No duty logged' : '', w.n ? 'Paid ' + nsaHrs(w.doneP) + (w.upP ? ' worked + ' + nsaHrs(w.upP) + ' scheduled' : '') : '', 'Contract ' + nsaHrs(w.contract), w.n ? (w.status === 'ended' ? (diff >= 0 ? 'Additional ' + nsaHrs(diff) : 'Short by ' + nsaHrs(-diff)) : 'Week ' + (w.status === 'progress' ? 'in progress' : 'not started') + ' · projected ' + (diff >= 0 ? '+' : '') + nsaHrs(diff)) : '', w.changed ? '⚑ Contract changed during this week; Saturday’s value is used' : ''];
+      return { label: nsaDM(w.sun), sub: 'Week of ' + nsaDM(w.sun), state: w.n ? 'data' : 'none', cls: 'c-' + cls, segs: [{ v: w.doneP / 60, cls: 'done' }, { v: w.upP / 60, cls: 'up' }], tick: w.contract / 60, tip: nsaTip(tip), aria: nsaHrs(w.projP) + ' of ' + nsaHrs(w.contract), top: null };
+    });
+    var ended = weeks.filter(function(w){ return w.status === 'ended'; }), withDuty = ended.filter(function(w){ return w.n; });
+    var atC = withDuty.filter(function(w){ return w.doneP >= w.contract; }).length, noD = ended.length - withDuty.length;
+    var chg = weeks.filter(function(w){ return w.changed; }).length;
+    var stat = '<div class="nsa-mini">' + [['Weeks at contract', atC + ' of ' + withDuty.length], ['Under contract', (withDuty.length - atC)], ['In progress / ahead', weeks.length - ended.length], ['No duty logged', noD], ['Additional hours', nsaHrs(nsaSum(weeks, function(w){ return w.addDone; }))], ['Projected additional', nsaHrs(nsaSum(weeks, function(w){ return w.addProj; }))]].map(function(x){ return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>';
+    var body = stat + nsaStack(items, { fmtY: function(v){ return Math.round(v) + 'h'; }, aria: 'Weekly paid hours against contract', minMax: 30 }) + nsaLegend([['l-ok', 'At / over contract'], ['l-low', 'Under contract'], ['l-prog', 'In progress / ahead'], ['l-tickk', 'Contract']]);
+    if(weeks.length > 52) body += '<p class="nsa-note">Chart shows the latest 52 of ' + weeks.length + ' weeks; totals use all of them.</p>';
+    if(chg) body += '<p class="nsa-note">⚑ ' + chg + ' week' + (chg === 1 ? '' : 's') + ' had a settings change mid-week. The contract in force on Saturday is applied to the whole week — a reporting convention used here, not an official payroll rule.</p>';
+    // history of contract changes inside the period
+    var ps = loadHistory().periods.filter(function(x){ return x.to >= p.from && x.from <= p.to; }).sort(function(a, b){ return a.from < b.from ? -1 : 1; });
+    if(ps.length) body += '<div class="nsa-hist"><b>Contract &amp; rate periods in range</b>' + ps.map(function(x){ return '<span>' + nsaDM(x.from) + ' – ' + nsaDM(x.to) + ' · ' + (x.contractHours ? x.contractHours + ' h' : 'default hours') + (x.hourlyRate ? ' · €' + x.hourlyRate.toFixed(2) + '/h' : '') + '</span>'; }).join('') + '</div>';
+    return nsaCard(title, 'Paid hours per Sun–Sat week against the contract in force on the week’s Saturday. No monthly target is invented.', body, '', nsaTag('rec'));
+  }
+  function nsaPayCard(psIn, all, hasPay){
+    var title = 'Actual vs estimated pay';
+    if(!psIn.length) return nsaCard(title, '', nsaEmpty('No payslips recorded for this period.', 'Record payslips on the Pay page to compare what you were paid with the app’s estimate.'), '', nsaTag('act'));
+    var rows = psIn.slice().sort(function(a, b){ return a.start < b.start ? -1 : 1; }).map(function(x){
+      var s = x.start, e = x.end || nsaAdd(x.start, 6), rs = all.filter(function(r){ return r.date >= s && r.date <= e; });
+      var est = nsaSum(rs.filter(function(r){ return r.pay != null; }), function(r){ return r.pay; }), aligned = parseDateLocal(s).getDay() === 0 && nsaDiffDays(s, e) === 6, otA = 0;
+      if(aligned){ var w = nsaWeek(s, all); otA = w.ot; est += otA; }
+      var fb = rs.some(function(r){ return r.basis === 'fallback'; });
+      return { x: x, s: s, e: e, est: est, n: rs.length, aligned: aligned, fb: fb, gross: +x.gross, diff: (+x.gross) - est };
+    });
+    var items = rows.map(function(r){ return { label: nsaDM(r.s), sub: nsaDM(r.s) + ' – ' + nsaDM(r.e), state: 'data', segs: [{ v: r.gross, cls: 'actual' }], marker: hasPay && r.n ? { v: r.est, cls: 'est' } : null, tip: nsaTip([nsaDM(r.s) + ' – ' + nsaDM(r.e), 'Payslip (actual) ' + nsaEur(r.gross), r.n ? 'Estimate now ' + nsaEur(r.est) : 'No duties logged for this payslip', r.n ? 'Difference ' + (r.diff >= 0 ? '+' : '−') + nsaEur(Math.abs(r.diff)) : '', r.aligned ? '' : 'Payslip dates are not a Sun–Sat week: weekly overtime estimate omitted', r.fb ? 'Estimate uses current settings (no history for these dates)' : '']), aria: nsaEur(r.gross), top: null }; });
+    var tot = nsaSum(rows, function(r){ return r.gross; }), totE = nsaSum(rows.filter(function(r){ return r.n; }), function(r){ return r.est; }), cmp = rows.filter(function(r){ return r.n; });
+    var table = '<div class="nsa-table"><div class="th"><span>Period</span><span>Actual</span><span>Estimate</span><span>Diff</span></div>' + rows.map(function(r){ return '<div><span>' + nsaDM(r.s) + ' – ' + nsaDM(r.e) + (r.fb ? ' <i title="Estimate uses current settings">≈</i>' : '') + '</span><span>' + nsaEur(r.gross) + '</span><span>' + (r.n ? nsaEur(r.est) : '—') + '</span><span class="' + (r.n ? (r.diff >= 0 ? 'pos' : 'neg') : '') + '">' + (r.n ? (r.diff >= 0 ? '+' : '−') + nsaEur(Math.abs(r.diff)) : '—') + '</span></div>'; }).join('') + '</div>';
+    var body = nsaStack(items, { fmtY: function(v){ return '€' + Math.round(v); }, aria: 'Payslips against estimates', minMax: 100 }) + nsaLegend([['l-actual', 'Payslip (actual)'], ['l-est', 'Estimate now']]) + table +
+      (cmp.length ? '<p class="nsa-note">Across ' + cmp.length + ' comparable payslip' + (cmp.length === 1 ? '' : 's') + ': actual ' + nsaEur(cmp.reduce(function(a, r){ return a + r.gross; }, 0)) + ' vs estimate ' + nsaEur(totE) + '. Estimates are approximate — they follow the app’s rate card and your recorded settings, not your payroll.</p>' : '');
+    return nsaCard(title, 'Payslip gross pay you recorded, set against the app’s estimate for the same dates.', body, '', nsaTag('act'));
+  }
+
+  function nsaPatternsCard(done, inR, all, p){
+    var tile = function(k, v, s){ return '<div class="nsa-pt"><span>' + k + '</span><b>' + v + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>'; };
+    var w = done.filter(function(r){ return !r.noTimes; });
+    if(!w.length) return nsaCard('Driver working patterns', '', nsaEmpty('No completed duties with times in this period.', 'Patterns are calculated from completed duties only, so scheduled duties never inflate them.'), '', nsaTag('rec'));
+    var avg = function(f){ return nsaSum(w, f) / w.length; };
+    var withBrk = w.filter(function(r){ return r.brk > 0; }), sOn = nsaCircMean(w.map(function(r){ return r.startMin; })), sOff = nsaCircMean(w.map(function(r){ return r.endMin; }).filter(function(x){ return x != null; }));
+    var early = w.reduce(function(a, r){ return r.startMin < a.startMin ? r : a; }, w[0]), late = w.reduce(function(a, r){ return r.endAbs > a.endAbs ? r : a; }, w[0]);
+    var byDow = {}; w.forEach(function(r){ var k = parseDateLocal(r.date).getDay(); (byDow[k] = byDow[k] || { n: 0, m: 0 }); byDow[k].n++; byDow[k].m += r.paid; });
+    var busy = Object.keys(byDow).sort(function(a, b){ return byDow[b].n - byDow[a].n || byDow[b].m - byDow[a].m; }).slice(0, 2).map(function(k){ return NSA_DAYS[k] + ' (' + byDow[k].n + ')'; }).join(', ');
+    // rest between consecutive duties (all logged duties, so a rest that straddles the period edge is still measured)
+    var seq = all.filter(function(r){ return r.startMs != null && r.endMs != null; }).sort(function(a, b){ return a.startMs - b.startMs; }), minM = Math.round((loadProfile().minRestHours || 0) * 60), rests = [];
+    for(var i = 1; i < seq.length; i++){ var a = seq[i - 1], b = seq[i], endD = nsaDateOf(a.endMs); if(endD < p.from || endD > p.to) continue; rests.push({ gap: Math.round((b.startMs - a.endMs) / 60000), a: a, b: b }); }
+    var below = rests.filter(function(r){ return minM > 0 && r.gap < minM; });
+    var shortest = rests.slice().sort(function(a, b){ return a.gap - b.gap; })[0];
+    var restHtml = rests.length ? tile('Average rest between duties', nsaHrs(rests.reduce(function(a, r){ return a + r.gap; }, 0) / rests.length), rests.length + (rests.length === 1 ? ' gap' : ' gaps') + ' measured') +
+        tile('Shortest rest', nsaHrs(shortest.gap), 'Duty ' + escapeHtml(shortest.a.d.dutyNumber || '—') + ' → ' + escapeHtml(shortest.b.d.dutyNumber || '—') + ' · ' + nsaDM(shortest.b.date)) +
+        tile('Against your minimum', minM > 0 ? (below.length ? below.length + ' below ' + nsaHd(minM) : 'All ≥ ' + nsaHd(minM)) : 'Not set', minM > 0 ? 'Minimum rest from Profile' + (below.length ? ' · see list below' : '') : 'Set a minimum rest in Profile') : tile('Rest between duties', '—', 'Needs at least two logged duties');
+    var belowList = below.length ? '<div class="nsa-hist warnlist"><b>Rest below your ' + nsaHd(minM) + ' minimum</b>' + below.slice(0, 6).map(function(r){ return '<span>' + nsaDM(r.a.date) + ' → ' + nsaDM(r.b.date) + ' · ' + (r.gap < 0 ? 'duties overlap' : nsaHrs(r.gap) + ' rest') + '</span>'; }).join('') + (below.length > 6 ? '<span>+ ' + (below.length - 6) + ' more</span>' : '') + '</div>' : '';
+    var body = '<div class="nsa-pts">' + tile('Average duty duration', nsaHrs(avg(function(r){ return r.spread; })), 'sign-on to sign-off') + tile('Average paid hours', nsaHrs(avg(function(r){ return r.paid; })), 'same basis as My Duties') + tile('Average working time', nsaHrs(avg(function(r){ return r.work; })), 'spread minus breaks') +
+      tile('Average break', withBrk.length ? nsaHrs(nsaSum(withBrk, function(r){ return r.brk; }) / withBrk.length) : '—', withBrk.length ? 'across ' + withBrk.length + (withBrk.length === 1 ? ' duty' : ' duties') + ' with a break' : 'no scheduled breaks logged') +
+      tile('Average sign-on', sOn == null ? '—' : nsaClock(sOn), 'circular average of clock times') + tile('Average sign-off', sOff == null ? '—' : nsaClock(sOff), 'circular average of clock times') +
+      tile('Earliest sign-on', fmtTime(early.d.start), nsaDM(early.date)) + tile('Latest sign-off', nsaClock(late.endAbs), nsaDM(late.date) + ' · Duty ' + escapeHtml(late.d.dutyNumber || '—')) +
+      tile('Busiest working days', busy || '—', 'by completed duties') + restHtml + '</div>' + belowList;
+    return nsaCard('Driver working patterns', 'Based on ' + w.length + ' completed ' + (w.length === 1 ? 'duty' : 'duties') + ' in this period. Rest uses all logged duties.', body, 'nsa-wide', nsaTag('rec'));
+  }
+  function nsaDateOf(ms){ return ymdStr(new Date(ms)); }
+  var NSA_RT = null;
+  function nsaRoutesOf(r){ if(!NSA_RT) NSA_RT = {}; var k = r.id + '|' + r.date; if(!NSA_RT[k]){ var o = null; try{ o = dashRoutes(r.d); }catch(e){} var bl = []; try{ bl = dashBlocks((o && o.g) || []); }catch(e){} NSA_RT[k] = { routes: (o && o.routes) || [], blocks: bl, sheet: !!(o && o.g && o.g.length) }; } return NSA_RT[k]; }
+  function nsaRouteCard(inR){
+    NSA_RT = null; var m = {}, tot = 0, none = 0, mins = 0;
+    inR.forEach(function(r){ var o = nsaRoutesOf(r); if(!o.routes.length){ none++; return; } o.routes.forEach(function(rt){ var e = m[rt] || (m[rt] = { n: 0, mins: 0, multi: 0 }); e.n++; tot++; if(o.routes.length > 1) e.multi++; }); o.blocks.forEach(function(b){ if(b.r && m[b.r] && b.end > b.start){ m[b.r].mins += b.end - b.start; mins += b.end - b.start; } }); });
+    var keys = Object.keys(m).sort(function(a, b){ return m[b].n - m[a].n || (a < b ? -1 : 1); });
+    if(!keys.length) return nsaCard('Route distribution', '', nsaEmpty('No route information for these duties.', none ? none + ' duties have no route on the roster or route sheet.' : ''));
+    var max = m[keys[0]].n, shown = keys.slice(0, 10);
+    var rows = shown.map(function(k){ var e = m[k], tip = nsaTip(['Route ' + k, e.n + ' duties include this route', e.multi ? e.multi + ' of them also include other routes' : '', e.mins ? 'About ' + nsaHrs(e.mins) + ' timed on this route (route sheet)' : '']); return '<button type="button" class="nsa-hbar" data-tip="' + tip + '"><b class="dr-chip ' + routeCls(k) + '">' + escapeHtml(k) + '</b><span class="tr"><i style="width:' + (e.n / max * 100) + '%"></i></span><em>' + e.n + '</em></button>'; }).join('');
+    return nsaCard('Route distribution', 'Duties that include each route. A duty on two routes counts once for each, so shares can add to more than the duty count.', rows + (keys.length > 10 ? '<p class="nsa-note">+ ' + (keys.length - 10) + ' more routes.</p>' : '') + (none ? '<p class="nsa-note">' + none + ' duties without route information are not shown.</p>' : ''), '', nsaTag('rec'));
+  }
+  function nsaShiftCard(inR){
+    var ks = [['early', 'Early'], ['day', 'Day'], ['late', 'Late'], ['night', 'Night']], m = {}; inR.forEach(function(r){ if(!r.shift) return; var e = m[r.shift.k] || (m[r.shift.k] = { n: 0, p: 0 }); e.n++; e.p += r.paid; });
+    var tot = 0; ks.forEach(function(k){ tot += (m[k[0]] || { n: 0 }).n; });
+    if(!tot) return nsaCard('Shift distribution', '', nsaEmpty('No shifts with a sign-on time.'));
+    var bar = '<div class="nsa-split">' + ks.map(function(k){ var e = m[k[0]]; if(!e) return ''; return '<button type="button" class="sh-' + k[0] + '" style="flex:' + e.n + '" data-tip="' + nsaTip([k[1] + ' shift', e.n + ' duties · ' + Math.round(e.n / tot * 100) + '%', 'Average ' + nsaHrs(e.p / e.n) + ' paid']) + '">' + (e.n / tot > .09 ? Math.round(e.n / tot * 100) + '%' : '') + '</button>'; }).join('') + '</div>';
+    var leg = '<ul class="nsa-leg">' + ks.map(function(k){ var e = m[k[0]]; return '<li><i class="sh-' + k[0] + '"></i><span>' + k[1] + '</span><b>' + (e ? e.n : 0) + '</b><small>' + (e ? 'avg ' + nsaHd(e.p / e.n) : '—') + '</small></li>'; }).join('') + '</ul>';
+    return nsaCard('Shift distribution', 'Early starts before 10:00, Day to 13:30, Late after, Night 20:00–04:00 (the app’s own shift bands).', bar + leg, '', nsaTag('rec'));
+  }
+  function nsaWeekdayCard(inR){
+    var m = [0,1,2,3,4,5,6].map(function(){ return { n: 0, p: 0, dn: 0 }; }), w = inR.filter(function(r){ return !r.noTimes; });
+    w.forEach(function(r){ var k = parseDateLocal(r.date).getDay(); m[k].n++; m[k].p += r.paid; });
+    if(!w.length) return nsaCard('Weekday pattern', '', nsaEmpty('No duties with times.'));
+    var items = m.map(function(e, i){ return { label: NSA_DAYS[i], sub: NSA_DAYS[i], state: e.n ? 'data' : 'none', segs: [{ v: e.n ? e.p / e.n / 60 : 0, cls: 'done' }], tip: nsaTip([NSA_DAYS[i], e.n + ' ' + (e.n === 1 ? 'duty' : 'duties'), e.n ? 'Average ' + nsaHrs(e.p / e.n) + ' paid' : 'No duty logged on this weekday']), aria: e.n + ' duties', top: e.n ? e.n + '×' : null }; });
+    return nsaCard('Weekday pattern', 'Average paid hours per duty, with the number of duties on each weekday above the bar.', nsaStack(items, { fmtY: function(v){ return Math.round(v) + 'h'; }, aria: 'Average paid hours by weekday', minMax: 8 }), '', nsaTag('rec'));
+  }
+  function nsaRotaCard(weeks, p){
+    if(window.__GARAGE && window.__GARAGE !== 'ringsend') return '';
+    var ended = weeks.filter(function(w){ return w.status === 'ended' && w.n; });
+    var cur = currentCycleWeek(new Date()), m = [1,2,3,4,5].map(function(i){ var ws = ended.filter(function(w){ return w.cycle === i; }); return { i: i, n: ws.length, p: nsaSum(ws, function(w){ return w.doneP; }), c: nsaSum(ws, function(w){ return w.contract; }) }; });
+    if(!ended.length) return nsaCard('Five-week rota cycle', '', nsaEmpty('No completed weeks in this period.', 'The rota view averages completed weeks by their place in the 5-week cycle.'), '', nsaTag('rec'));
+    var items = m.map(function(e){ return { label: 'Week ' + e.i, sub: 'Rota week ' + e.i, state: e.n ? 'data' : 'none', cls: e.i === cur ? 'cur' : '', segs: [{ v: e.n ? e.p / e.n / 60 : 0, cls: 'done' }], tick: e.n ? e.c / e.n / 60 : null, tip: nsaTip(['Rota week ' + e.i + (e.i === cur ? ' (this week’s position)' : ''), e.n ? e.n + ' completed ' + (e.n === 1 ? 'week' : 'weeks') : 'No completed weeks in this period', e.n ? 'Average ' + nsaHrs(e.p / e.n) + ' paid' : '', e.n ? 'Average contract ' + nsaHrs(e.c / e.n) : '']), aria: e.n + ' weeks', top: e.n ? nsaHd(e.p / e.n).replace('h', '') : null }; });
+    return nsaCard('Five-week rota cycle', 'Average paid hours of completed weeks by position in the Zone 3 five-week cycle (the same cycle shown elsewhere in the app). This week is rota week ' + cur + '.', nsaStack(items, { fmtY: function(v){ return Math.round(v) + 'h'; }, aria: 'Average paid hours by rota week', minMax: 30 }) + nsaLegend([['l-done', 'Average paid'], ['l-tickk', 'Average contract']]), 'nsa-wide', nsaTag('rec'));
+  }
+  function nsaRecentCard(all){
+    var now = Date.now(), rs = all.filter(function(r){ return r.startMs != null && r.startMs <= now; }).sort(function(a, b){ return b.startMs - a.startMs; }).slice(0, 8);
+    if(!rs.length) return nsaCard('Recent duty activity', '', nsaEmpty('No duties have started yet.'));
+    var rows = rs.map(function(r){
+      var o = nsaRoutesOf(r), hasD = false; try{ hasD = !!detailForDuty(r.d.dutyNumber, r.date); }catch(e){}
+      var chips = o.routes.length ? o.routes.slice(0, 3).map(function(x){ return '<b class="dr-chip ' + routeCls(x) + '">' + escapeHtml(x) + '</b>'; }).join('') : '<span class="nsa-dim">—</span>';
+      var att = hasD ? 'data-detail-duty="' + nsaA(r.id) + '"' : 'data-nsa-edit="' + nsaA(r.id) + '"';
+      return '<button type="button" class="nsa-recent" ' + att + '><span class="d">' + nsaDM(r.date) + '<small>' + NSA_DAYS[parseDateLocal(r.date).getDay()] + '</small></span><span class="n">Duty ' + escapeHtml(r.d.dutyNumber || '—') + '</span><span class="rt">' + chips + '</span><span class="t">' + fmtTime(r.d.start) + '–' + fmtTime(r.d.end) + '</span><span class="h">' + nsaHrs(r.paid) + '</span><span class="e">' + (r.pay != null ? nsaEur(r.pay) : '—') + (r.basis === 'fallback' ? ' <i title="Estimate uses current settings">≈</i>' : '') + '</span><span class="s">' + (r.done ? 'Completed' : 'In progress') + '</span><span class="go">' + (hasD ? 'Trip details ›' : 'Edit ›') + '</span></button>';
+    }).join('');
+    return nsaCard('Recent duty activity', 'Latest duties across all your records, not limited to the period above. Select one to open it.', '<div class="nsa-recent-list">' + rows + '</div>', 'nsa-wide', nsaTag('est'));
+  }
+  function nsaMethod(weeks, inR, fallback){
+    var hist = loadHistory(), allr = nsaRecs(), fl = nsaFirstLast(allr), missing = 0;
+    if(fl.first){ var seen = {}; allr.forEach(function(r){ seen[r.date] = 1; }); var end = fl.last < nsaToday() ? fl.last : nsaToday(); for(var d = fl.first; d <= end; d = nsaAdd(d, 1)){ if(!seen[d]) missing++; } }
+    var li = function(x){ return '<li>' + x + '</li>'; };
+    return '<details class="nsa-card nsa-method"><summary><span>Data quality &amp; how these figures are worked out</span><i>▾</i></summary><div class="nsa-mbody"><div class="nsa-mgrid"><div><h4>How it is calculated</h4><ul>' +
+      li('<b>Paid hours</b> use the same rule as My Duties: spread minus breaks, or the full spread when your breaks are paid. Spread, working time and break time are reported separately.') +
+      li('<b>Duty earnings</b> use the pay settings in force on each duty’s own date, so a rate change part-way through a week prices each duty correctly.') +
+      li('<b>Weeks</b> run Sunday to Saturday. A week’s contract and its weekly overtime estimate use the settings in force on its <b>Saturday</b> and are reported in the period containing that Saturday. This is a reporting convention in this app, not an official payroll rule, and weeks with a mid-week change are flagged ⚑.') +
+      li('<b>Weekly overtime</b> is an approximation from the rate card (non-hourly contracts). It is counted once a week has ended and included in projections; it is never spread across days.') +
+      li('<b>Completed</b> follows My Duties: a duty is completed once its sign-off has passed. An overnight duty stays “in progress” until the following day.') +
+      '</ul></div><div><h4>What the labels mean</h4><ul>' +
+      li(nsaTag('rec') + ' counted from duties you logged') + li(nsaTag('est') + ' worked out from pay settings — an estimate') + li(nsaTag('proj') + ' includes scheduled duties not yet worked') + li(nsaTag('act') + ' figures typed in from your payslips') +
+      li('<b>No duty logged</b> means nothing was recorded for that day. It is not assumed to be a rest day or zero hours.') + li('<b>Before records</b> means earlier than your first logged duty.') + li('<b>≈</b> marks an estimate that used current settings because no historical settings cover that date.') +
+      '</ul></div><div><h4>Your records</h4><ul>' + li(allr.length + ' duties logged' + (fl.first ? ' from ' + nsaDM(fl.first) + ' ' + parseDateLocal(fl.first).getFullYear() : '')) + li(missing + ' day' + (missing === 1 ? '' : 's') + ' with no duty logged between your first and latest duty') + li(hist.periods.length ? hist.periods.length + ' historical settings period' + (hist.periods.length === 1 ? '' : 's') + ' recorded' : 'No historical settings recorded') + li(fallback ? fallback + ' completed duties in view use current settings' : 'Every completed duty in view has settings that cover its date or needs no history') + li(loadPayslips().length + ' payslip' + (loadPayslips().length === 1 ? '' : 's') + ' recorded') + '</ul></div></div></div></details>';
+  }
+
+  /* ---- events + tooltip ---- */
+  function nsaWire(host){
+    var tip = document.getElementById('nsaTip'); if(!tip){ tip = document.createElement('div'); tip.id = 'nsaTip'; tip.className = 'nsa-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip); }
+    var cur = null;
+    function show(el){
+      var txt = el.getAttribute('data-tip'); if(!txt){ hide(); return; } cur = el;
+      tip.innerHTML = txt.split('\n').map(function(l, i){ return i === 0 ? '<b>' + escapeHtml(l) + '</b>' : '<span>' + escapeHtml(l) + '</span>'; }).join('');
+      tip.hidden = false; var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, x = r.left + r.width / 2 - tw / 2, y = r.top - th - 8;
+      if(y < 6) y = r.bottom + 8; x = Math.max(6, Math.min(window.innerWidth - tw - 6, x)); tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    }
+    function hide(){ tip.hidden = true; cur = null; }
+    host.addEventListener('pointerover', function(e){ if(e.pointerType && e.pointerType !== 'mouse') return; var el = e.target.closest('[data-tip]'); if(el) show(el); });
+    host.addEventListener('pointerout', function(e){ if(e.pointerType && e.pointerType !== 'mouse') return; if(e.target.closest('[data-tip]')) hide(); });
+    host.addEventListener('focusin', function(e){ var el = e.target.closest('[data-tip]'); if(el) show(el); });
+    host.addEventListener('focusout', hide);
+    document.addEventListener('scroll', hide, true);
+    host.addEventListener('keydown', function(e){ if(e.key === 'Escape') hide(); });
+    host.addEventListener('click', function(e){
+      var t = e.target, el;
+      if((el = t.closest('[data-nsa-range]'))){ var S = nsaS(); S.range = el.getAttribute('data-nsa-range'); S.off = 0; if(S.range === 'custom' && !S.from){ S.to = nsaToday(); S.from = nsaAdd(S.to, -27); } hide(); nsaRender(); return; }
+      if((el = t.closest('[data-nsa-nav]'))){ var S2 = nsaS(), v = +el.getAttribute('data-nsa-nav'); S2.off = v === 0 ? 0 : S2.off + v; hide(); nsaRender(); return; }
+      if((el = t.closest('[data-nsa-edit]'))){ openEdit(el.getAttribute('data-nsa-edit')); return; }
+      var tp = t.closest('[data-tip]'); if(tp && !t.closest('[data-detail-duty]')){ if(cur === tp && !tip.hidden) hide(); else show(tp); } else hide();
+    });
+    host.addEventListener('change', function(e){ if(e.target.id === 'nsaFrom' || e.target.id === 'nsaTo'){ var S = nsaS(), a = document.getElementById('nsaFrom').value, b = document.getElementById('nsaTo').value; if(a && b){ S.from = a; S.to = b; nsaRender(); } } });
+  }
+
+  window.__nsa = { recs: nsaRecs, week: nsaWeek, payCard: payCardHtml, paid: dutyPaidMins, est: estimateDutyPay, withHist: withHist, contract: contractMins, ot: overtimeEstimate, scan: dutyScan, duties: function(){ return duties; } }; /* read-only handle used by the automated tests */
+
+  /* =====================================================================
+     PREFERENCES & SETTINGS 2.0 (Layout 3 only) — Phase 5
+     A new shell (category navigation + panels) that drives the app's EXISTING engines:
+       theme/layout -> the existing [data-theme-choice] / [data-layout-choice] handlers
+       reminders    -> the existing Notification + scheduleReminders code and dublinbus_remindmins
+       calendar     -> the existing dutyIcsEvent/downloadIcs export
+       backup       -> buildBackupObject / exportBackup (+ optional passcode lock) and the QR transfer
+     New in this phase: backup status + change tracking, validated restore preview with per-item choices,
+     device preferences in backups (v4, additive), and a safeguarded "clear device data".
+     ===================================================================== */
+  var NSS_CATS = [
+    { id: 'general', label: 'General', icon: 'M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM19.4 13a7.6 7.6 0 0 0 0-2l2-1.5-2-3.5-2.3 1a7.5 7.5 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.5 7.5 0 0 0-1.7 1l-2.3-1-2 3.5 2 1.5a7.6 7.6 0 0 0 0 2l-2 1.5 2 3.5 2.3-1c.5.4 1.1.8 1.7 1l.4 2.5h4l.4-2.5c.6-.2 1.2-.6 1.7-1l2.3 1 2-3.5z', desc: 'Garage, profile and about' },
+    { id: 'appearance', label: 'Appearance', icon: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7.2-9-7.2zM7.5 12a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm3-4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z', desc: 'Light, dark or automatic' },
+    { id: 'layout', label: 'Layout', icon: 'M4 4h16v16H4zM4 9h16M9 9v11', desc: 'Choose how the app is arranged' },
+    { id: 'notifications', label: 'Notifications', icon: 'M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0', desc: 'Sign-on reminders' },
+    { id: 'calendar', label: 'Calendar', icon: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', desc: 'Export duties to your calendar' },
+    { id: 'data', label: 'Data & privacy', icon: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4', desc: 'What is stored, and clearing it' },
+    { id: 'backup', label: 'Backup & restore', icon: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5', desc: 'Download, send and restore' }
+  ];
+  function nssSvg(path){ return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>'; }
+  function nssCat(){ return window.__nssCat || 'general'; }
+  var NSS_PREFIX = 'dublinbus_';
+  function nssLS(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function nssLayout(){ var v = document.documentElement.getAttribute('data-layout'); return v === 'new' || v === 'dash' ? v : 'classic'; }
+  function nssTheme(){ var v = nssLS('dublinbus_theme'); return v === 'light' || v === 'dark' ? v : 'auto'; }
+  function nssN(n, one, many){ return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  function nssFmtWhen(iso){ var d = new Date(iso); if(isNaN(d)) return ''; return d.toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' }); }
+  function nssAgo(iso){ var ms = Date.now() - new Date(iso).getTime(); if(isNaN(ms)) return ''; var m = Math.floor(ms / 60000); if(m < 1) return 'just now'; if(m < 60) return nssN(m, 'minute') + ' ago'; var h = Math.floor(m / 60); if(h < 24) return nssN(h, 'hour') + ' ago'; var d = Math.floor(h / 24); return nssN(d, 'day') + ' ago'; }
+  function nssGarageName(){ var id = window.__GARAGE || 'ringsend', n = ''; try{ GARAGE_LIST.forEach(function(g){ if(g.id === id) n = g.name; }); }catch(e){} return n || (id === 'ringsend' ? 'Ringsend' : id); }
+
+  /* ---- change tracking for backups ---- */
+  function nssFnv(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; } return h.toString(16); }
+  function nssCounts(){ var h = loadHistory(); return { duties: duties.length, incidents: incidents.length, payslips: loadPayslips().length, periods: h.periods.length }; }
+  function nssSig(){
+    var h = loadHistory();
+    return nssFnv(JSON.stringify([duties, incidents, loadProfile(), loadPaySettings(), nssLS('dublinbus_remindmins') || '30', loadPayslips(), h.periods, h.currentFrom]));
+  }
+  function nssMarkBackup(){ try{ localStorage.setItem('dublinbus_lastbackup_meta', JSON.stringify({ sig: nssSig(), counts: nssCounts() })); }catch(e){} }
+  function nssBackupStatus(){
+    var last = nssLS('dublinbus_lastbackup'), c = nssCounts(), has = c.duties + c.incidents + c.payslips + c.periods > 0, meta = null;
+    try{ meta = JSON.parse(nssLS('dublinbus_lastbackup_meta') || 'null'); }catch(e){}
+    if(!last) return { k: has ? 'never' : 'empty', last: null, c: c };
+    if(!meta || !meta.sig) return { k: 'unknown', last: last, c: c };
+    if(meta.sig === nssSig()) return { k: 'current', last: last, c: c };
+    var parts = [], m = meta.counts || {};
+    [['duties', 'duty', 'duties'], ['incidents', 'incident', 'incidents'], ['payslips', 'payslip', 'payslips'], ['periods', 'history period', 'history periods']].forEach(function(t){
+      var d = (c[t[0]] || 0) - (m[t[0]] || 0); if(d > 0) parts.push(d + ' new ' + (d === 1 ? t[1] : t[2])); else if(d < 0) parts.push(-d + ' ' + (-d === 1 ? t[1] : t[2]) + ' removed');
+    });
+    return { k: 'changed', last: last, c: c, parts: parts };
+  }
+
+  /* ---- modal ---- */
+  function nssModal(o){
+    var prev = document.activeElement, ov = document.createElement('div');
+    ov.className = 'nss-ov'; ov.innerHTML = '<div class="nss-modal' + (o.danger ? ' danger' : '') + '" role="dialog" aria-modal="true" aria-labelledby="nssMT"><header><h3 id="nssMT">' + o.title + '</h3>' + (o.persistent ? '' : '<button type="button" class="nss-x" data-nss-close aria-label="Close">×</button>') + '</header><div class="nss-mbody"></div><footer></footer></div>';
+    document.body.appendChild(ov); document.documentElement.classList.add('nss-modal-open');
+    var api = { el: ov, body: ov.querySelector('.nss-mbody'), foot: ov.querySelector('footer'), close: function(){ if(!ov.parentNode) return; ov.parentNode.removeChild(ov); document.removeEventListener('keydown', key, true); if(!document.querySelector('.nss-ov')) document.documentElement.classList.remove('nss-modal-open'); try{ prev && prev.focus(); }catch(e){} if(o.onClose) o.onClose(); } };
+    function key(e){
+      if(!ov.parentNode) return;
+      if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); api.close(); return; }
+      if(e.key !== 'Tab') return;
+      var f = [].slice.call(ov.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){ return x.offsetParent !== null; });
+      if(!f.length) return; var a = f[0], z = f[f.length - 1];
+      if(e.shiftKey && (document.activeElement === a || !ov.contains(document.activeElement))){ e.preventDefault(); z.focus(); }
+      else if(!e.shiftKey && (document.activeElement === z || !ov.contains(document.activeElement))){ e.preventDefault(); a.focus(); }
+    }
+    document.addEventListener('keydown', key, true);
+    ov.addEventListener('click', function(e){ if(e.target.closest('[data-nss-close]')) api.close(); });
+    api.set = function(body, foot){ api.body.innerHTML = body; api.foot.innerHTML = foot || ''; };
+    api.focus = function(sel){ var t = ov.querySelector(sel || '[data-autofocus]') || ov.querySelector('button'); if(t) t.focus(); };
+    return api;
+  }
+  function nssToast(msg){ var t = document.createElement('div'); t.className = 'nss-toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(function(){ t.classList.add('out'); }, 2600); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 3100); }
+
+  /* ---- previews ---- */
+  function nssThemeMock(k){
+    var one = function(c){ return '<div class="nss-mock t-' + c + '"><i class="mb"></i><i class="mh"></i><span><i></i><i></i></span></div>'; };
+    if(k === 'auto') return '<div class="nss-mock-split">' + one('light') + one('dark') + '</div>';
+    return one(k);
+  }
+  function nssLayoutMock(k){
+    if(k === 'classic') return '<div class="nss-lm lm-classic"><i class="top"></i><i class="c"></i><i class="c"></i><i class="c s"></i><i class="nav"></i></div>';
+    if(k === 'new') return '<div class="nss-lm lm-new"><i class="top"></i><div class="cols"><span><i class="c big"></i><i class="c"></i></span><span><i class="c"></i><i class="c"></i></span></div><i class="nav"></i></div>';
+    return '<div class="nss-lm lm-dash"><i class="side"><b></b><b></b><b></b><b></b></i><div class="main"><i class="head"></i><i class="hero"></i><span class="chips"><i></i><i></i><i></i></span><i class="c"></i></div></div>';
+  }
+  var NSS_THEMES = [['auto', 'Auto', 'Follows your phone or computer setting.'], ['light', 'Light', 'Bright surfaces for daytime and outdoors.'], ['dark', 'Dark', 'Easier on the eyes at night. The Night Service look.']];
+  var NSS_LAYOUTS = [['classic', 'Main layout', 'The original look: a single column with a bottom bar.', 'Original'], ['new', 'Layout 2', 'A refreshed design with a side column on wide screens.', 'Newer'], ['dash', 'Layout 3 — Night Service', 'Midnight navy, amber accents and a transport-operations dashboard.', 'Preview']];
+
+  function nssRow(k, v, extra){ return '<div class="nss-row"><span>' + k + '</span><b>' + v + '</b>' + (extra || '') + '</div>'; }
+  function nssCard(title, sub, body, cls){ return '<section class="nss-card' + (cls ? ' ' + cls : '') + '"><header><h3>' + title + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</header>' + body + '</section>'; }
+  function nssPanelHead(c){ return '<div class="nss-phead"><h2>' + c.label + '</h2><p>' + c.desc + '</p></div>'; }
+
+  function nssGeneral(){
+    var p = loadProfile(), zone = (p && p.zone) || '';
+    return nssCard('Garage & profile', 'Where you work and who the app is set up for.',
+      nssRow('Garage', escapeHtml(nssGarageName())) + (zone ? nssRow('Zone', escapeHtml(zone)) : '') + nssRow('Driver', escapeHtml((p && p.name) || 'Not set')) +
+      '<div class="nss-actions"><button type="button" class="nss-btn" data-nss-go="profile">Open Profile</button><button type="button" class="nss-btn ghost" data-nss-go="stats">Open Analytics</button></div>' +
+      '<p class="nss-note">Contract, pay scale and historical pay periods are managed in Profile, so every page uses the same figures.</p>') +
+      nssCard('This device', 'Settings on this page are saved on this device only.',
+        nssRow('Layout', escapeHtml(nssLayout() === 'dash' ? 'Layout 3 — Night Service' : nssLayout() === 'new' ? 'Layout 2' : 'Main layout')) + nssRow('Theme', escapeHtml(nssTheme() === 'auto' ? 'Auto' : nssTheme() === 'dark' ? 'Dark' : 'Light')) +
+        '<div class="nss-actions"><button type="button" class="nss-btn ghost" data-nss-cat="appearance">Appearance</button><button type="button" class="nss-btn ghost" data-nss-cat="backup">Backup &amp; restore</button></div>') +
+      nssCard('About', '', '<p class="nss-note">This is an unofficial, personal tool. It is not run by or connected to Dublin Bus or any other company. Estimates come from the pay settings you record and are not payroll figures.</p>');
+  }
+  function nssAppearance(){
+    var cur = nssTheme();
+    var cards = NSS_THEMES.map(function(t){ var on = cur === t[0]; return '<button type="button" role="radio" aria-checked="' + on + '" class="nss-opt' + (on ? ' on' : '') + '" data-nss-theme="' + t[0] + '">' + nssThemeMock(t[0]) + '<span class="t"><b>' + t[1] + '</b><small>' + t[2] + '</small></span><i class="chk" aria-hidden="true"></i></button>'; }).join('');
+    var eff = cur === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : cur;
+    return nssCard('Theme', 'Changes apply straight away.', '<div class="nss-opts three" role="radiogroup" aria-label="Theme">' + cards + '</div><p class="nss-note">Showing the <b>' + eff + '</b> theme' + (cur === 'auto' ? ' because your device is set to ' + eff + ' mode' : '') + '. Saved on this device.</p>');
+  }
+  function nssLayoutPanel(){
+    var cur = nssLayout(), pend = window.__nssPending && window.__nssPending !== cur ? window.__nssPending : null, sel = pend || cur;
+    var cards = NSS_LAYOUTS.map(function(l){ var on = sel === l[0]; return '<button type="button" role="radio" aria-checked="' + on + '" class="nss-opt layout' + (on ? ' on' : '') + '" data-nss-layout="' + l[0] + '">' + nssLayoutMock(l[0]) + '<span class="t"><b>' + l[1] + '</b><small>' + l[2] + '</small></span>' + (cur === l[0] ? '<em class="cur">Current</em>' : '') + '<i class="chk" aria-hidden="true"></i></button>'; }).join('');
+    var bar = pend ? '<div class="nss-apply"><span>Switch to <b>' + escapeHtml(NSS_LAYOUTS.filter(function(l){ return l[0] === pend; })[0][1]) + '</b>? The app reloads. Your data is not changed.</span><span><button type="button" class="nss-btn ghost" data-nss-layout-cancel>Cancel</button><button type="button" class="nss-btn primary" data-nss-layout-apply>Switch layout</button></span></div>' : '';
+    return nssCard('Layout', 'Pick how the app is arranged. Previews are simplified illustrations.', '<div class="nss-opts three" role="radiogroup" aria-label="Layout">' + cards + '</div>' + bar + '<p class="nss-note">Layouts share the same data and calculations — only the presentation differs. Night Service is where new features are being added first.</p>');
+  }
+  function nssLead(){ var m = parseInt(nssLS('dublinbus_remindmins') || '30', 10); return [15, 30, 45, 60].indexOf(m) >= 0 ? m : 30; }
+  function nssNotifications(){
+    var sup = ('Notification' in window), perm = sup ? Notification.permission : 'unsupported', lead = nssLead();
+    var chip = perm === 'granted' ? '<span class="nss-chip ok">On</span>' : perm === 'denied' ? '<span class="nss-chip bad">Blocked</span>' : perm === 'unsupported' ? '<span class="nss-chip">Unavailable</span>' : '<span class="nss-chip warn">Off</span>';
+    var msg = perm === 'granted' ? 'Your browser will remind you before each sign-on.' : perm === 'denied' ? 'Notifications are blocked for this site. Allow them in your browser or phone settings (on iPhone: Settings → Safari → Notifications), then come back.' : perm === 'unsupported' ? 'This browser can’t show notifications here. Use the calendar export instead for a dependable alert.' : 'Turn on reminders to be nudged before each sign-on.' + (window.isSecureContext ? '' : ' Reminders need a secure (HTTPS) page.');
+    var btn = perm === 'default' ? '<div class="nss-actions"><button type="button" class="nss-btn primary" data-nss-notif>Enable sign-on reminders</button></div>' : '';
+    var chips = [15, 30, 45, 60].map(function(m){ return '<button type="button" role="radio" aria-checked="' + (m === lead) + '" class="nss-pill' + (m === lead ? ' on' : '') + '" data-nss-lead="' + m + '">' + (m === 60 ? '1 hour' : m + ' min') + '</button>'; }).join('');
+    var now = Date.now(), up = [];
+    duties.forEach(function(d){ if(!d.date || !d.start) return; var s = timeToMinutes(d.start); if(s == null) return; var at = parseDateLocal(d.date).getTime() + s * 60000, fire = at - lead * 60000; if(fire > now && fire - now <= 604800000) up.push({ d: d, at: at, fire: fire }); });
+    up.sort(function(a, b){ return a.fire - b.fire; });
+    var list = up.length ? up.slice(0, 4).map(function(u){ return '<li><span>Duty ' + escapeHtml(u.d.dutyNumber || '—') + ' · ' + escapeHtml(fmtDateDisplay(u.d.date)) + '</span><b>' + pad(new Date(u.fire).getHours()) + ':' + pad(new Date(u.fire).getMinutes()) + '</b><small>sign-on ' + escapeHtml(fmtTime(u.d.start)) + '</small></li>'; }).join('') : '';
+    return nssCard('Sign-on reminders', msg, '<div class="nss-status">' + chip + '</div>' + btn) +
+      nssCard('Reminder lead time', 'How long before sign-on to be reminded. Also used for the alert in calendar files.', '<div class="nss-pills" role="radiogroup" aria-label="Reminder lead time">' + chips + '</div>') +
+      nssCard('Next reminders', perm === 'granted' ? 'Reminders within the next 7 days.' : 'What would be reminded within the next 7 days (not active until reminders are on).', list ? '<ul class="nss-list">' + list + '</ul>' : '<p class="nss-note">No sign-ons in the next 7 days.</p>') +
+      nssCard('Good to know', '', '<ul class="nss-bul"><li>Reminders are scheduled by your browser while this app is open or running in the background. They can’t wake the app once it has been closed.</li><li>For an alert that works even when the app is closed, use the <button type="button" class="nss-link" data-nss-cat="calendar">calendar export</button>.</li></ul>');
+  }
+  function nssCalendar(){
+    var t = todayStr(), up = duties.filter(function(d){ return d.date >= t && d.start && d.end; }).sort(function(a, b){ return a.date < b.date ? -1 : 1; }), lead = nssLead();
+    var info = up.length ? nssRow('Upcoming duties', nssN(up.length, 'duty', 'duties')) + nssRow('From', escapeHtml(fmtDateDisplay(up[0].date))) + nssRow('To', escapeHtml(fmtDateDisplay(up[up.length - 1].date))) + nssRow('Alert before sign-on', (lead === 60 ? '1 hour' : lead + ' minutes'), '<button type="button" class="nss-link" data-nss-cat="notifications">Change</button>') : '<p class="nss-note">You have no upcoming duties to export yet.</p>';
+    return nssCard('Export to your calendar', 'Creates a standard calendar file (.ics) with an alert before each sign-on.', info + '<div class="nss-actions"><button type="button" class="nss-btn primary" data-nss-ics' + (up.length ? '' : ' disabled') + '>Download calendar file</button></div>') +
+      nssCard('How it works', '', '<ul class="nss-bul"><li>Open the downloaded file and your phone or computer adds each duty to your calendar.</li><li>Each duty keeps a stable ID, so importing a newer file normally updates those events rather than duplicating them (this depends on your calendar app).</li><li>You can also add a single duty from its own card.</li></ul>');
+  }
+
+  /* ---- Data & privacy ---- */
+  function nssInventory(){
+    var groups = {}, total = 0, own = [], order = ['Duties', 'Incidents', 'Profile', 'Pay settings', 'Historical pay & contract', 'Payslips', 'Recent fleet numbers', 'Preferences', 'Backup status', 'Other app data'];
+    function grp(k){
+      if(/_duties_/.test(k)) return 'Duties'; if(/_incidents/.test(k)) return 'Incidents'; if(/_profile/.test(k)) return 'Profile'; if(/pay_settings/.test(k)) return 'Pay settings';
+      if(/_history_/.test(k)) return 'Historical pay & contract'; if(/_payslips/.test(k)) return 'Payslips'; if(/_fleet_/.test(k)) return 'Recent fleet numbers';
+      if(/_(theme|layout|garage|garage_name|remindmins|profpane|dash_debug)$/.test(k)) return 'Preferences'; if(/lastbackup/.test(k)) return 'Backup status'; return 'Other app data';
+    }
+    try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf(NSS_PREFIX) === 0){ var v = localStorage.getItem(k) || '', g = grp(k); (groups[g] = groups[g] || { bytes: 0, keys: 0 }); groups[g].bytes += (k.length + v.length) * 2; groups[g].keys++; total += (k.length + v.length) * 2; own.push(k); } } }catch(e){}
+    return { groups: groups, total: total, own: own, order: order };
+  }
+  function nssKB(b){ return b < 1024 ? b + ' B' : (Math.round(b / 102.4) / 10) + ' KB'; }
+  function nssData(){
+    var inv = nssInventory(), c = nssCounts(), cnt = { 'Duties': nssN(c.duties, 'duty', 'duties'), 'Incidents': nssN(c.incidents, 'incident'), 'Payslips': nssN(c.payslips, 'payslip'), 'Historical pay & contract': nssN(c.periods, 'period') };
+    var rows = inv.order.filter(function(g){ return inv.groups[g]; }).map(function(g){ return '<tr><td>' + g + '</td><td>' + (cnt[g] || '') + '</td><td>' + nssKB(inv.groups[g].bytes) + '</td></tr>'; }).join('');
+    var st = nssBackupStatus();
+    return nssCard('Your data stays on this device', 'Where your records live and what leaves the app.',
+      '<ul class="nss-bul"><li>Duties, incidents, payslips and pay settings are stored only in this browser. There is no account and no server holding them.</li><li>Your records are never uploaded. When online, the app does fetch public service alerts, fonts and the roster file; those requests carry none of your records.</li><li>Backups, calendar files and QR transfers are things <b>you</b> create and choose where to send.</li></ul>') +
+      nssCard('Stored on this device', 'Only this app’s own entries (names starting “dublinbus_”). Sizes are approximate.', '<div class="nss-table"><table><thead><tr><th>Data</th><th>Items</th><th>Size</th></tr></thead><tbody>' + rows + '</tbody><tfoot><tr><td>Total</td><td></td><td>' + nssKB(inv.total) + '</td></tr></tfoot></table></div><p class="nss-note" id="nssPersist">Checking browser storage…</p>') +
+      '<section class="nss-card nss-danger" aria-labelledby="nssDZ"><header><h3 id="nssDZ">Danger zone</h3><p>Actions here cannot be undone.</p></header><div class="nss-dz"><div><b>Clear all data on this device</b><p>Permanently deletes every duty, incident, payslip, pay setting, historical period and preference this app has stored in this browser. Other websites and apps are not touched. Backup files you have already downloaded are not affected.</p><p class="nss-note">' + (st.k === 'current' ? '✓ Your latest backup matches the data on this device.' : st.k === 'empty' ? 'There is no data on this device yet.' : '⚠ You will be offered a backup first.') + '</p></div><button type="button" class="nss-btn danger" data-nss-clear>Clear device data…</button></div></section>';
+  }
+  function nssPersistInfo(){
+    var el = document.getElementById('nssPersist'); if(!el) return;
+    var parts = [];
+    var p1 = (navigator.storage && navigator.storage.persisted) ? navigator.storage.persisted().then(function(v){ parts.push(v ? 'The browser has agreed to keep this data unless you clear it.' : 'The browser may clear this data if the device runs low on space — keep a backup (iPhone Safari can also clear data from sites you haven’t opened in a while).'); }).catch(function(){}) : Promise.resolve();
+    var p2 = (navigator.storage && navigator.storage.estimate) ? navigator.storage.estimate().then(function(e){ if(e && e.usage != null) parts.push('Browser storage used by this site: ' + nssKB(e.usage) + '.'); }).catch(function(){}) : Promise.resolve();
+    Promise.all([p1, p2]).then(function(){ var e2 = document.getElementById('nssPersist'); if(e2) e2.textContent = parts.join(' ') || 'Storage details aren’t available in this browser.'; });
+  }
+
+  /* ---- clear device data (own keys only, explicit confirmation) ---- */
+  function nssClear(){
+    var inv = nssInventory(), c = nssCounts(), has = c.duties + c.incidents + c.payslips + c.periods > 0 || inv.own.length > 0;
+    var m = nssModal({ title: 'Clear all data on this device?', danger: true, persistent: false });
+    function paint(){
+      var st = nssBackupStatus(), safe = st.k === 'current' || st.k === 'empty';
+      var items = [nssN(c.duties, 'duty', 'duties'), nssN(c.incidents, 'incident'), nssN(c.payslips, 'payslip'), nssN(c.periods, 'historical pay/contract period'), 'your profile and pay settings', 'theme, layout, garage and reminder preferences', 'backup status'];
+      var typed = (m.body.querySelector('#nssDel') || {}).value || '';
+      m.set('<p class="nss-lead">This permanently deletes the following from this browser:</p><ul class="nss-bul del">' + items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+        '<div class="nss-bk ' + (safe ? 'ok' : 'warn') + '"><span>' + (safe ? (st.k === 'empty' ? 'Nothing to back up.' : '✓ Your latest backup matches this device (' + escapeHtml(nssAgo(st.last)) + ').') : (st.k === 'never' ? '⚠ You have never downloaded a backup.' : '⚠ This device has changes that are not in your last backup.')) + '</span>' + (safe ? '' : '<button type="button" class="nss-btn" data-nss-bk-first>Download a backup first</button>') + '</div>' +
+        '<details class="nss-tech"><summary>Technical details</summary><p>' + nssN(inv.own.length, 'storage entry', 'storage entries') + ' beginning “dublinbus_” will be removed. Nothing else in this browser is touched.</p><code>' + inv.own.map(escapeHtml).join('<br>') + '</code></details>' +
+        '<label class="nss-confirm" for="nssDel">Type <b>DELETE</b> to confirm</label><input id="nssDel" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + escapeAttr(typed) + '" data-autofocus>',
+        '<button type="button" class="nss-btn ghost" data-nss-close>Cancel</button><button type="button" class="nss-btn danger" id="nssDoClear" disabled>Delete everything</button>');
+      var inp = m.body.querySelector('#nssDel'), go = m.foot.querySelector('#nssDoClear');
+      var sync = function(){ go.disabled = inp.value.trim() !== 'DELETE'; };
+      inp.addEventListener('input', sync); sync();
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !go.disabled){ e.preventDefault(); go.click(); } });
+      go.addEventListener('click', function(){ if(inp.value.trim() !== 'DELETE') return; nssDoClear(); });
+      var bk = m.body.querySelector('[data-nss-bk-first]'); if(bk) bk.addEventListener('click', function(){ exportBackup(false); setTimeout(paint, 700); });
+    }
+    paint(); m.focus('#nssDel');
+  }
+  function nssDoClear(){
+    var keys = []; try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf(NSS_PREFIX) === 0) keys.push(k); } }catch(e){}
+    keys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });   // only this app's own keys — never localStorage.clear()
+    window.__nssCleared = keys.length;
+    try{ sessionStorage.setItem('nss_cleared', String(keys.length)); }catch(e){}
+    location.reload();
+  }
+
+  /* ---- Backup & restore ---- */
+  function nssBackup(){
+    var st = nssBackupStatus(), c = st.c, k = st.k, chip, line, sub = '';
+    if(k === 'current'){ chip = '<span class="nss-chip ok">Up to date</span>'; line = 'Last backup ' + escapeHtml(nssFmtWhen(st.last)); sub = escapeHtml(nssAgo(st.last)) + ' · no changes since.'; }
+    else if(k === 'changed'){ chip = '<span class="nss-chip warn">Changes since backup</span>'; line = 'Last backup ' + escapeHtml(nssFmtWhen(st.last)); sub = escapeHtml(nssAgo(st.last)) + ' · ' + (st.parts.length ? st.parts.join(', ') + ' since.' : 'some records were edited since.'); }
+    else if(k === 'unknown'){ chip = '<span class="nss-chip">Unknown</span>'; line = 'Last backup ' + escapeHtml(nssFmtWhen(st.last)); sub = 'Made before change tracking, so the app can’t tell what has changed since. Make a new backup to start tracking.'; }
+    else if(k === 'never'){ chip = '<span class="nss-chip bad">No backup yet</span>'; line = 'You haven’t downloaded a backup'; sub = 'Your data lives only on this device — a backup protects you if the browser clears it or you change phone.'; }
+    else { chip = '<span class="nss-chip">Nothing to back up</span>'; line = 'No data on this device yet'; sub = 'Add duties or payslips first.'; }
+    var inc = [['Duties', nssN(c.duties, 'duty', 'duties')], ['Incidents', nssN(c.incidents, 'incident')], ['Payslips', nssN(c.payslips, 'payslip')], ['Historical pay & contract', nssN(c.periods, 'period')], ['Profile & pay settings', 'included'], ['Reminder lead time', (nssLead() === 60 ? '1 hour' : nssLead() + ' min')], ['Recent fleet numbers', 'included'], ['Device preferences', 'theme, layout, garage']];
+    var incHtml = '<ul class="nss-inc">' + inc.map(function(x){ return '<li><span>' + x[0] + '</span><b>' + x[1] + '</b></li>'; }).join('') + '</ul>';
+    return nssCard('Backup status', '', '<div class="nss-bstat ' + k + '"><div>' + chip + '<b>' + line + '</b><p>' + sub + '</p></div></div>') +
+      nssCard('Create a backup', 'One file with everything below. Keep it somewhere safe, such as cloud storage or email to yourself.',
+        '<div class="nss-actions"><button type="button" class="nss-btn primary" data-nss-dl>Download backup</button><button type="button" class="nss-btn" data-nss-send>Send to another device</button></div>' +
+        '<details class="nss-passbox"><summary>Lock the file with a passcode (optional)</summary><div class="nss-field"><label for="nssPass">Passcode</label><input id="nssPass" type="password" autocomplete="new-password" placeholder="Leave empty for an unlocked file"><small>You will need this exact passcode to restore. It cannot be recovered.</small></div></details>' +
+        '<div class="nss-actions sm"><button type="button" class="nss-btn ghost" data-nss-qr="show">Show QR code</button><button type="button" class="nss-btn ghost" data-nss-qr="scan">Scan QR code</button></div>' +
+        '<details class="nss-incl" open><summary>What’s included</summary>' + incHtml + '<p class="nss-note">Not included: the app’s built-in rosters and route data (they come with the app), and garage packs you have added.</p></details>') +
+      nssCard('Restore from a backup', 'Choose a backup file. You’ll see what it contains and decide what to restore — nothing changes until you confirm.',
+        '<div class="nss-actions"><label class="nss-btn" for="nssFile">Choose backup file…</label><input type="file" id="nssFile" class="nss-file" accept=".json,application/json"></div><p class="nss-note">Works with backups from any earlier version of the app, including passcode-locked files.</p>');
+  }
+  function nssPanel(){
+    var id = nssCat(), c = NSS_CATS.filter(function(x){ return x.id === id; })[0] || NSS_CATS[0], body = '';
+    if(c.id === 'general') body = nssGeneral(); else if(c.id === 'appearance') body = nssAppearance(); else if(c.id === 'layout') body = nssLayoutPanel(); else if(c.id === 'notifications') body = nssNotifications(); else if(c.id === 'calendar') body = nssCalendar(); else if(c.id === 'data') body = nssData(); else body = nssBackup();
+    return nssPanelHead(c) + '<div class="nss-grid">' + body + '</div>';
+  }
+  function nssRender(){
+    var pane = document.querySelector('.prof-pane[data-pane="settings"]'); if(!pane) return;
+    var host = document.getElementById('nsSettings');
+    if(!host){ host = document.createElement('div'); host.id = 'nsSettings'; pane.insertBefore(host, pane.firstChild); nssWire(host); }
+    var cur = nssCat(), keepY = window.scrollY, pb = host.querySelector('.nss-passbox'), pi = host.querySelector('#nssPass'), inc = host.querySelector('.nss-incl'), keep = { po: pb && pb.open, pv: pi ? pi.value : '', io: inc ? inc.open : null };
+    var nav = '<nav class="nss-nav" role="tablist" aria-orientation="vertical" aria-label="Settings categories">' + NSS_CATS.map(function(c){ var on = c.id === cur; return '<button type="button" role="tab" id="nssTab-' + c.id + '" aria-selected="' + on + '" aria-controls="nssPanel" tabindex="' + (on ? 0 : -1) + '" class="' + (on ? 'on' : '') + '" data-nss-cat="' + c.id + '">' + nssSvg(c.icon) + '<span>' + c.label + '</span></button>'; }).join('') + '</nav>';
+    host.innerHTML = '<div class="nss-shell">' + nav + '<div class="nss-panel" id="nssPanel" role="tabpanel" aria-labelledby="nssTab-' + cur + '" tabindex="-1">' + nssPanel() + '</div></div>';
+    if(cur === 'data') nssPersistInfo();
+    if(cur === 'backup'){ var pb2 = host.querySelector('.nss-passbox'), pi2 = host.querySelector('#nssPass'), in2 = host.querySelector('.nss-incl'); if(pb2 && keep.po) pb2.open = true; if(pi2 && keep.pv) pi2.value = keep.pv; if(in2 && keep.io !== null) in2.open = keep.io; }  // a re-render (e.g. after a download) must not collapse or wipe what you were typing
+  }
+  function nssOpen(cat){ if(NSS_CATS.some(function(c){ return c.id === cat; })){ window.__nssCat = cat; window.__nssPending = null; } var t = document.querySelector('#profTabs .prof-tab[data-pane="settings"]'); if(t) t.click(); nssRender(); }
+  function nssRefreshIf(){ var h = document.getElementById('nsSettings'); if(h && h.offsetParent !== null && !document.querySelector('.nss-ov')) nssRender(); }
+
+  /* ---- validate a backup file before anything is touched ---- */
+  var NSS_ISO = /^\d{4}-\d{2}-\d{2}$/;
+  function nssValidate(text){
+    var r = { ok: false, errors: [], warnings: [], data: null, keep: {} };
+    var d; try{ d = JSON.parse(text); }catch(e){ r.errors.push('This file isn’t a readable backup — it may be damaged or a different kind of file.'); return r; }
+    if(!d || typeof d !== 'object' || Array.isArray(d)){ r.errors.push('This file doesn’t look like a backup from this app.'); return r; }
+    if(d.app && d.app !== 'ringsend-duty-portal'){ r.errors.push('This backup was made by a different app (“' + String(d.app).slice(0, 40) + '”).'); return r; }
+    if(!d.app) r.warnings.push('The file doesn’t say which app made it. It will be checked carefully.');
+    r.version = typeof d.version === 'number' ? d.version : null; r.exportedAt = typeof d.exportedAt === 'string' && !isNaN(new Date(d.exportedAt)) ? d.exportedAt : null;
+    if(r.version && r.version > 4) r.warnings.push('This backup was made by a newer version of the app. Anything this version doesn’t understand is ignored.');
+    var k = r.keep;
+    if(d.duties !== undefined){ if(!Array.isArray(d.duties)){ r.errors.push('The duties in this file are in an unexpected format.'); } else { k.duties = d.duties.filter(function(x){ return x && typeof x === 'object' && !Array.isArray(x) && NSS_ISO.test(x.date || ''); }); var bad = d.duties.length - k.duties.length; if(bad) r.warnings.push(nssN(bad, 'duty record') + ' without a valid date will be skipped.'); } }
+    if(d.incidents !== undefined){ if(!Array.isArray(d.incidents)){ r.errors.push('The incidents in this file are in an unexpected format.'); } else { k.incidents = d.incidents.filter(function(x){ return x && typeof x === 'object' && !Array.isArray(x); }); var bi = d.incidents.length - k.incidents.length; if(bi) r.warnings.push(nssN(bi, 'incident record') + ' that couldn’t be read will be skipped.'); } }
+    if(d.profile !== undefined){ if(d.profile && typeof d.profile === 'object' && !Array.isArray(d.profile)) k.profile = d.profile; else r.warnings.push('The profile in this file couldn’t be read and will be ignored.'); }
+    if(d.paySettings !== undefined && d.paySettings !== null){ if(typeof d.paySettings === 'object' && !Array.isArray(d.paySettings)) k.paySettings = d.paySettings; else r.warnings.push('The pay settings in this file couldn’t be read and will be ignored.'); }
+    if(d.reminderMins !== undefined){ var rm = parseInt(d.reminderMins, 10); if([15, 30, 45, 60].indexOf(rm) >= 0) k.reminderMins = rm; else r.warnings.push('The reminder lead time in this file isn’t one this app offers and will be ignored.'); }
+    if(d.fleet !== undefined && Array.isArray(d.fleet)) k.fleet = d.fleet;
+    if(d.payslips !== undefined){ if(!Array.isArray(d.payslips)) r.warnings.push('The payslips in this file couldn’t be read and will be ignored.'); else { k.payslips = d.payslips.filter(function(x){ return x && x.id && NSS_ISO.test(x.start || '') && isFinite(x.gross) && isFinite(x.expected); }); var bp = d.payslips.length - k.payslips.length; if(bp) r.warnings.push(nssN(bp, 'payslip') + ' with missing or invalid figures will be skipped.'); } }
+    if(d.history !== undefined){
+      var h = d.history, okh = h && typeof h === 'object' && Array.isArray(h.periods), msg = '';
+      if(okh){
+        var ps = h.periods;
+        for(var i = 0; i < ps.length && !msg; i++){ var p = ps[i]; if(!p || !NSS_ISO.test(p.from || '') || !NSS_ISO.test(p.to || '') || p.from > p.to) msg = 'one of its periods has invalid dates'; }
+        for(var a = 0; a < ps.length && !msg; a++) for(var b = a + 1; b < ps.length && !msg; b++) if(ps[a].from <= ps[b].to && ps[a].to >= ps[b].from) msg = 'two of its periods overlap';
+        if(!msg) k.history = { periods: ps, currentFrom: typeof h.currentFrom === 'string' && (h.currentFrom === '' || NSS_ISO.test(h.currentFrom)) ? h.currentFrom : '' };
+      } else msg = 'it isn’t in the expected format';
+      if(msg) r.warnings.push('Historical pay & contract settings in this file won’t be restored: ' + msg + '.');
+    }
+    if(d.preferences !== undefined){
+      var pr = d.preferences, kp = {};
+      if(pr && typeof pr === 'object' && !Array.isArray(pr)){
+        if(pr.theme === 'auto' || pr.theme === 'light' || pr.theme === 'dark') kp.theme = pr.theme;
+        if(pr.layout === 'classic' || pr.layout === 'new' || pr.layout === 'dash') kp.layout = pr.layout;
+        if(typeof pr.garage === 'string' && /^[a-z0-9_-]{1,40}$/i.test(pr.garage)) kp.garage = pr.garage;
+        if(typeof pr.garageName === 'string') kp.garageName = pr.garageName.slice(0, 60);
+      }
+      if(Object.keys(kp).length) k.preferences = kp; else r.warnings.push('The device preferences in this file couldn’t be read and will be ignored.');
+    }
+    var any = k.duties || k.incidents || k.profile || k.paySettings || k.payslips || k.history;
+    if(!r.errors.length && !any) r.errors.push('This file doesn’t contain any duties, incidents, payslips or settings that can be restored.');
+    r.ok = !r.errors.length; r.data = d; return r;
+  }
+
+  /* ---- restore preview + apply ---- */
+  function nssRestoreFlow(text){
+    var v = nssValidate(text);
+    if(!v.ok){
+      var em = nssModal({ title: 'Can’t restore this file' });
+      em.set('<div class="nss-val bad"><ul>' + v.errors.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div><p class="nss-note">Nothing on this device was changed. Make sure you choose a backup file that was downloaded from this app.</p>', '<button type="button" class="nss-btn primary" data-nss-close data-autofocus>OK</button>'); em.focus(); return;
+    }
+    var k = v.keep, devHas = duties.length + incidents.length > 0, curGarage = window.__GARAGE || 'ringsend', garageDiff = k.preferences && k.preferences.garage && k.preferences.garage !== curGarage;
+    var md = k.duties ? planMerge(duties, k.duties, 'd') : null, mi = k.incidents ? planMerge(incidents, k.incidents, 'i') : null;
+    var devPeriods = loadHistory().periods.length, ps = loadPayslips(), have = {}; ps.forEach(function(x){ have[x.id] = 1; });
+    var newSlips = (k.payslips || []).filter(function(x){ return !have[x.id]; }).length;
+    var R = { mode: devHas ? 'merge' : 'replace', profile: false, pay: false, hist: false, lead: false, prefs: false, ack: !garageDiff };
+    function defaults(){ var rep = R.mode === 'replace'; R.profile = rep && !!k.profile; R.pay = rep && !!k.paySettings; R.hist = !!k.history && (rep || devPeriods === 0); R.lead = rep && !!k.reminderMins; R.prefs = false; }
+    defaults();
+    var m = nssModal({ title: 'Restore backup', persistent: false });
+    function chk(id, label, hint, disabled){ return '<label class="nss-ck' + (disabled ? ' off' : '') + '"><input type="checkbox" data-r="' + id + '"' + (R[id] ? ' checked' : '') + (disabled ? ' disabled' : '') + '><span><b>' + label + '</b>' + (hint ? '<small>' + hint + '</small>' : '') + '</span></label>'; }
+    function paint(){
+      var rep = R.mode === 'replace', nd = k.duties ? k.duties.length : 0, ni = k.incidents ? k.incidents.length : 0;
+      var sum = [];
+      if(k.duties) sum.push(rep ? 'Duties: replace ' + nssN(duties.length, 'duty', 'duties') + ' on this device with ' + nssN(nd, 'duty', 'duties') + ' from the file' : 'Duties: add ' + md.added + ' new, update ' + md.changed + ', ' + md.same + ' unchanged');
+      if(k.incidents) sum.push(rep ? 'Incidents: replace ' + incidents.length + ' on this device with ' + ni + ' from the file' : 'Incidents: add ' + mi.added + ' new, update ' + mi.changed + ', ' + mi.same + ' unchanged');
+      if(k.payslips) sum.push('Payslips: add ' + nssN(newSlips, 'payslip') + ' not already here');
+      if(k.history) sum.push(R.hist ? (devPeriods ? 'Historical pay & contract: replace ' + nssN(devPeriods, 'period') + ' with ' + nssN(k.history.periods.length, 'period') : 'Historical pay & contract: add ' + nssN(k.history.periods.length, 'period')) : 'Historical pay & contract: keep what is on this device');
+      sum.push(R.profile || R.pay ? 'Settings: ' + [R.profile ? 'profile' : '', R.pay ? 'pay settings' : ''].filter(Boolean).join(' and ') + ' from the file' : 'Profile and pay settings: left as they are');
+      if(R.prefs && k.preferences) sum.push('Device preferences: ' + [k.preferences.theme ? 'theme ' + k.preferences.theme : '', k.preferences.layout ? 'layout ' + k.preferences.layout : ''].filter(Boolean).join(', '));
+      var info = '<div class="nss-fileinfo"><div><span>Backup made</span><b>' + (v.exportedAt ? escapeHtml(nssFmtWhen(v.exportedAt)) : 'Unknown') + '</b></div><div><span>Version</span><b>' + (v.version || 'Older') + '</b></div><div><span>Duties</span><b>' + (k.duties ? k.duties.length : '—') + '</b></div><div><span>Incidents</span><b>' + (k.incidents ? k.incidents.length : '—') + '</b></div><div><span>Payslips</span><b>' + (k.payslips ? k.payslips.length : '—') + '</b></div><div><span>History periods</span><b>' + (k.history ? k.history.periods.length : '—') + '</b></div></div>';
+      var warn = v.warnings.length ? '<div class="nss-val warn"><ul>' + v.warnings.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>' : '';
+      var gw = garageDiff ? '<div class="nss-val warn"><p><b>Different garage.</b> This backup was made with the “' + escapeHtml(k.preferences.garageName || k.preferences.garage) + '” garage; this device is set to “' + escapeHtml(nssGarageName()) + '”. Records are restored into the garage this device is using.</p><label class="nss-ck"><input type="checkbox" data-r="ack"' + (R.ack ? ' checked' : '') + '><span><b>Restore into ' + escapeHtml(nssGarageName()) + ' anyway</b></span></label></div>' : '';
+      var modeHtml = '<fieldset class="nss-mode"><legend>How should records be restored?</legend><label class="' + (R.mode === 'merge' ? 'on' : '') + '"><input type="radio" name="nssMode" value="merge"' + (R.mode === 'merge' ? ' checked' : '') + '><span><b>Merge</b><small>Keep what is here, add new records and update ones that differ. Safest.</small></span></label><label class="' + (R.mode === 'replace' ? 'on' : '') + '"><input type="radio" name="nssMode" value="replace"' + (R.mode === 'replace' ? ' checked' : '') + '><span><b>Replace</b><small>Swap this device’s duties and incidents for the file’s.</small></span></label></fieldset>';
+      var opts = '<div class="nss-ckgrp"><div class="nss-sub">Settings in this file</div>' +
+        (k.profile ? chk('profile', 'Profile', 'Name, contract, pay scale, rest minimum…') : '') + (k.paySettings ? chk('pay', 'Pay settings') : '') + (k.history ? chk('hist', 'Historical pay & contract periods', devPeriods ? 'Replaces the ' + nssN(devPeriods, 'period') + ' already here' : '') : '') +
+        (k.reminderMins ? chk('lead', 'Reminder lead time', k.reminderMins + ' minutes') : '') + (k.preferences ? chk('prefs', 'Device preferences', 'Theme and layout from the device that made the backup. Off by default — these are personal to each device.') : '') + '</div>';
+      m.set(warn + gw + info + modeHtml + opts + '<div class="nss-sum"><b>What will happen</b><ul>' + sum.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>' + (devHas ? '<div class="nss-bk"><span>Want a safety copy of this device first?</span><button type="button" class="nss-btn" data-nss-bk-first>Download backup of this device</button></div>' : ''),
+        '<button type="button" class="nss-btn ghost" data-nss-close>Cancel</button><button type="button" class="nss-btn primary" id="nssDoRestore"' + (R.ack ? '' : ' disabled') + '>Restore</button>');
+      m.body.querySelectorAll('input[name="nssMode"]').forEach(function(i){ i.addEventListener('change', function(){ R.mode = i.value; defaults(); paint(); m.focus('input[name="nssMode"]:checked'); }); });
+      m.body.querySelectorAll('input[data-r]').forEach(function(i){ i.addEventListener('change', function(){ R[i.getAttribute('data-r')] = i.checked; var f = i.getAttribute('data-r'); paint(); var n = m.body.querySelector('input[data-r="' + f + '"]'); if(n) n.focus(); }); });
+      var bk = m.body.querySelector('[data-nss-bk-first]'); if(bk) bk.addEventListener('click', function(){ exportBackup(false); bk.textContent = '✓ Backup started'; bk.disabled = true; });
+      m.foot.querySelector('#nssDoRestore').addEventListener('click', function(){ if(!R.ack) return; m.close(); nssApply(v, R, md, mi); });
+    }
+    paint(); m.focus('#nssDoRestore');
+  }
+  function nssApply(v, R, md, mi){
+    var k = v.keep, rep = R.mode === 'replace', reload = false, done = [];
+    if(k.duties){ duties = rep ? k.duties : md.out; done.push(rep ? nssN(duties.length, 'duty', 'duties') + ' loaded' : md.added + ' duties added, ' + md.changed + ' updated'); }
+    if(k.incidents){ incidents = rep ? k.incidents : mi.out; done.push(rep ? nssN(incidents.length, 'incident') + ' loaded' : mi.added + ' incidents added, ' + mi.changed + ' updated'); }
+    if(R.profile && k.profile){ saveProfile(k.profile); done.push('profile restored'); }
+    if(R.pay && k.paySettings){ savePaySettings(k.paySettings); done.push('pay settings restored'); }
+    if(R.lead && k.reminderMins){ try{ localStorage.setItem('dublinbus_remindmins', String(k.reminderMins)); }catch(e){} var rm = document.getElementById('reminderMins'); if(rm) rm.value = String(k.reminderMins); done.push('reminder lead time set'); }
+    if(R.hist && k.history){ saveHistory({ periods: k.history.periods, currentFrom: k.history.currentFrom }); done.push('historical periods restored'); }
+    if(k.fleet){ var cur = loadFleetRecent(), have = {}; cur.forEach(function(x){ have[x.n + '|' + (x.r || '')] = 1; }); k.fleet.forEach(function(x){ if(x && x.n && !have[x.n + '|' + (x.r || '')]) cur.push({ n: String(x.n), r: String(x.r || ''), t: Number(x.t) || 0 }); }); cur.sort(function(a, b){ return (b.t || 0) - (a.t || 0); }); saveFleetRecent(cur); }
+    if(k.payslips){ var ps = loadPayslips(), ids = {}; ps.forEach(function(x){ ids[x.id] = 1; }); var add = 0; k.payslips.forEach(function(x){ if(!ids[x.id]){ ps.push(x); add++; } }); savePayslips(ps); done.push(nssN(add, 'payslip') + ' added'); }
+    if(R.prefs && k.preferences){
+      var pr = k.preferences;
+      if(pr.theme){ var tbtn = document.querySelector('[data-theme-choice="' + pr.theme + '"]'); if(tbtn) tbtn.click(); done.push('theme set to ' + pr.theme); }
+      if(pr.layout && pr.layout !== nssLayout()){ try{ localStorage.setItem('dublinbus_layout', pr.layout); }catch(e){} reload = true; done.push('layout set to ' + pr.layout); }
+    }
+    saveDuties(); saveIncidents(); renderPayHistory(); render(); renderIncidentsView(); renderProfileCard(); renderStatsView(); updateTopbarStats(); renderBackupNote();
+    var m = nssModal({ title: 'Backup restored', onClose: function(){ if(reload) location.reload(); } });
+    m.set('<ul class="nss-bul ok">' + done.map(function(x){ return '<li>' + escapeHtml(x.charAt(0).toUpperCase() + x.slice(1)) + '</li>'; }).join('') + '</ul>' + (reload ? '<p class="nss-note">The layout changes when the app reloads.</p>' : '') + '<p class="nss-note">Anything not listed was left exactly as it was.</p>', '<button type="button" class="nss-btn primary" data-nss-close data-autofocus>' + (reload ? 'Reload now' : 'Done') + '</button>'); m.focus();
+  }
+  function nssProcess(text){ nssRestoreFlow(text); }
+
+  /* ---- events ---- */
+  function nssWire(host){
+    host.addEventListener('click', function(e){
+      var t = e.target, el;
+      if((el = t.closest('[data-nss-cat]'))){ window.__nssCat = el.getAttribute('data-nss-cat'); window.__nssPending = null; nssRender(); var tab = document.getElementById('nssTab-' + window.__nssCat); if(tab && el.closest('.nss-nav')) tab.focus(); else window.scrollTo(0, 0); return; }
+      if((el = t.closest('[data-nss-go]'))){ var tb = document.querySelector('#profTabs .prof-tab[data-pane="' + el.getAttribute('data-nss-go') + '"]'); if(tb) tb.click(); return; }
+      if((el = t.closest('[data-nss-theme]'))){ var c = el.getAttribute('data-nss-theme'), lb = document.querySelector('[data-theme-choice="' + c + '"]'); if(lb) lb.click(); nssRender(); var n = host.querySelector('[data-nss-theme="' + c + '"]'); if(n) n.focus(); return; }
+      if((el = t.closest('[data-nss-layout]'))){ window.__nssPending = el.getAttribute('data-nss-layout'); nssRender(); var n2 = host.querySelector('[data-nss-layout="' + window.__nssPending + '"]'); if(n2) n2.focus(); return; }
+      if(t.closest('[data-nss-layout-cancel]')){ window.__nssPending = null; nssRender(); return; }
+      if(t.closest('[data-nss-layout-apply]')){ var p = window.__nssPending, lbn = document.querySelector('[data-layout-choice="' + p + '"]'); if(lbn) lbn.click(); return; }
+      if(t.closest('[data-nss-notif]')){ var eb = document.getElementById('enableNotifBtn'); if(eb) eb.click(); setTimeout(nssRefreshIf, 700); setTimeout(nssRefreshIf, 2500); return; }
+      if((el = t.closest('[data-nss-lead]'))){ var mins = el.getAttribute('data-nss-lead'); try{ localStorage.setItem('dublinbus_remindmins', mins); }catch(x){} var sel = document.getElementById('reminderMins'); if(sel){ sel.value = mins; sel.dispatchEvent(new Event('change')); } nssRender(); var n3 = host.querySelector('[data-nss-lead="' + mins + '"]'); if(n3) n3.focus(); return; }
+      if(t.closest('[data-nss-ics]')){ var ib = document.getElementById('calAllBtn'); if(ib) ib.click(); return; }
+      if(t.closest('[data-nss-clear]')){ nssClear(); return; }
+      if(t.closest('[data-nss-dl]')){ nssSetPass(); exportBackup(false); return; }
+      if(t.closest('[data-nss-send]')){ nssSetPass(); exportBackup(true); return; }
+      if((el = t.closest('[data-nss-qr]'))){ nssSetPass(); var qb = document.getElementById(el.getAttribute('data-nss-qr') === 'show' ? 'showQrBtn' : 'scanQrBtn'); if(qb) qb.click(); return; }
+    });
+    host.addEventListener('change', function(e){ if(e.target.id === 'nssFile' && e.target.files && e.target.files[0]){ nssPickFile(e.target.files[0]); e.target.value = ''; } });
+    host.addEventListener('keydown', function(e){
+      var nav = e.target.closest('.nss-nav'); if(nav && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End')){
+        var ids = NSS_CATS.map(function(c){ return c.id; }), i = ids.indexOf(nssCat()), n = e.key === 'Home' ? 0 : e.key === 'End' ? ids.length - 1 : (i + ((e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1) + ids.length) % ids.length;
+        e.preventDefault(); window.__nssCat = ids[n]; nssRender(); var tb = document.getElementById('nssTab-' + ids[n]); if(tb) tb.focus(); return;
+      }
+      var opt = e.target.closest('.nss-opt,.nss-pill'); if(opt && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp')){ var sibs = [].slice.call(opt.parentNode.querySelectorAll('.nss-opt,.nss-pill')), j = sibs.indexOf(opt), nx = sibs[(j + ((e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1) + sibs.length) % sibs.length]; e.preventDefault(); nx.focus(); nx.click(); }
+    });
+  }
+  function nssSetPass(){ var a = document.getElementById('nssPass'), b = document.getElementById('transferPass'); if(b) b.value = a ? a.value : ''; }
+  function nssPickFile(file){
+    if(file.size > 25 * 1024 * 1024){ var m = nssModal({ title: 'Can’t restore this file' }); m.set('<div class="nss-val bad"><ul><li>This file is much larger than any backup from this app (over 25 MB).</li></ul></div>', '<button type="button" class="nss-btn primary" data-nss-close data-autofocus>OK</button>'); m.focus(); return; }
+    importBackup(file);
+  }
+  (function(){ try{ var n = sessionStorage.getItem('nss_cleared'); if(n){ sessionStorage.removeItem('nss_cleared'); setTimeout(function(){ nssToast('Device data cleared (' + nssN(+n, 'entry', 'entries') + ' removed).'); }, 600); } }catch(e){} })();
+
+  window.__nss = { validate: nssValidate, status: nssBackupStatus, sig: nssSig, inventory: nssInventory, open: nssOpen, restore: nssRestoreFlow, cats: NSS_CATS }; /* read-only handle for automated tests and Phase 7 shortcuts */
   function renderStatsView(){
+    if(document.documentElement.getAttribute('data-layout') === 'dash'){ try{ nsaRender(); }catch(e){ if(window.console) console.error('Analytics', e); } }
     applyStatsMode();
     if(statsMode === 'month') renderMonthView();
 
@@ -8007,6 +9205,7 @@ document.getElementById('sendBackupBtn').addEventListener('click', function(){ e
   // ── Sync / backup ────────────────────────────────────────────────────────
   var LAST_BACKUP_KEY = 'dublinbus_lastbackup';
   function renderBackupNote(){
+    try{ nssRefreshIf(); }catch(e){}
     var el = document.getElementById('lastBackupNote'); if(!el) return;
     var last = null;
     try{ last = localStorage.getItem(LAST_BACKUP_KEY); }catch(e){}
@@ -8025,7 +9224,8 @@ document.getElementById('sendBackupBtn').addEventListener('click', function(){ e
   function buildBackupObject(){
     var mins = '30';
     try{ mins = localStorage.getItem('dublinbus_remindmins') || '30'; }catch(e){}
-    return { app: 'ringsend-duty-portal', version: 3, exportedAt: new Date().toISOString(),
+    return { app: 'ringsend-duty-portal', version: 4, exportedAt: new Date().toISOString(),
+      preferences: (function(){ var o = {}; try{ o.theme = localStorage.getItem('dublinbus_theme') || 'auto'; var l = document.documentElement.getAttribute('data-layout'); o.layout = (l === 'new' || l === 'dash') ? l : 'classic'; o.garage = window.__GARAGE || 'ringsend'; var gn = localStorage.getItem(GARAGE_NAME_KEY); if(gn) o.garageName = gn; else o.garageName = nssGarageName(); }catch(e){} return o; })(),
       duties: duties, incidents: incidents, profile: loadProfile(), paySettings: loadPaySettings(), reminderMins: mins, fleet: loadFleetRecent(), payslips: loadPayslips(),
       history: (function(){ var h = loadHistory(); return (h.periods.length || h.currentFrom) ? { periods: h.periods, currentFrom: h.currentFrom } : undefined; })() };
   }
@@ -8053,7 +9253,7 @@ document.getElementById('sendBackupBtn').addEventListener('click', function(){ e
   function finishExport(text, locked, share){
     var name = 'dublinbus-backup' + (locked ? '-locked-' : '-') + todayStr() + '.json';
     var blob = new Blob([text], {type:'application/json'});
-    var done = function(){ try{ localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString()); }catch(e){} renderBackupNote(); };
+    var done = function(){ try{ localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString()); }catch(e){} nssMarkBackup(); renderBackupNote(); };
     var download = function(){
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); done();
@@ -8306,6 +9506,8 @@ document.getElementById('sendBackupBtn').addEventListener('click', function(){ e
     return { out: out, added: added, changed: changed, same: same };
   }
 
+  // Layout 3 uses the validated preview flow; Classic and Layout 2 keep their original restore dialog
+  function restoreEntry(text){ if(document.documentElement.getAttribute('data-layout') === 'dash') nssRestoreFlow(text); else processBackup(text); }
   function importBackup(file){
     var reader = new FileReader();
     reader.onload = function(e){
@@ -8316,14 +9518,14 @@ document.getElementById('sendBackupBtn').addEventListener('click', function(){ e
           window.a11yDialog({ title: 'Locked backup', message: msg, input: { label: 'Passcode', type: 'password' },
             buttons: [{ label: 'Cancel', value: 'cancel' }, { label: 'Unlock', value: 'ok', primary: true }] }, function(val, pass){
             if(val !== 'ok') return;
-            unlockBackup(env, pass || '').then(function(text){ processBackup(text); })
+            unlockBackup(env, pass || '').then(function(text){ restoreEntry(text); })
               .catch(function(){ ask('That passcode didn’t work, or the file is damaged. Try again.'); });
           });
         };
         ask('Enter the passcode that was used when this file was made.');
         return;
       }
-      processBackup(e.target.result);
+      restoreEntry(e.target.result);
     };
     reader.readAsText(file);
   }
@@ -8410,19 +9612,10 @@ document.getElementById('sendBackupBtn').addEventListener('click', function(){ e
   function updateDutyStatusChip(){
     var chip = document.getElementById('dutyStatusChip');
     if(!chip) return;
-    var now = new Date();
-    var todayStr2 = todayStr();
-    var onDuty = duties.some(function(d){
-      if(d.date !== todayStr2) return false;
-      var s = timeToMinutes(d.start), e = timeToMinutes(d.end);
-      if(s == null || e == null) return false;
-      var span = e - s; if(span < 0) span += 1440;
-      var nowMins = now.getHours()*60 + now.getMinutes();
-      var rel = nowMins - s; if(rel < 0) rel += 1440;
-      return rel >= 0 && rel <= span;
-    });
-    chip.textContent = onDuty ? '● On duty' : '○ Off duty';
-    chip.classList.toggle('on-duty', onDuty);
+    var live = dutyScan().live, onBreak = !!(live && live.brk), dash = document.documentElement.getAttribute('data-layout') === 'dash';
+    chip.textContent = live ? (onBreak && dash ? '● On break' : '● On duty') : '○ Off duty';
+    chip.classList.toggle('on-duty', !!live);
+    chip.classList.toggle('on-break', onBreak && dash);
   }
 
   function updateTopbarStats(){
@@ -8771,7 +9964,7 @@ document.getElementById('sendBackupBtn').addEventListener('click', function(){ e
     // sidebar footer: shortcut to the layout switch
     var foot = document.createElement('div'); foot.className = 'dash-side-foot';
     var card = document.createElement('button'); card.type = 'button'; card.className = 'dash-side-card'; card.setAttribute('aria-label', 'Layout settings');
-    card.innerHTML = '<b>Night Service · Layout 3 preview</b><span>Change layout in Profile → Appearance</span>';
+    card.innerHTML = '<b>Night Service · Layout 3 preview</b><span>Change layout in Settings → Layout</span>';
     card.addEventListener('click', function(){
       var p = document.getElementById('tabStats'); if(p) p.click();
       setTimeout(function(){ var l = document.getElementById('layoutLabel'); if(l && l.scrollIntoView) l.scrollIntoView({ block:'center' }); }, 200);

@@ -3578,6 +3578,135 @@ html[data-layout="new"] .more-menu button:hover,html[data-layout="new"] .more-me
   .nsc-cell{ container-type:inline-size; } .nsc-chip .nsc-rt,.nsc-chip .nsc-tm,.nsc-chip .nsc-tm2{ display:none; }
   @container (min-width:66px){ .nsc-chip .nsc-tm{ display:inline; } } @container (min-width:128px){ .nsc-chip .nsc-tm2{ display:inline; } } @container (min-width:170px){ .nsc-chip .nsc-rt{ display:inline; } }
   .nsc-chip em{ padding:0; }
+  /* =====================================================================
+     DUTY FORM & MANAGEMENT (Layout 3) — Phase 6F  (every rule is scoped to Layout 3 or to Layout-3-only elements)
+     ===================================================================== */
+  html:not([data-layout="dash"]) #nsfDup{ display:none !important; }
+  html[data-layout="dash"] #modalBackdrop{ padding:20px; align-items:center; }
+  html[data-layout="dash"] .modal.nsf-modal{ max-width:1040px; width:100%; height:min(92vh,880px); max-height:92vh; padding:0; border-top:0; border-radius:20px; display:flex; flex-direction:column; overflow:hidden; background:var(--dash-surf-1); color:var(--text); box-shadow:0 30px 80px -20px rgba(4,10,30,.6); }
+  .nsf-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 22px 12px; border-bottom:1px solid var(--dash-edge-soft); flex:0 0 auto; }
+  .nsf-ht small{ display:block; font:700 11px var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--text-secondary); }
+  html[data-layout="dash"] .nsf-modal #modalTitle{ margin:2px 0 0; font:800 22px var(--font-body); color:var(--text); letter-spacing:-.01em; }
+  .nsf-x{ appearance:none; width:44px; height:44px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text); font:400 26px/1 var(--font-body); cursor:pointer; flex:0 0 auto; }
+  .nsf-body{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:0; flex:1 1 auto; min-height:0; overflow:hidden; }
+  .nsf-form{ overflow-y:auto; padding:16px 22px 22px; display:flex; flex-direction:column; gap:14px; min-width:0; -webkit-overflow-scrolling:touch; }
+  .nsf-side{ overflow-y:auto; padding:16px 18px 22px 6px; display:flex; flex-direction:column; gap:12px; min-width:0; border-left:1px solid var(--dash-edge-soft); padding-left:18px; background:color-mix(in srgb,var(--dash-surf-2) 55%,transparent); }
+  .nsf-sec{ border:1.5px solid var(--dash-edge-soft); border-radius:16px; padding:14px 14px 4px; background:var(--dash-surf-1); }
+  .nsf-sec[hidden]{ display:none; }
+  .nsf-sec > h4{ margin:0 0 12px; display:flex; align-items:center; gap:9px; font:800 14px var(--font-body); color:var(--text); }
+  .nsf-sec > h4 i{ font-style:normal; width:22px; height:22px; border-radius:50%; background:var(--amber); color:#11182B; font:800 12px/22px var(--font-body); text-align:center; }
+  .nsf-modal .field{ margin-bottom:12px; } .nsf-modal .row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .nsf-modal .field label,.nsf-modal .breaks-editor > label{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; font:700 11.5px var(--font-body); text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary); margin-bottom:5px; }
+  .nsf-modal .field input,.nsf-modal .field select,.nsf-modal .field textarea,.nsf-modal .break-edit-row input{ min-height:48px; border-radius:12px; font-size:16px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text); width:100%; box-sizing:border-box; padding:10px 12px; }
+  .nsf-modal .field textarea{ min-height:84px; } .nsf-modal .field label{ min-height:22px; }
+  .nsf-modal .nsf-bad,.nsf-modal .break-edit-wrap.nsf-bad{ border-color:#e5484d !important; }
+  .nsf-modal .day-selector{ margin-bottom:12px; } .nsf-modal .day-sel-btn{ min-height:44px; }
+  .nsf-modal .paste-box{ margin-bottom:12px; } .nsf-modal .paste-box summary{ min-height:44px; display:flex; align-items:center; }
+  .nsf-modal .zone-picker{ gap:8px; } .nsf-modal .zone-chip{ min-height:44px; }
+  .nsf-modal .prof-toggle,.nsf-modal .ot-toggle{ min-height:44px; display:flex; align-items:center; gap:10px; }
+  .nsf-modal input[type="checkbox"]{ width:22px; height:22px; min-height:0; flex:0 0 auto; }
+  .nsf-datechips{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:-2px 0 12px; } .nsf-datechips button{ appearance:none; min-height:40px; padding:0 14px; border-radius:20px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text); font:700 13px var(--font-body); cursor:pointer; } .nsf-datechips span{ font:600 12.5px var(--font-body); color:var(--text-secondary); }
+  .nsf-badge{ font:700 10px var(--font-body); letter-spacing:.04em; padding:2px 8px; border-radius:20px; text-transform:uppercase; } .nsf-badge.none{ display:none; }
+  .nsf-badge.roster{ background:color-mix(in srgb,#22c55e 22%,transparent); color:#1f9d55; } .nsf-badge.edited{ background:color-mix(in srgb,var(--amber) 28%,transparent); color:#a76b00; } .nsf-badge.manual{ background:var(--dash-well); color:var(--text-secondary); }
+  .nsf-p-roster{ color:#1f9d55; border-color:#22c55e; } .nsf-p-edited{ color:#a76b00; border-color:var(--amber); } .nsf-p-manual{ color:var(--text-secondary); }
+  label[data-night="1"]::after{ content:"☾ ends next day"; font:700 10px var(--font-body); color:#8a6bff; text-transform:none; letter-spacing:0; }
+  .nsf-roster{ margin:0 0 12px; } .nsf-rs{ display:flex; flex-direction:column; gap:4px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); font-size:13px; line-height:1.45; } .nsf-rs b{ font:800 13.5px var(--font-body); } .nsf-rs span{ color:var(--text-secondary); }
+  .nsf-rs.ok{ border-color:#22c55e; background:color-mix(in srgb,#22c55e 8%,var(--dash-surf-2)); } .nsf-rs.edited{ border-color:var(--amber); background:color-mix(in srgb,var(--amber) 9%,var(--dash-surf-2)); } .nsf-rs.manual{ border-style:dashed; }
+  .nsf-rs .nsf-ver{ font-size:12px; } .nsf-rs .nsf-ver b{ font-size:12px; color:var(--text); } .nsf-warn{ color:#a76b00 !important; } .nsf-rsact{ margin-top:4px; }
+  .nsf-sug-wrap:empty{ display:none; } .nsf-sugl{ font:700 11.5px var(--font-body); text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary); margin:0 0 6px; }
+  .nsf-sugs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; } .nsf-sug{ appearance:none; display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:48px; padding:6px 12px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text); cursor:pointer; font:inherit; text-align:left; }
+  .nsf-sug b{ font:800 14px var(--font-mono); } .nsf-sug span{ font:600 12px var(--font-mono); } .nsf-sug small{ font-size:11px; color:var(--text-secondary); }
+  .nsf-issues{ display:flex; flex-direction:column; gap:8px; } .nsf-issues[hidden]{ display:none; }
+  .nsf-iss{ padding:11px 13px; border-radius:12px; border:1.5px solid; font-size:13px; } .nsf-iss b{ display:block; margin-bottom:4px; } .nsf-iss ul{ margin:0 0 6px; padding-left:18px; display:flex; flex-direction:column; gap:3px; }
+  .nsf-iss.err{ border-color:#e5484d; background:color-mix(in srgb,#e5484d 9%,var(--dash-surf-1)); } .nsf-iss.warn{ border-color:var(--amber); background:color-mix(in srgb,var(--amber) 10%,var(--dash-surf-1)); }
+  .nsf-breaks-note{ font-size:12px; }
+  .nsf-modal .break-edit-wrap{ border:1.5px solid var(--dash-edge-soft); border-radius:14px; padding:10px; margin-bottom:10px; background:var(--dash-surf-2); }
+  .nsf-modal .break-edit-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; grid-template-areas:"s e d" "l l x"; gap:8px; align-items:center; }
+  .nsf-modal .break-edit-row input[data-field="start"]{ grid-area:s; } .nsf-modal .break-edit-row input[data-field="end"]{ grid-area:e; } .nsf-modal .break-edit-row .nsf-bdur{ grid-area:d; } .nsf-modal .break-edit-row input[data-field="label"]{ grid-area:l; } .nsf-modal .remove-break{ grid-area:x; width:48px; height:48px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-1); color:var(--text); font-size:22px; cursor:pointer; }
+  .nsf-bdur{ font:800 13px var(--font-mono); padding:0 10px; min-width:52px; text-align:center; color:var(--text); }
+  .nsf-modal .break-worked{ display:flex; align-items:center; gap:10px; min-height:44px; margin-top:6px; font:600 13.5px var(--font-body); text-transform:none; letter-spacing:0; color:var(--text); flex-wrap:wrap; }
+  .nsf-bnote{ flex:1 1 100%; font-size:12px; color:var(--text-secondary); } .nsf-bmsg{ margin-top:6px; font-size:12.5px; color:#e5484d; font-weight:600; } .nsf-bhint{ margin:2px 0 10px; }
+  .nsf-modal .add-break-btn{ min-height:48px; width:100%; border-radius:12px; border:1.5px dashed var(--dash-edge); background:none; color:var(--text); font:700 14px var(--font-body); cursor:pointer; margin-bottom:12px; }
+  .nsf-modal .ot-box{ border:1.5px solid var(--dash-edge-soft); border-radius:14px; padding:6px 12px 10px; background:var(--dash-surf-2); margin-bottom:12px; } .nsf-modal .ot-body{ padding-top:6px; }
+  .nsf-otq{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; } .nsf-otq button{ appearance:none; min-height:44px; padding:0 14px; border-radius:22px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-1); color:var(--text); font:700 13px var(--font-body); cursor:pointer; } .nsf-otq span{ font-size:12px; color:var(--text-secondary); flex:1 1 100%; }
+  .nsf-fl{ padding:10px; border:1.5px solid var(--dash-edge-soft); border-radius:12px; background:var(--dash-surf-2); margin-bottom:10px; } .nsf-flh{ display:flex; align-items:center; gap:8px; margin-bottom:8px; } .nsf-flc{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .nsf-flin{ min-height:48px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-1); color:var(--text); font:700 16px var(--font-mono); padding:0 12px; width:100%; box-sizing:border-box; }
+  .nsf-flchip{ appearance:none; min-height:44px; padding:0 14px; border-radius:22px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-1); color:var(--text); font:700 13px var(--font-mono); cursor:pointer; } .nsf-flchip.cur{ border-color:var(--amber); background:color-mix(in srgb,var(--amber) 14%,var(--dash-surf-1)); }
+  /* side column */
+  .nsf-card{ border:1.5px solid var(--dash-edge-soft); border-radius:16px; padding:14px; background:var(--dash-surf-1); display:flex; flex-direction:column; gap:8px; } .nsf-card h4{ margin:0; font:800 14px var(--font-body); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; } .nsf-card h4 small{ font:600 11.5px var(--font-body); color:var(--text-secondary); } .nsf-card h5{ margin:0; font:800 12px var(--font-body); text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary); }
+  .nsf-card .nsr-lines .sub span{ font-size:12px; color:var(--text-secondary); padding-left:10px; } .nsf-card .nsr-lines small{ font-weight:600; color:var(--text-secondary); } .nsf-sep{ height:1px; background:var(--dash-edge-soft); }
+  .nsf-rel{ display:flex; flex-direction:column; gap:6px; } .nsf-rel > span{ font:700 11px var(--font-body); text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary); } .nsf-rel > div{ display:flex; flex-wrap:wrap; gap:8px; } .nsf-rel.acts{ flex-direction:row; flex-wrap:wrap; gap:8px; }
+  .nsf-link{ appearance:none; min-height:40px; padding:0 12px; border-radius:20px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text); font:600 12.5px var(--font-body); cursor:pointer; }
+  /* footer */
+  .nsf-foot{ display:flex; align-items:center; gap:12px; padding:12px 22px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--dash-edge-soft); background:var(--dash-surf-1); flex:0 0 auto; }
+  .nsf-foot .modal-actions{ margin:0 0 0 auto; padding:0; border:0; background:none; position:static; display:flex; gap:10px; } .nsf-foot .modal-actions button{ min-height:48px; min-width:110px; border-radius:12px; font-size:15px; }
+  .nsf-mini{ display:none; appearance:none; flex:1 1 auto; min-width:0; text-align:left; min-height:48px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text); font:700 12.5px var(--font-body); padding:0 12px; cursor:pointer; align-items:center; justify-content:space-between; gap:8px; } .nsf-mini span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .nsf-del{ appearance:none; min-height:44px; padding:0 14px; border-radius:12px; border:1.5px solid color-mix(in srgb,#e5484d 55%,var(--dash-edge-soft)); background:none; color:#e5484d; font:700 13px var(--font-body); cursor:pointer; } .nsf-del[hidden]{ display:none; }
+  /* dialogs */
+  .nsf-dlg-backdrop{ position:fixed; inset:0; z-index:260; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(8,16,40,.6); } .nsf-dlg-backdrop.open{ display:flex; }
+  .nsf-dlg{ width:100%; max-width:560px; max-height:92vh; display:flex; flex-direction:column; border-radius:20px; background:var(--dash-surf-1); color:var(--text); overflow:hidden; box-shadow:0 30px 80px -20px rgba(4,10,30,.6); outline:none; }
+  .nsf-dlg header{ display:flex; justify-content:space-between; align-items:center; padding:16px 20px 10px; } .nsf-dlg header h3{ margin:0; font:800 20px var(--font-body); }
+  .nsf-dlg-body{ overflow-y:auto; padding:6px 20px 14px; display:flex; flex-direction:column; gap:12px; } .nsf-dlg footer{ display:flex; gap:10px; justify-content:flex-end; padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--dash-edge-soft); } .nsf-dlg footer button{ min-height:48px; min-width:110px; border-radius:12px; font-size:15px; }
+  .nsf-dupdate{ display:flex; flex-direction:column; gap:8px; } .nsf-dupdate label{ font:700 11.5px var(--font-body); text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary); } .nsf-dupdate input{ min-height:48px; border-radius:12px; border:1.5px solid var(--dash-edge-soft); background:var(--dash-surf-2); color:var(--text); font-size:16px; padding:0 12px; }
+  .nsf-dupmeta{ margin:0; font-size:13px; color:var(--text-secondary); } .nsf-dupmeta b{ color:var(--text); }
+  .nsf-dupmode{ display:flex; flex-direction:column; gap:8px; } .nsf-dupmode label{ display:flex; gap:12px; align-items:flex-start; padding:12px; border:1.5px solid var(--dash-edge-soft); border-radius:12px; background:var(--dash-surf-2); cursor:pointer; min-height:48px; } .nsf-dupmode input{ width:22px; height:22px; margin-top:2px; flex:0 0 auto; } .nsf-dupmode small{ display:block; font-size:12.5px; color:var(--text-secondary); font-weight:500; margin-top:2px; }
+  .nsf-changed{ color:#a76b00 !important; font-weight:600; }
+  .duty-actions [data-nsf-dup]{ min-width:40px; min-height:40px; }
+  @media (max-width:900px){
+    html[data-layout="dash"] #modalBackdrop{ padding:0; align-items:stretch; }
+    html[data-layout="dash"] .modal.nsf-modal{ height:100dvh; max-height:100dvh; border-radius:0; max-width:none; }
+    .nsf-head{ padding:12px 14px 10px; } .nsf-body{ grid-template-columns:minmax(0,1fr); overflow-y:auto; display:block; -webkit-overflow-scrolling:touch; } .nsf-form{ overflow:visible; padding:12px 14px 8px; } .nsf-side{ overflow:visible; border-left:0; padding:0 14px 24px; background:none; }
+    .nsf-foot{ flex-wrap:wrap; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); gap:8px; } .nsf-mini{ display:flex; flex:1 1 100%; } .nsf-foot .modal-actions{ flex:1 1 100%; margin:0; } .nsf-foot .modal-actions button{ flex:1; } .nsf-del{ flex:1 1 100%; order:3; }
+    .nsf-modal .row2{ grid-template-columns:1fr 1fr; gap:10px; }
+    .nsf-dlg-backdrop{ padding:0; align-items:flex-end; } .nsf-dlg{ max-width:none; border-radius:20px 20px 0 0; max-height:94dvh; }
+  }
+  @media (max-width:420px){ .nsf-modal .row2{ grid-template-columns:1fr; } .nsf-modal .row2.times{ grid-template-columns:1fr 1fr; } }
+  html[data-layout="dash"] .df-acts{ display:inline-flex; gap:8px; grid-column:2; grid-row:1; }
+  html[data-layout="dash"] .df-head .df-acts .df-icon{ grid-column:auto; grid-row:auto; }
+  html[data-layout="dash"] .df-del:hover,html[data-layout="dash"] .rcd-del:hover{ color:#ff6b70; border-color:#ff6b70; background:rgba(229,72,77,.12); }
+  html[data-layout="dash"] .rcd-acts{ display:inline-flex; gap:2px; align-items:center; }
+  html[data-layout="dash"] .rcd-acts .rcd-edit{ width:40px; height:40px; }
+  /* ===== Phase 7 — shell polish (Layout 3 only; phone layout is left for Phase 8) ===== */
+  @media (min-width:700px){
+    html[data-layout="dash"], html[data-layout="dash"] body{ height:auto; min-height:100%; }   /* lets the header stay sticky (body was only one screen tall) */
+    html[data-layout="dash"] .page-head{ display:none; }                                     /* title now lives in the header */
+    html[data-layout="dash"] .nsp-title{ display:none; }                                     /* duplicate in-page headings */
+    html[data-layout="dash"] .board-bar{ min-height:0; padding-top:calc(10px + env(safe-area-inset-top,0px)); padding-bottom:10px; }
+    html[data-layout="dash"][data-dash-view] .board-left > div[data-eyebrow]::before{ content:attr(data-eyebrow); }
+    html[data-layout="dash"] #dashHeading{ display:block; font-size:28px; }
+    html[data-layout="dash"] .board-sub{ display:none; }
+    html[data-layout="dash"]:not([data-dash-view="tabMyDuties"]) .page-content{ padding-top:20px; }
+    html[data-layout="dash"] .nsh-sub{ font-size:13.5px; color:var(--text-secondary); margin-top:3px; line-height:1.3; }
+  }
+  @media (max-width:699px){ html[data-layout="dash"] .nsh-sub{ display:none; }
+    html[data-layout="dash"] #tabToilets{ order:2; } html[data-layout="dash"] #tabStats{ order:1; } }
+  @media (min-width:1100px){
+    html[data-layout="dash"] .nsh-grp{ padding:14px 14px 6px; font-size:11.5px; }
+    html[data-layout="dash"] .nsh-grp:first-of-type{ padding-top:6px; }
+  }
+  /* sidebar never clips: compact on short screens, scrolls as a last resort */
+  @media (min-width:700px){ html[data-layout="dash"] .bottom-nav{ overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; } }
+  @media (min-width:1100px) and (max-height:860px){
+    html[data-layout="dash"] .bottom-nav{ padding-top:14px; padding-bottom:12px; gap:3px; }
+    html[data-layout="dash"] .dash-brand{ padding:10px 14px; margin-bottom:4px; }
+    html[data-layout="dash"] .dash-brand-badge{ width:40px; height:40px; }
+    html[data-layout="dash"] .nav-btn{ min-height:44px; padding-top:6px; padding-bottom:6px; }
+    html[data-layout="dash"] .nsh-grp{ padding:9px 14px 3px; }
+    html[data-layout="dash"] .dash-side-foot{ padding-top:8px; }
+  }
+  @media (min-width:1100px) and (max-height:760px){ html[data-layout="dash"] .dash-side-card span{ display:none; } html[data-layout="dash"] .dash-side-card{ padding:8px 12px; } html[data-layout="dash"] .dash-side-status{ padding-top:8px; padding-bottom:8px; } }
+  /* consistent keyboard focus and reduced motion */
+  html[data-layout="dash"] :where(a,button,input,select,textarea,summary,[tabindex],[role="tab"],[role="button"]):focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce){
+    html[data-layout="dash"] *, html[data-layout="dash"] *::before, html[data-layout="dash"] *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
+  /* colour contrast: amber text on light surfaces uses the darker text amber the app already defines (--ot-text); dark themes are unchanged */
+  html[data-layout="dash"]{ --nsh-good-t:color-mix(in srgb, var(--good) 84%, #000); }
+  @media (prefers-color-scheme:dark){ html[data-layout="dash"]:not([data-theme="light"]){ --nsh-good-t:var(--good); } }
+  html[data-layout="dash"][data-theme="dark"]{ --nsh-good-t:var(--good); }
+  html[data-layout="dash"] .nsa-tag.est, html[data-layout="dash"] .nsc-wk.now, html[data-layout="dash"] .nsr-tabs button.on, html[data-layout="dash"] .nsf-p-edited{ color:var(--ot-text); }
+  html[data-layout="dash"] .nsa-tag.act, html[data-layout="dash"] .nsf-p-roster{ color:var(--nsh-good-t); }
+  html[data-layout="dash"] .nsc-jump input:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
   html[data-layout="dash"]:not([data-nsr-legacy="1"]) #routesView > :not(#nsRoutes){ display:none !important; }
   html[data-layout="dash"][data-nsr-legacy="1"] #nsRoutes{ display:none; }
   html:not([data-layout="dash"]) #nsRoutes{ display:none; }
@@ -4490,6 +4619,7 @@ if(GARAGE_PACK){(function(){
   }
   function saveDuties(){
     try{ nscRefresh(); }catch(e){}
+    try{ nsfRefreshAll(); }catch(e){}
     try{
       localStorage.setItem(STORAGE_KEY, JSON.stringify(duties));
       // an intentional delete of the last duty clears the copy, so only unexplained loss triggers a recovery offer
@@ -4565,9 +4695,13 @@ if(GARAGE_PACK){(function(){
     return null;
   }
 
+  var FDD_CACHE = Object.create(null), FDD_N = 0, FDD_FMT = null; try{ FDD_FMT = new Intl.DateTimeFormat('en-IE', { weekday:'short', day:'numeric', month:'short' }); }catch(e){}
   function fmtDateDisplay(dateStr){
+    var hit = FDD_CACHE[dateStr]; if(hit !== undefined) return hit;
     var d = parseDateLocal(dateStr);
-    return d.toLocaleDateString('en-IE', { weekday:'short', day:'numeric', month:'short' });
+    var out = FDD_FMT ? FDD_FMT.format(d) : d.toLocaleDateString('en-IE', { weekday:'short', day:'numeric', month:'short' });
+    if(FDD_N++ > 20000){ FDD_CACHE = Object.create(null); FDD_N = 0; }
+    FDD_CACHE[dateStr] = out; return out;
   }
 
   function isPastDuty(duty){
@@ -4891,7 +5025,9 @@ if(GARAGE_PACK){(function(){
       '<header class="df-head"><div class="df-duty"><span class="df-label">Duty</span><h2 class="df-num" id="dashFeatTitle">' + escapeHtml(d.dutyNumber || '—') + '</h2>' +
         (login ? '<span class="df-login">Login ' + escapeHtml(login) + '</span>' : '') + '</div><span class="df-spacer"></span>' +
       '<span class="df-pill"><i aria-hidden="true"></i>' + (live ? (pk.brk ? 'On break' : 'On duty now') : (dayTag(d.date) === 'TODAY' ? 'Up next today' : 'Up next')) + '</span>' + noticeBadgeHtml(d) +
-      '<button type="button" class="df-icon" data-dash-edit="' + escapeAttr(d.id) + '" aria-label="Edit duty ' + escapeAttr(d.dutyNumber || '') + '">' + dashIcon('edit') + '</button></header>' +
+      '<span class="df-acts"><button type="button" class="df-icon" data-dash-edit="' + escapeAttr(d.id) + '" aria-label="Edit duty ' + escapeAttr(d.dutyNumber || '') + '">' + dashIcon('edit') + '</button>' +
+      '<button type="button" class="df-icon" data-nsf-dup="' + escapeAttr(d.id) + '" aria-label="Duplicate duty ' + escapeAttr(d.dutyNumber || '') + '">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>' + '</button>' +
+      '<button type="button" class="df-icon df-del" data-del="' + escapeAttr(d.id) + '" aria-label="Delete duty ' + escapeAttr(d.dutyNumber || '') + '">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' + '</button></span></header>' +
       '<div class="df-body"><div class="df-cockpit">' +
         '<div class="df-blind" role="group" aria-label="' + escapeAttr(blindAria) + '">' +
           '<div class="blind-route"' + (hl.route ? ' data-route-open="' + escapeAttr(hl.route) + '" tabindex="0" role="link" title="Open route ' + escapeAttr(hl.route) + '"' : '') + '><span class="blind-lbl">Route</span><b>' + escapeHtml(hl.route || '—') + '</b></div>' +
@@ -5019,7 +5155,9 @@ if(GARAGE_PACK){(function(){
       return '<li class="rcd-row"><span class="rcd-date"><small>' + dt.toLocaleDateString('en-IE', { weekday:'short' }) + '</small><b>' + dt.getDate() + '</b></span>' +
         '<span class="rcd-main"><b>Duty ' + escapeHtml(d.dutyNumber || '—') + '</b><span class="rcd-sub">' + (r.routes.length ? dashChips(r.routes) : '<small>' + escapeHtml(d.route || '') + '</small>') + '<small class="mono">' + escapeHtml(fmtTime(d.start)) + '–' + escapeHtml(fmtTime(d.end)) + '</small></span></span>' +
         '<span class="rcd-end">' + (est != null ? '<b' + (pfHistBasis(d) === 'assumed' ? ' class="assumed" title="Calculated with your current settings: no earlier rates are recorded for this date"' : '') + '>' + (pfHistBasis(d) === 'assumed' ? '≈ ' : '') + '€' + est.toFixed(2) + '</b>' : '<b class="neutral">' + escapeHtml(fmtDuration(dutySpanMinutes(d))) + '</b>') + '<small>' + escapeHtml(dashPaidTxt(d)) + ' paid' + (est != null && pfHistBasis(d) === 'assumed' ? ' · current rates' : '') + '</small></span>' +
-        '<button type="button" class="rcd-edit" data-dash-edit="' + escapeAttr(d.id) + '" aria-label="Edit duty ' + escapeAttr(d.dutyNumber || '') + '">' + dashIcon('edit') + '</button></li>';
+        '<span class="rcd-acts"><button type="button" class="rcd-edit" data-dash-edit="' + escapeAttr(d.id) + '" aria-label="Edit duty ' + escapeAttr(d.dutyNumber || '') + '">' + dashIcon('edit') + '</button>' +
+        '<button type="button" class="rcd-edit" data-nsf-dup="' + escapeAttr(d.id) + '" aria-label="Duplicate duty ' + escapeAttr(d.dutyNumber || '') + '">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>' + '</button>' +
+        '<button type="button" class="rcd-edit rcd-del" data-del="' + escapeAttr(d.id) + '" aria-label="Delete duty ' + escapeAttr(d.dutyNumber || '') + '">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' + '</button></span></li>';
     }).join('');
     return '<section class="dash-card dc-recent"><div class="dc-head"><h3>Recent duties</h3>' + (past.length ? '<span class="dc-sub">Last ' + past.length + '</span>' : '') + '</div>' +
       (rows ? '<ul class="rcd-list">' + rows + '</ul>' : '<p class="dp-empty">Completed duties will appear here.</p>') + '</section>';
@@ -5624,6 +5762,7 @@ if(GARAGE_PACK){(function(){
           '<button class="icon-btn" data-edit="'+duty.id+'" aria-label="Edit duty" type="button">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
           '</button>' +
+          (document.documentElement.getAttribute('data-layout') === 'dash' ? '<button class="icon-btn" data-nsf-dup="'+duty.id+'" aria-label="Duplicate duty" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>' : '') +
           '<button class="icon-btn danger" data-del="'+duty.id+'" aria-label="Delete duty" type="button">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
           '</button>' +
@@ -5916,7 +6055,8 @@ if(GARAGE_PACK){(function(){
     if(hint){ hint.textContent=''; hint.className='duty-hint'; }
     syncDaySelector(dayTypeFromDate(todayStr()));
     modalBackdrop.classList.add('open');
-    document.getElementById('f-dutynum').focus();
+    try{ nsfOpened(); }catch(e){ if(window.console) console.error('Duty form', e); }
+    if(!(document.documentElement.getAttribute('data-layout') === 'dash' && window.innerWidth < 900)) document.getElementById('f-dutynum').focus();
   }
 
   function openEdit(id){
@@ -5940,6 +6080,7 @@ if(GARAGE_PACK){(function(){
     renderBreaksEditor();
     document.getElementById('formError').classList.remove('show');
     modalBackdrop.classList.add('open');
+    try{ nsfOpened(); }catch(e){ if(window.console) console.error('Duty form', e); }
   }
 
   function closeModal(){
@@ -6026,7 +6167,7 @@ if(GARAGE_PACK){(function(){
     return d.getDay() === 0 ? 'Sunday' : 'Mon–Sat';
   }
 
-  function renderBreaksEditor(){
+  function renderBreaksEditorCore(){
     breaksListEl.innerHTML = currentBreaks.map(function(b, i){
       return '<div class="break-edit-wrap"><div class="break-edit-row">' +
         '<input type="time" value="'+(b.start||'')+'" data-brk="'+i+'" data-field="start" aria-label="Break start time">' +
@@ -6062,11 +6203,15 @@ if(GARAGE_PACK){(function(){
   });
 
   // ---- Duty number auto-lookup ----
+  var NDN_CACHE = Object.create(null), NDN_N = 0;
   function normaliseDutyNum(s){
-    s = s.trim().toUpperCase();
+    var ck = String(s); var hit = NDN_CACHE[ck]; if(hit !== undefined) return hit;
+    s = ck.trim().toUpperCase();
     s = s.replace(/^([A-Z]{1,3}\d+)\//, '').replace(/^RZ/, '');
     s = s.replace(/^0+(\d)/, '$1');
-    return s.toLowerCase();
+    s = s.toLowerCase();
+    if(NDN_N++ > 20000){ NDN_CACHE = Object.create(null); NDN_N = 0; }
+    NDN_CACHE[ck] = s; return s;
   }
 
 
@@ -6548,7 +6693,7 @@ if(GARAGE_PACK){(function(){
 
   var dutyLookupHint = document.getElementById('duty-lookup-hint');
 
-  function runDutyLookup(){
+  function runDutyLookupCore(){
     var raw = document.getElementById('f-dutynum').value;
     if(!raw.trim()){ if(dutyLookupHint) dutyLookupHint.textContent=''; return; }
     var found = findDutyByNumber(raw, document.getElementById('f-date').value);
@@ -6860,6 +7005,8 @@ if(GARAGE_PACK){(function(){
         if(prev && prev.otRateKey){ dutyObj.otRateKey = prev.otRateKey; if(prev.otCustomRate > 0) dutyObj.otCustomRate = prev.otCustomRate; }
       }
     })();
+    if(editingId){ var _pv = duties.find(function(d){ return d.id === editingId; }); if(_pv){ var _mg = Object.assign({}, _pv, dutyObj); if(!(dutyObj.otMins > 0)) delete _mg.otMins; dutyObj = _mg; } }
+    try{ nsfExtra(dutyObj); }catch(e){ if(window.console) console.error('Duty form', e); }
 
     if(editingId){
       var idx = duties.findIndex(function(d){ return d.id === editingId; });
@@ -9804,6 +9951,7 @@ if(GARAGE_PACK){(function(){
   document.addEventListener('click', function(e){
     if(document.documentElement.getAttribute('data-layout') !== 'dash') return;
     var c = e.target.closest && e.target.closest('[data-toilet-open]'); if(!c) return;
+    if(c.closest('.nsf-modal') && window.__nsf && window.__nsf.dirty() && !window.__nsf.state().bypass) return;
     var n = c.getAttribute('data-toilet-open'); if(!n || !TOILET_DATA.some(function(t){ return t.name === n; })) return;
     e.preventDefault(); e.stopPropagation(); nstOpen(n);
   }, true);
@@ -10012,7 +10160,7 @@ if(GARAGE_PACK){(function(){
     } else ds.forEach(function(d){
       var e = engDuty(d), over = nscOver(d), rts = nscRoutes(d), incs = nscIncs(d), hasDetail = false;
       try{ hasDetail = !!detailForDuty(d.dutyNumber, d.date); }catch(x){}
-      h += '<article class="nsr-card nsc-dcard' + (over ? ' night' : '') + '" id="nscd-' + nsaA(d.id) + '"><h4>' + escapeHtml(nscTitleOf(d)) + (over ? ' <span class="nsc-pill night">☾ Overnight</span>' : '') + ' <span class="nsc-pill ' + (e.done ? 'done' : 'up') + '">' + (e.done ? 'Completed' : 'Upcoming') + '</span></h4>';
+      h += '<article class="nsr-card nsc-dcard' + (over ? ' night' : '') + '" id="nscd-' + nsaA(d.id) + '"><h4>' + escapeHtml(nscTitleOf(d)) + (over ? ' <span class="nsc-pill night">☾ Overnight</span>' : '') + ' <span class="nsc-pill ' + (e.done ? 'done' : 'up') + '">' + (e.done ? 'Completed' : 'Upcoming') + '</span> ' + nsfPill(nsfProvOf(d).state) + '</h4>';
       h += '<div class="nsr-lines"><div><span>Sign on</span><b>' + escapeHtml(fmtTime(d.start)) + '</b></div><div><span>Sign off</span><b>' + escapeHtml(fmtTime(d.end)) + (over ? ' <small>next day</small>' : '') + '</b></div>';
       h += '<div><span>Spread</span><b>' + nsaHrs(e.spread) + '</b></div><div><span>Paid hours</span><b>' + nsaHrs(e.paid) + '</b></div>';
       if(e.brk) h += '<div><span>Breaks</span><b>' + nsaHrs(e.brk) + '</b></div>';
@@ -10022,7 +10170,7 @@ if(GARAGE_PACK){(function(){
       if(d.route) h += '<p class="nsa-note">' + escapeHtml(d.route) + '</p>';
       if(d.notes) h += '<p class="nsa-note">Note: ' + escapeHtml(d.notes) + '</p>';
       if(incs.length) h += '<p class="nsc-warn-line">⚠ ' + incs.length + ' incident' + (incs.length === 1 ? '' : 's') + ' logged against this duty: ' + incs.slice(0, 3).map(function(i){ return escapeHtml((i.type || i.category || 'Incident') + (i.time ? ' at ' + i.time : '')); }).join('; ') + '</p>';
-      h += '<div class="nss-actions sm">' + (hasDetail ? '<button type="button" class="nss-btn primary" data-detail-duty="' + nsaA(d.id) + '">Trip details ›</button>' : '') + '<button type="button" class="nss-btn" data-nsc-edit="' + nsaA(d.id) + '">Edit</button><button type="button" class="nss-btn" data-cal-duty="' + nsaA(d.id) + '">Add to calendar</button><button type="button" class="nss-btn" data-incident-duty="' + nsaA(d.id) + '">⚠ Log incident</button></div></article>';
+      h += '<div class="nss-actions sm">' + (hasDetail ? '<button type="button" class="nss-btn primary" data-detail-duty="' + nsaA(d.id) + '">Trip details ›</button>' : '') + '<button type="button" class="nss-btn" data-nsc-edit="' + nsaA(d.id) + '">Edit</button><button type="button" class="nss-btn" data-cal-duty="' + nsaA(d.id) + '">Add to calendar</button><button type="button" class="nss-btn" data-incident-duty="' + nsaA(d.id) + '">⚠ Log incident</button><button type="button" class="nss-btn" data-nsf-dup="' + nsaA(d.id) + '">Duplicate</button><button type="button" class="nss-btn danger" data-del="' + nsaA(d.id) + '">Delete</button></div></article>';
     });
     h += '<div class="nss-actions sm"><button type="button" class="nss-btn' + (ds.length ? '' : ' primary') + '" data-nsc-add="' + date + '">+ Add a duty on this day</button></div>';
     h += '<p class="nsa-note nsc-src">Duties above are <b>your recorded duties</b>. Roster sheets are separate' + (v ? ' (' + escapeHtml(v.short || v.label || '') + ' in force on this date)' : '') + '; open Zone 3 duty sheets from the Rota view.</p></section>';
@@ -10114,6 +10262,553 @@ if(GARAGE_PACK){(function(){
     });
   }
   window.__nsc = { render: nscRender, state: nscS, summary: nscSummary, month: nscMonthRange, upcoming: nscUpcoming, exportIcs: nscExport, select: nscSelect, rotaAvg: nscRotaAvg, over: nscOver };
+  /* =====================================================================
+     DUTY FORM & MANAGEMENT (Layout 3) — Phase 6F
+     The existing Add/Edit form (and all its logic: roster lookup, break editor, overtime, save) stays the single source of truth for every
+     entry point. In Layout 3 it is re-organised into sections, with: roster status + search, per-field "Roster / Edited / Manual" labels,
+     a live summary from the shared engine (engDuty / engWeek, historical settings by duty date), validation, duplicate/overlap warnings,
+     unsaved-changes protection, fleet-number picker, duplicate-with-preview and confirmed delete. Nothing here is stored except what the
+     duty itself already stores (plus blockFleet, which the duty card already used).
+     Roster information is never modified: manual changes live on the duty only. "Roster / Edited / Manual" is computed by comparing the duty
+     with the roster for its own date, so nothing extra is written to your records.
+     ===================================================================== */
+  function nsfDash(){ return document.documentElement.getAttribute('data-layout') === 'dash'; }
+  function nsfS(){ return window.__nsfS || (window.__nsfS = { touched: false, snap: '', ack: false, tried: false, force: false, fleet: {}, bypass: false, ackSig: '' }); }
+  function nsfEl(id){ return document.getElementById(id); }
+  function nsfVal(id){ var e = nsfEl(id); return e ? e.value : ''; }
+  function nsfMin(t){ return timeToMinutes(t); }
+  function nsfSpan(s, e){ var a = nsfMin(s), b = nsfMin(e); if(a == null || b == null) return null; var x = b - a; if(x <= 0) x += 1440; return x; }
+  function nsfOtMins(){ var h = parseInt(nsfVal('f-ot-h'), 10) || 0, m = parseInt(nsfVal('f-ot-m'), 10) || 0; return Math.max(0, h) * 60 + Math.max(0, Math.min(59, m)); }
+  function nsfCleanBreaks(){ return (currentBreaks || []).filter(function(b){ return b.start && b.end; }).map(function(b){ return { start: b.start, end: b.end, label: b.label || '', worked: !!b.worked }; }); }
+  function nsfDraft(){
+    var d = { id: editingId || '__nsf_draft', dutyNumber: nsfVal('f-dutynum').trim(), date: nsfVal('f-date'), start: nsfVal('f-start'), end: nsfVal('f-end'), route: nsfVal('f-route').trim(),
+      dayType: nsfVal('f-daytype'), bogey: !!(nsfEl('f-bogey') && nsfEl('f-bogey').checked), breaks: nsfCleanBreaks(), notes: nsfVal('f-notes') };
+    var ot = nsfOtMins(); if(ot > 0) d.otMins = ot;
+    var prev = editingId ? duties.filter(function(x){ return x.id === editingId; })[0] : null;
+    if(prev){ if(prev.otRateKey) d.otRateKey = prev.otRateKey; if(prev.otCustomRate > 0) d.otCustomRate = prev.otCustomRate; }
+    return d;
+  }
+  function nsfNorm(s){ return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function nsfBrk(list){ return (list || []).filter(function(b){ return b && b.start && b.end; }).map(function(b){ return b.start + '-' + b.end; }).sort().join('|'); }
+  function nsfFound(num, date){ try{ return num && String(num).trim() ? findDutyByNumber(num, date) : null; }catch(e){ return null; } }
+  function nsfRosterRoute(f){ if(!f) return ''; if(f.duty.route) return f.duty.route; var m = (typeof ROUTE_META !== 'undefined') && ROUTE_META.find(function(r){ return r.key === f.routeKey; }); return m ? m.name : f.routeKey; }
+  // roster version in force for a date (names the bill the times come from)
+  function nsfVer(routeKey, date){
+    var list = RV[routeKey || 'zone3']; if(!list || list.length < 2 || !date) return null;
+    var v = rvPick(routeKey || 'zone3', date); if(!v) return null;
+    return { v: v, text: v.base ? 'Previous bill' + (v.to ? ' (until ' + rvFmt(v.to) + ')' : '') : (v.short || 'New bill') + (v.from ? ' (from ' + rvFmt(v.from) + ')' : '') };
+  }
+  // how a duty compares with the roster for ITS OWN date: roster | edited | manual
+  function nsfProvOf(d){
+    var f = nsfFound(d.dutyNumber, d.date);
+    if(!f) return { state: 'manual', found: null };
+    var t = d.start === f.duty.report && d.end === f.duty.signOff, r = nsfNorm(d.route) === nsfNorm(nsfRosterRoute(f)), b = nsfBrk(d.breaks) === nsfBrk(f.duty.breaks);
+    return { state: (t && r && b) ? 'roster' : 'edited', found: f, times: t ? 'roster' : 'edited', route: r ? 'roster' : 'edited', breaks: b ? 'roster' : 'edited' };
+  }
+  function nsfPill(state){ return state === 'roster' ? '<span class="nsc-pill nsf-p-roster">Matches roster</span>' : state === 'edited' ? '<span class="nsc-pill nsf-p-edited">Edited from roster</span>' : '<span class="nsc-pill nsf-p-manual">Manual entry</span>'; }
+
+  /* ---- validation ---- */
+  function nsfAbs(date, mins){ return Math.round(parseDateLocal(date).getTime() / 86400000) * 1440 + mins; }
+  function nsfInterval(d){ var s = nsfMin(d.start), e = nsfMin(d.end); if(!d.date || s == null || e == null) return null; var a = nsfAbs(d.date, s), b = nsfAbs(d.date, e); if(b <= a) b += 1440; return { a: a, b: b }; }
+  function nsfValidate(){
+    var d = nsfDraft(), S = nsfS(), errors = [], warns = [], iv = nsfInterval(d), span = nsfSpan(d.start, d.end);
+    if(S.tried){
+      if(!d.dutyNumber) errors.push({ k: 'num', m: 'Enter a duty number (or “Spare” for a spare duty).' });
+      if(!d.date) errors.push({ k: 'date', m: 'Choose the date of the duty.' });
+      if(!d.start) errors.push({ k: 'start', m: 'Enter the sign-on time.' });
+      if(!d.end) errors.push({ k: 'end', m: 'Enter the sign-off time.' });
+    }
+    if(d.start && d.end && d.start === d.end) errors.push({ k: 'end', m: 'Sign-on and sign-off are the same time. A duty needs a start and a different finish.' });
+    if(span != null && span > 24 * 60 - 1) errors.push({ k: 'end', m: 'A duty can’t last 24 hours or more.' });
+    if(span != null && span > 16 * 60 && d.start !== d.end) warns.push({ k: 'end', m: 'This duty is ' + fmtHM(span) + ' long. Check the sign-on and sign-off times.' });
+    if(span != null && span < 60 && d.start !== d.end) warns.push({ k: 'end', m: 'This duty is only ' + fmtHM(span) + ' long. Check the times.' });
+    // breaks
+    var start = nsfMin(d.start), norm = [];
+    (currentBreaks || []).forEach(function(b, i){
+      var n = i + 1, has = !!(b.start || b.end), full = !!(b.start && b.end);
+      if(has && !full){ errors.push({ k: 'brk', i: i, m: 'Break ' + n + ' needs both a start and an end time (or remove it).' }); return; }
+      if(!full) return;
+      if(b.start === b.end){ errors.push({ k: 'brk', i: i, m: 'Break ' + n + ' starts and ends at the same time.' }); return; }
+      if(start == null || span == null) return;
+      var bs = nsfMin(b.start) - start; if(bs < 0) bs += 1440; var bl = nsfSpan(b.start, b.end);
+      if(bs + bl > span){ errors.push({ k: 'brk', i: i, m: 'Break ' + n + ' (' + fmtTime(b.start) + '–' + fmtTime(b.end) + ') falls outside the duty (' + fmtTime(d.start) + '–' + fmtTime(d.end) + ').' }); return; }
+      norm.push({ i: i, a: bs, b: bs + bl, n: n });
+    });
+    norm.sort(function(x, y){ return x.a - y.a; });
+    for(var k = 1; k < norm.length; k++) if(norm[k].a < norm[k - 1].b) errors.push({ k: 'brk', i: norm[k].i, m: 'Break ' + norm[k - 1].n + ' and break ' + norm[k].n + ' overlap.' });
+    var brkTotal = norm.reduce(function(a, x){ return a + (x.b - x.a); }, 0);
+    if(span != null && norm.length && brkTotal >= span) errors.push({ k: 'brk', m: 'Breaks add up to the whole duty (' + fmtHM(brkTotal) + ').' });
+    else if(span != null && brkTotal > span * 0.6) warns.push({ k: 'brk', m: 'Breaks total ' + fmtHM(brkTotal) + ' of a ' + fmtHM(span) + ' duty. Check the break times.' });
+    if(nsfOtMins() > 12 * 60) warns.push({ k: 'ot', m: 'Overtime of ' + fmtHM(nsfOtMins()) + ' is unusually long. Check hours and minutes.' });
+    // duplicates, overlaps and rest between duties (other records only)
+    if(d.date && d.dutyNumber){
+      var nn = normaliseDutyNum(d.dutyNumber);
+      duties.forEach(function(o){ if(o.id === editingId || o.date !== d.date) return;
+        if(normaliseDutyNum(o.dutyNumber || '') === nn && nn) warns.push({ k: 'dup', m: 'Duty ' + o.dutyNumber + ' is already logged on ' + nsaDMY(o.date) + ' (' + fmtTime(o.start) + '–' + fmtTime(o.end) + '). This may be a duplicate.' });
+        else if(o.start === d.start && o.end === d.end && d.start) warns.push({ k: 'dup', m: 'Another duty (' + (o.dutyNumber || '—') + ') has the same date and times — possible duplicate.' }); });
+    }
+    if(iv){
+      var minRest = 10; try{ minRest = parseFloat(loadProfile().minRestHours) || 10; }catch(e){}
+      duties.forEach(function(o){ if(o.id === editingId) return; var oi = nsfInterval(o); if(!oi) return;
+        if(iv.a < oi.b && oi.a < iv.b){ if(o.date !== d.date || normaliseDutyNum(o.dutyNumber || '') !== normaliseDutyNum(d.dutyNumber)) warns.push({ k: 'overlap', m: 'Overlaps Duty ' + (o.dutyNumber || '—') + ' on ' + nsaDMY(o.date) + ' (' + fmtTime(o.start) + '–' + fmtTime(o.end) + (nsfOver(o) ? ', ends next day' : '') + ').' }); }
+        else { var gap = iv.a >= oi.b ? iv.a - oi.b : oi.a - iv.b; if(gap < minRest * 60 && gap < 1440) warns.push({ k: 'rest', m: 'Only ' + fmtHM(gap) + ' between this duty and Duty ' + (o.dutyNumber || '—') + ' on ' + nsaDM(o.date) + ' (your minimum rest is ' + minRest + 'h).' }); } });
+    }
+    // de-duplicate identical warning text
+    var seen = {}; warns = warns.filter(function(w){ if(seen[w.m]) return false; seen[w.m] = 1; return true; });
+    return { errors: errors, warns: warns, draft: d, span: span };
+  }
+  function nsfOver(o){ var s = nsfMin(o.start), e = nsfMin(o.end); return s != null && e != null && e <= s; }
+
+  /* ---- live summary (shared engine) ---- */
+  function nsfSummary(d, v){
+    var ok = d.date && d.start && d.end && nsfSpan(d.start, d.end) != null && d.start !== d.end && !v.errors.some(function(x){ return x.k === 'end'; });
+    if(!ok) return '<div class="nsf-card"><h4>Live summary</h4><p class="nsa-note">Enter the date, sign-on and sign-off to see spread, paid hours, overtime, earnings and weekly contract progress as you type.</p></div>';
+    var e = engDuty(d), sun = engSunOf(d.date), others = duties.filter(function(x){ return x.id !== editingId; }), W0 = engWeek(sun, others), W = engWeek(sun, others.concat([d]));
+    var basis = e.basis, bt = basis === 'hist' ? 'Pay settings saved for this date’s period' : basis === 'current' ? 'Your current pay settings' : basis === 'fallback' ? 'Nearest saved settings — nothing was saved for this date' : 'Your current settings (no settings history saved)';
+    var over = nsfOver(d), wb = workedBreakMins(d), man = d.otMins || 0, h = '<div class="nsf-card nsf-live" aria-live="polite"><h4>Live summary <small>' + escapeHtml(nsaDMY(d.date)) + (over ? ' · ☾ overnight' : '') + '</small></h4><div class="nsr-lines">';
+    h += '<div><span>Total spread</span><b>' + fmtHM(e.spread) + '</b></div><div><span>Working time</span><b>' + fmtHM(e.work) + '</b></div><div><span>Break duration</span><b>' + fmtHM(e.brk) + '</b></div>';
+    h += '<div><span>Paid hours</span><b>' + fmtHM(e.paid) + '</b></div>';
+    h += '<div><span>Logged overtime</span><b>' + ((man || wb) ? fmtHM(man + wb) + (e.loggedOt > 0 ? ' · ' + nsaEur(e.loggedOt) : '') : 'none') + '</b></div>';
+    if(man && wb) h += '<div class="sub"><span>' + fmtHM(man) + ' after sign-off + ' + fmtHM(wb) + ' worked through breaks (each counted once)</span></div>';
+    h += '<div><span>Estimated gross · this duty</span><b>' + (e.pay != null ? nsaEur(e.pay) : 'No pay settings') + '</b></div></div>';
+    h += '<div class="nsf-sep"></div><h5>Week of ' + escapeHtml(nsaDM(W.sun)) + ' – ' + escapeHtml(nsaDM(W.sat)) + '</h5>';
+    h += nscBar(W);
+    h += '<div class="nsr-lines">';
+    h += '<div><span>Contracted hours</span><b>' + (W.hasContract ? fmtHM(W.contract) : 'Not set') + '</b></div>';
+    h += '<div><span>Projected paid hours</span><b>' + fmtHM(W.projP) + (W.projP !== W0.projP ? ' <small>was ' + fmtHM(W0.projP) + '</small>' : '') + '</b></div>';
+    if(W.hasContract){ h += '<div><span>Remaining contracted</span><b>' + fmtHM(W.remainingProj) + '</b></div><div><span>Additional hours</span><b>' + fmtHM(W.addProj) + (W.addProj !== W0.addProj ? ' <small>was ' + fmtHM(W0.addProj) + '</small>' : '') + '</b></div>'; }
+    else h += '<div class="sub"><span>Set your contracted hours in Settings to see remaining and additional hours.</span></div>';
+    h += '<div><span>Estimated gross · week</span><b>' + nsaEur(W.total) + (Math.abs(W.total - W0.total) > 0.004 ? ' <small>was ' + nsaEur(W0.total) + '</small>' : '') + '</b></div>';
+    if(W.otAmt > 0) h += '<div class="sub"><span>includes weekly overtime estimate</span><b>' + nsaEur(W.otAmt) + '</b></div>';
+    h += '</div><p class="nsa-note">' + escapeHtml(bt) + '. Estimates from the shared pay engine, not payslip figures.' + (W.changed ? ' Settings changed during this week; each duty uses its own date’s settings.' : '') + '</p></div>';
+    return h;
+  }
+  function nsfMiniText(d, v){
+    var ok = d.date && d.start && d.end && d.start !== d.end && nsfSpan(d.start, d.end) != null; if(!ok) return 'Enter date and times';
+    var e = engDuty(d), sun = engSunOf(d.date), W = engWeek(sun, duties.filter(function(x){ return x.id !== editingId; }).concat([d]));
+    return fmtHM(e.paid) + ' paid' + (e.pay != null ? ' · ' + nsaEur(e.pay) : '') + (W.hasContract ? ' · week ' + fmtHM(W.projP) + ' / ' + fmtHM(W.contract) : '');
+  }
+
+  /* ---- roster status, suggestions, provenance ---- */
+  function nsfRosterCard(d){
+    var f = nsfFound(d.dutyNumber, d.date), S = nsfS(), ver = nsfVer(f ? f.routeKey : 'zone3', d.date), vt = ver ? '<span class="nsf-ver">Timetable for this date: <b>' + escapeHtml(ver.text) + '</b></span>' : '';
+    var h = '';
+    if(!d.dutyNumber) h = '<div class="nsf-rs idle"><b>Type a duty number</b><span>Times, route and breaks fill in from the roster for the date you choose. Or tap a recent duty below.</span>' + vt + '</div>';
+    else if(isSpareNumber(d.dutyNumber)) h = '<div class="nsf-rs manual"><b>Spare duty</b><span>Spare duties aren’t in the roster — enter your sign-on, sign-off and the route you were put on.</span>' + vt + '</div>';
+    else if(!f) h = '<div class="nsf-rs manual"><b>Not found in the roster for ' + escapeHtml(d.date ? nsaDMY(d.date) : 'this date') + '</b><span>This will be saved as a <b>manual duty</b>. Enter the times yourself. Check the number, zone and date if you expected a match.</span>' + vt + '</div>';
+    else {
+      var p = nsfProvOf(d), r = f.duty, login = r.signOn ? ' · Login ' + r.signOn : '';
+      h = '<div class="nsf-rs ' + (p.state === 'roster' ? 'ok' : 'edited') + '"><b>✓ Roster duty ' + escapeHtml(r.duty) + login + ' · ' + escapeHtml(zoneShortName(f.routeKey)) + ' · ' + escapeHtml(f.day) + '</b>';
+      if(p.state === 'roster') h += '<span>Sign-on, sign-off, route and breaks are filled from the roster. You can adjust any of them — the roster itself is never changed.</span>';
+      else h += '<span>You have adjusted this duty. Roster says <b>' + escapeHtml(fmtTime(r.report) + '–' + fmtTime(r.signOff)) + '</b> · ' + escapeHtml(nsfRosterRoute(f)) + (r.breaks && r.breaks.length ? ' · ' + r.breaks.length + ' break' + (r.breaks.length === 1 ? '' : 's') : ' · no breaks') + '.</span><span class="nsf-rsact"><button type="button" class="nss-btn" data-nsf-reset="1">Use roster values</button></span>';
+      if(r.startLoc || r.finishLoc) h += '<span>' + (r.startLoc ? 'Starts at <b>' + escapeHtml(r.startLoc) + '</b>' + (r.depart ? ' (departs ' + escapeHtml(r.depart) + ')' : '') : '') + (r.startLoc && r.finishLoc ? ' · ' : '') + (r.finishLoc ? 'finishes at <b>' + escapeHtml(r.finishLoc) + '</b>' : '') + ' — from the roster sheet.</span>';
+      if(r.estimated) h += '<span class="nsf-warn">Roster times for this duty are estimated — confirm your actual times.</span>';
+      h += vt + '</div>';
+    }
+    return h;
+  }
+  function nsfSuggest(d){
+    var raw = (d.dutyNumber || '').trim(), q = normaliseDutyNum(raw), date = d.date || todayStr(), day = dayTypeFromDate(date), out = [];
+    var exact = nsfFound(raw, d.date);
+    if(raw && !isSpareNumber(raw) && q){
+      var zk = prefixToKey(raw), zones = dutyZones().map(function(m){ return m.key; }).filter(function(k){ return !zk || k === zk; });
+      zones.forEach(function(k){ var list = (rvDays(k, date) || {})[day] || []; list.forEach(function(r){ var num = String(r.duty).replace(/^0+(\d)/, '$1').toLowerCase(); if(num.indexOf(q) === 0 || String(r.signOn || '').indexOf(q) === 0) out.push({ k: k, r: r }); }); });
+      if(exact && out.length <= 1) out = [];
+    }
+    var h = '';
+    if(out.length){
+      out.sort(function(a, b){ return String(a.r.duty).localeCompare(String(b.r.duty), undefined, { numeric: true }); });
+      h += '<div class="nsf-sugl">Roster duties matching “' + escapeHtml(raw) + '” — tap to use</div><div class="nsf-sugs">' + out.slice(0, 8).map(function(x){ return '<button type="button" class="nsf-sug" data-nsf-sug="' + nsaA(keyToPrefix(x.k) + x.r.duty) + '"><b>' + escapeHtml(x.r.duty) + '</b><span>' + escapeHtml(fmtTime(x.r.report) + '–' + fmtTime(x.r.signOff)) + '</span><small>' + escapeHtml(x.r.route || '') + '</small></button>'; }).join('') + '</div>';
+    } else if(!raw){
+      var rec = [], seen = {}; duties.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; }).forEach(function(o){ var n = (o.dutyNumber || '').trim(); if(n && !seen[n] && rec.length < 6){ seen[n] = 1; rec.push(n); } });
+      if(rec.length) h += '<div class="nsf-sugl">Recent duty numbers — tap to use</div><div class="nsf-sugs">' + rec.map(function(n){ return '<button type="button" class="nsf-sug" data-nsf-sug="' + nsaA(n) + '"><b>' + escapeHtml(n) + '</b></button>'; }).join('') + '</div>';
+    }
+    return h;
+  }
+  function nsfProvBadges(d){
+    var p = nsfProvOf(d), set = function(id, st, tip){ var e = nsfEl(id); if(!e) return; e.className = 'nsf-badge ' + (st || 'none'); e.textContent = st === 'roster' ? 'Roster' : st === 'edited' ? 'Edited' : st === 'manual' ? 'Manual' : ''; e.title = tip || ''; };
+    var has = function(v){ return !!v; };
+    if(p.state === 'manual'){ set('nsfBTimes', (d.start || d.end) ? 'manual' : '', 'Entered by you — not from the roster'); set('nsfBRoute', d.route ? 'manual' : '', 'Entered by you'); set('nsfBBreaks', nsfCleanBreaks().length ? 'manual' : '', 'Entered by you'); }
+    else { var r = p.found.duty; set('nsfBTimes', p.times, p.times === 'edited' ? 'Roster: ' + r.report + '–' + r.signOff : 'Filled from the roster'); set('nsfBRoute', has(d.route) ? p.route : '', p.route === 'edited' ? 'Roster: ' + nsfRosterRoute(p.found) : 'Filled from the roster'); set('nsfBBreaks', (p.breaks === 'edited' || nsfCleanBreaks().length || (r.breaks && r.breaks.length)) ? p.breaks : '', p.breaks === 'edited' ? 'Roster: ' + ((r.breaks || []).map(function(b){ return b.start + '–' + b.end; }).join(', ') || 'no breaks') : 'Filled from the roster'); }
+  }
+
+  /* ---- fleet numbers (existing history) ---- */
+  function nsfBlocks(d){ var info = null; try{ info = detailForDuty(d.dutyNumber, d.date); }catch(e){} return (info && info.hit && info.hit.d && info.hit.d.g) || []; }
+  function nsfFleet(d){
+    var g = nsfBlocks(d), S = nsfS(), el = nsfEl('nsfFleet'); if(!el) return;
+    var sec = nsfEl('nsfSecBus'); if(sec) sec.hidden = !g.length;
+    if(!g.length){ el.innerHTML = ''; return; }
+    var h = '';
+    g.forEach(function(seg, i){
+      var cur = S.fleet[i] || '', c = fleetCandidates(seg.r || ''), list = c.same.concat(c.other).slice(0, 6);
+      h += '<div class="nsf-fl"><div class="nsf-flh"><b>Block ' + escapeHtml(seg.b || String(i + 1)) + '</b>' + (seg.r ? '<span class="dr-chip ' + routeCls(seg.r) + '">' + escapeHtml(seg.r) + '</span>' : '') + '</div><input type="text" class="nsf-flin" data-nsf-fl="' + i + '" value="' + nsaA(cur) + '" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Fleet number" aria-label="Fleet number for block ' + nsaA(seg.b || String(i + 1)) + '">';
+      if(list.length) h += '<div class="nsf-flc">' + list.map(function(x){ return '<button type="button" class="nsf-flchip' + (x.n === cur ? ' cur' : '') + '" data-nsf-flpick="' + i + '|' + nsaA(x.n) + '">' + escapeHtml(x.n) + '</button>'; }).join('') + '</div>';
+      h += '</div>';
+    });
+    el.innerHTML = h + '<p class="nsa-note">Optional. Recent fleet numbers come from your own history. These are saved on the duty, as when added from the duty card.</p>';
+  }
+  function nsfFleetKeep(d){ if(document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-nsf-fl')) return true; return false; }
+
+  /* ---- related quick links ---- */
+  function nsfRelated(d){
+    var rts = []; try{ rts = dashRoutes(d).routes || []; }catch(e){}
+    var tl = [], seen = {}; rts.forEach(function(r){ (ROUTE_TOILET_MAP[r] || []).forEach(function(n){ if(!seen[n]){ seen[n] = 1; tl.push(n); } }); });
+    var saved = editingId ? duties.filter(function(x){ return x.id === editingId; })[0] : null, incs = saved ? nscIncs(saved) : [], detail = false;
+    try{ detail = !!(d.dutyNumber && d.date && detailForDuty(d.dutyNumber, d.date)); }catch(e){}
+    if(!rts.length && !detail && !incs.length && !saved) return '';
+    var h = '<div class="nsf-card"><h4>Related</h4>';
+    if(rts.length) h += '<div class="nsf-rel"><span>Routes</span><div>' + rts.map(function(r){ return '<b class="dr-chip ' + routeCls(r) + '" data-route-open="' + nsaA(r) + '" tabindex="0" role="link" title="Open route ' + nsaA(r) + '">' + escapeHtml(r) + '</b>'; }).join('') + '</div></div>';
+    if(tl.length) h += '<div class="nsf-rel"><span>Facilities on these routes</span><div>' + tl.slice(0, 6).map(function(n){ return '<button type="button" class="nsf-link" data-toilet-open="' + nsaA(n) + '">🚻 ' + escapeHtml(n) + '</button>'; }).join('') + '</div></div>';
+    h += '<div class="nsf-rel acts">';
+    if(saved && detail) h += '<button type="button" class="nss-btn" data-detail-duty="' + nsaA(saved.id) + '">Trip details ›</button>';
+    if(saved) h += '<button type="button" class="nss-btn" data-incident-duty="' + nsaA(saved.id) + '">⚠ Log incident</button>';
+    h += '</div>';
+    if(incs.length) h += '<p class="nsa-note">⚠ ' + incs.length + ' incident' + (incs.length === 1 ? '' : 's') + ' linked to this duty.</p>';
+    if(!saved) h += '<p class="nsa-note">Trip details and incident logging become available once the duty is saved.</p>';
+    return h + '</div>';
+  }
+
+  /* ---- build / re-organise the form (Layout 3 only) ---- */
+  function nsfBuild(){
+    var modal = document.querySelector('#modalBackdrop .modal'); if(!modal || modal.getAttribute('data-nsf')) return;
+    var $ = nsfEl, g = function(id){ return $(id); }, up = function(id, sel){ var e = $(id); return e ? e.closest(sel) : null; };
+    var title = g('modalTitle'), err = g('formError'), paste = g('pasteBox'), daysel = g('daySelectorRow'), numRow = up('f-dutynum', '.row2'), zoneRow = up('zone-picker', '.field'), timesRow = up('f-start', '.row2'), routeF = up('f-route', '.field'), dirF = up('f-direction-display', '.field'), dtF = up('f-daytype', '.field'), ot = g('otBox'), br = modal.querySelector('.breaks-editor'), notesF = up('f-notes', '.field'), actions = modal.querySelector('.modal-actions');
+    if(!title || !numRow || !timesRow || !actions) return;
+    modal.setAttribute('data-nsf', '1'); modal.classList.add('nsf-modal'); timesRow.classList.add('times');
+    var head = document.createElement('header'); head.className = 'nsf-head'; head.innerHTML = '<div class="nsf-ht"><small id="nsfKicker">Duty</small></div><button type="button" class="nsf-x" id="nsfClose" aria-label="Close without saving">×</button>';
+    head.querySelector('.nsf-ht').appendChild(title);
+    var body = document.createElement('div'); body.className = 'nsf-body';
+    var form = document.createElement('div'); form.className = 'nsf-form';
+    var side = document.createElement('aside'); side.className = 'nsf-side'; side.setAttribute('aria-label', 'Live summary and related links'); side.innerHTML = '<div id="nsfSummary"></div><div id="nsfRelated"></div>';
+    function sec(id, num, name, kids){ var s = document.createElement('section'); s.className = 'nsf-sec'; if(id) s.id = id; s.innerHTML = '<h4><i>' + num + '</i>' + name + '</h4>'; kids.forEach(function(k){ if(k) s.appendChild(k); }); return s; }
+    var issues = document.createElement('div'); issues.id = 'nsfIssues'; issues.className = 'nsf-issues'; issues.setAttribute('role', 'alert'); issues.hidden = true;
+    var rs = document.createElement('div'); rs.id = 'nsfRoster'; rs.className = 'nsf-roster'; var sug = document.createElement('div'); sug.id = 'nsfSug'; sug.className = 'nsf-sug-wrap';
+    var chips = document.createElement('div'); chips.className = 'nsf-datechips'; chips.innerHTML = '<button type="button" data-nsf-date="0">Today</button><button type="button" data-nsf-date="1">Tomorrow</button><button type="button" data-nsf-date="7">+1 week</button><span id="nsfDow"></span>';
+    var hint = g('duty-lookup-hint'); if(hint) hint.style.display = 'none';
+    form.appendChild(err); form.appendChild(issues);
+    form.appendChild(sec('nsfSecFind', 1, 'Duty &amp; date', [paste, daysel, numRow, chips, zoneRow, sug, rs]));
+    form.appendChild(sec('nsfSecTimes', 2, 'Times &amp; route', [timesRow, routeF, dirF]));
+    form.appendChild(sec('nsfSecBreaks', 3, 'Breaks', [br]));
+    var otWrap = sec('nsfSecPay', 4, 'Pay &amp; overtime', [dtF, ot]);
+    form.appendChild(otWrap);
+    var bus = sec('nsfSecBus', 5, 'Bus (fleet) numbers', []); bus.hidden = true; var fl = document.createElement('div'); fl.id = 'nsfFleet'; bus.appendChild(fl); form.appendChild(bus);
+    form.appendChild(sec('nsfSecNotes', 6, 'Notes', [notesF]));
+    body.appendChild(form); body.appendChild(side);
+    var foot = document.createElement('footer'); foot.className = 'nsf-foot';
+    var mini = document.createElement('button'); mini.type = 'button'; mini.id = 'nsfMini'; mini.className = 'nsf-mini'; mini.setAttribute('aria-label', 'Show live summary'); mini.innerHTML = '<span id="nsfMiniText">Enter date and times</span><i aria-hidden="true">▾</i>';
+    var del = document.createElement('button'); del.type = 'button'; del.id = 'nsfDelete'; del.className = 'nsf-del'; del.textContent = 'Delete duty'; del.hidden = true;
+    foot.appendChild(mini); foot.appendChild(del); foot.appendChild(actions);
+    modal.innerHTML = ''; modal.appendChild(head); modal.appendChild(body); modal.appendChild(foot);
+    // provenance badges next to labels
+    function badge(forId, id){ var l = modal.querySelector('label[for="' + forId + '"]'); if(l){ var s = document.createElement('span'); s.id = id; s.className = 'nsf-badge none'; l.appendChild(s); } }
+    badge('f-start', 'nsfBTimes'); badge('f-route', 'nsfBRoute');
+    var bl = modal.querySelector('.breaks-editor > label'); if(bl){ var s2 = document.createElement('span'); s2.id = 'nsfBBreaks'; s2.className = 'nsf-badge none'; bl.appendChild(s2); }
+    // quick overtime chips above the hours/minutes inputs
+    var ob = g('otBody'); if(ob){ var oc = document.createElement('div'); oc.className = 'nsf-otq'; oc.innerHTML = '<button type="button" data-nsf-ot="15">+15 min</button><button type="button" data-nsf-ot="30">+30 min</button><button type="button" data-nsf-ot="60">+1 h</button><button type="button" data-nsf-ot="0">Clear</button><span id="nsfOtSum"></span>'; ob.parentNode.insertBefore(oc, ob); }
+    // wiring
+    modal.addEventListener('input', function(e){ var S = nsfS(), t = e.target; if(t.id === 'f-start' || t.id === 'f-end' || t.id === 'f-route' || (t.closest && t.closest('#breaksList'))) S.touched = true; if(t.hasAttribute && t.hasAttribute('data-nsf-fl')){ var v = t.value.trim(); if(v) S.fleet[t.getAttribute('data-nsf-fl')] = v; else delete S.fleet[t.getAttribute('data-nsf-fl')]; } nsfSched(); });
+    modal.addEventListener('change', function(){ nsfSched(); });
+    modal.addEventListener('click', function(e){
+      var t = e.target, el, S = nsfS();
+      if(t.closest('#addBreakBtn') || t.closest('[data-remove-brk]')){ S.touched = true; nsfSched(); return; }
+      if((el = t.closest('[data-nsf-sug]'))){ var inp = g('f-dutynum'); inp.value = el.getAttribute('data-nsf-sug'); renderZonePicker(); runDutyLookup(); nsfSched(); inp.focus(); return; }
+      if((el = t.closest('[data-nsf-date]'))){ var n = parseInt(el.getAttribute('data-nsf-date'), 10), base = n === 7 && g('f-date').value ? g('f-date').value : todayStr(); g('f-date').value = nsaAdd(n === 7 ? base : todayStr(), n === 7 ? 7 : n); g('f-date').dispatchEvent(new Event('change', { bubbles: true })); nsfSched(); return; }
+      if(t.closest('[data-nsf-reset]')){ nsfApplyRoster(); return; }
+      if((el = t.closest('[data-nsf-ot]'))){ var add = parseInt(el.getAttribute('data-nsf-ot'), 10), cur = nsfOtMins(), nv = add ? cur + add : 0; if(nv > 0 && !g('otTick').checked){ g('otTick').checked = true; g('otTick').dispatchEvent(new Event('change', { bubbles: true })); } g('f-ot-h').value = nv ? Math.floor(nv / 60) : ''; g('f-ot-m').value = nv ? nv % 60 : ''; if(!nv && !(nsfCleanBreaks().some(function(b){ return b.worked; }))) setOtOpen(false); updateOtPreview(); nsfSched(); return; }
+      if((el = t.closest('[data-nsf-flpick]'))){ var p = el.getAttribute('data-nsf-flpick').split('|'); S.fleet[p[0]] = p.slice(1).join('|'); nsfFleet(nsfDraft()); nsfSched(); return; }
+      if(t.closest('#nsfMini')){ var sm = g('nsfSummary'); if(sm) sm.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+      if(t.closest('#nsfClose')){ g('cancelBtn').click(); return; }
+      if(t.closest('#nsfDelete')){ nsfConfirmDelete(editingId, true); return; }
+      if(t.closest('[data-nsf-ack]')){ S.ack = true; g('saveBtn').click(); return; }
+    });
+  }
+  function nsfApplyRoster(){
+    var S = nsfS(), dt = nsfVal('f-daytype'), notes = nsfVal('f-notes'), byp = S.force; S.force = true;
+    try{ runDutyLookupCore(); }finally{ S.force = byp; }
+    nsfEl('f-daytype').value = dt; nsfEl('f-notes').value = notes; updateDayTypeHint(); S.touched = false; nsfSched();
+  }
+  // wraps the original lookup: in Layout 3 it never overwrites times/route/breaks you have already adjusted
+  // the original lookup fills break times only; the roster records where a break is taken (new Zone 3 bill), so copy that location across
+  function nsfFillLabels(){
+    var f = nsfFound(nsfVal('f-dutynum'), nsfVal('f-date')); if(!f) return; var rb = f.duty.breaks || [], ch = false;
+    rb.forEach(function(r, i){ var c = currentBreaks[i]; if(c && c.start === r.start && c.end === r.end && !c.label && r.label){ c.label = r.label; ch = true; } });
+    if(ch) renderBreaksEditor();
+  }
+  function runDutyLookup(){
+    if(!nsfDash()){ runDutyLookupCore(); return; }
+    if(nsfS().force){ runDutyLookupCore(); nsfFillLabels(); return; }
+    var S = nsfS(); if(S.touched){ nsfSched(); return; }
+    runDutyLookupCore(); nsfFillLabels(); nsfSched();
+  }
+
+  /* ---- live update ---- */
+  var nsfT = 0;
+  function nsfSched(){ if(nsfT) cancelAnimationFrame(nsfT); nsfT = requestAnimationFrame(function(){ nsfT = 0; try{ nsfUpdate(); }catch(e){ if(window.console) console.error('Duty form', e); } }); }
+  function nsfUpdate(){
+    if(!nsfDash() || !nsfEl('nsfSummary')) return;
+    var S = nsfS(), d = nsfDraft(), v = nsfValidate();
+    nsfEl('nsfKicker').textContent = editingId ? 'Edit duty' : 'New duty';
+    nsfEl('nsfDelete').hidden = !editingId;
+    var dow = nsfEl('nsfDow'); if(dow) dow.textContent = d.date ? NSC_DOW[parseDateLocal(d.date).getDay()] : '';
+    nsfEl('nsfRoster').innerHTML = nsfRosterCard(d);
+    nsfEl('nsfSug').innerHTML = nsfSuggest(d);
+    nsfProvBadges(d);
+    nsfEl('nsfSummary').innerHTML = nsfSummary(d, v);
+    nsfEl('nsfMiniText').textContent = nsfMiniText(d, v);
+    var rel = nsfEl('nsfRelated'); if(rel) rel.innerHTML = nsfRelated(d);
+    if(!(document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-nsf-fl'))) nsfFleet(d);
+    var os = nsfEl('nsfOtSum'); if(os){ var wb = workedBreakMins(d), man = d.otMins || 0; os.textContent = (man || wb) ? 'Counted: ' + fmtHM(man + wb) + (wb ? ' (incl. ' + fmtHM(wb) + ' worked break)' : '') : ''; }
+    // overnight cue
+    var endl = document.querySelector('label[for="f-end"]'); if(endl){ var ov = d.start && d.end && nsfOver(d) && d.start !== d.end; endl.setAttribute('data-night', ov ? '1' : ''); }
+    // issues list + field outlines
+    var sig = v.warns.map(function(w){ return w.m; }).join('|'); if(sig !== S.ackSig){ S.ack = false; S.ackSig = sig; }
+    var box = nsfEl('nsfIssues'), h = '';
+    if(v.errors.length) h += '<div class="nsf-iss err"><b>Please fix</b><ul>' + v.errors.map(function(x){ return '<li>' + escapeHtml(x.m) + '</li>'; }).join('') + '</ul></div>';
+    if(v.warns.length) h += '<div class="nsf-iss warn"><b>Check before saving</b><ul>' + v.warns.map(function(x){ return '<li>' + escapeHtml(x.m) + '</li>'; }).join('') + '</ul>' + (S.tried && !v.errors.length ? '<button type="button" class="nss-btn primary" data-nsf-ack="1">Save anyway</button>' : '') + '</div>';
+    box.innerHTML = h; box.hidden = !h;
+    ['f-dutynum', 'f-date', 'f-start', 'f-end'].forEach(function(id){ var k = id === 'f-dutynum' ? 'num' : id === 'f-date' ? 'date' : id === 'f-start' ? 'start' : 'end'; var bad = v.errors.some(function(x){ return x.k === k; }); var e = nsfEl(id); if(e){ e.classList.toggle('nsf-bad', bad); e.setAttribute('aria-invalid', bad ? 'true' : 'false'); } });
+    document.querySelectorAll('#breaksList .break-edit-wrap').forEach(function(w, i){ var b = currentBreaks[i] || {}, el = w.querySelector('.nsf-bdur'); if(el){ var dur = b.start && b.end ? nsfSpan(b.start, b.end) : null; el.textContent = dur ? fmtDuration(dur) : '—'; } });
+    var bad = {}; v.errors.forEach(function(x){ if(x.k === 'brk' && x.i != null) bad[x.i] = x.m; });
+    document.querySelectorAll('#breaksList .break-edit-wrap').forEach(function(w, i){ w.classList.toggle('nsf-bad', !!bad[i]); var m = w.querySelector('.nsf-bmsg'); if(bad[i]){ if(!m){ m = document.createElement('div'); m.className = 'nsf-bmsg'; w.appendChild(m); } m.textContent = bad[i]; } else if(m) m.remove(); });
+  }
+  function nsfBreaksDecorate(){
+    var rows = document.querySelectorAll('#breaksList .break-edit-wrap'), hourlyPaid = false; try{ hourlyPaid = isHourlyPay() && loadProfile().breaksPaid; }catch(e){}
+    rows.forEach(function(w, i){
+      var b = currentBreaks[i] || {}, row = w.querySelector('.break-edit-row'); if(!row) return;
+      var dur = b.start && b.end ? nsfSpan(b.start, b.end) : null, s = document.createElement('span'); s.className = 'nsf-bdur'; s.textContent = dur ? fmtDuration(dur) : '—'; s.setAttribute('aria-label', 'Break length'); row.insertBefore(s, row.querySelector('[data-field="label"]'));
+      var wk = w.querySelector('.break-worked'); if(wk && hourlyPaid){ var cb = wk.querySelector('input'); if(cb){ cb.disabled = true; cb.checked = false; } wk.title = 'Your breaks are paid in settings, so working through one adds no extra pay.'; var sp = document.createElement('small'); sp.className = 'nsf-bnote'; sp.textContent = 'Breaks are paid in your settings — nothing extra to record.'; wk.appendChild(sp); }
+    });
+    var wrap = document.querySelector('.breaks-editor'); if(!wrap) return; var old = wrap.querySelector('.nsf-bhint'); if(old) old.remove();
+    if(currentBreaks.length){ var anyNo = currentBreaks.some(function(b){ return b.start && b.end && !b.label; }); var p = document.createElement('p'); p.className = 'nsa-note nsf-bhint'; p.textContent = anyNo ? 'Roster breaks don’t record a location. Add one (e.g. canteen) if you want it shown on the duty.' : 'Tick “worked through” on a break you worked — it is paid as overtime and counted once.'; wrap.insertBefore(p, wrap.querySelector('#addBreakBtn')); }
+    else { var p2 = document.createElement('p'); p2.className = 'nsa-note nsf-bhint'; p2.textContent = 'No breaks recorded. Add one if this duty has a break.'; wrap.insertBefore(p2, wrap.querySelector('#addBreakBtn')); }
+  }
+  function renderBreaksEditor(){ renderBreaksEditorCore(); if(nsfDash()){ try{ nsfBreaksDecorate(); }catch(e){} nsfSched(); } }
+
+  /* ---- open / dirty guard / save hook ---- */
+  function nsfSnapStr(){ var d = nsfDraft(); return JSON.stringify([d.dutyNumber, d.date, d.start, d.end, d.route, d.notes, d.dayType, d.bogey, d.otMins || 0, (currentBreaks || []).map(function(b){ return [b.start, b.end, b.label || '', !!b.worked]; }), nsfS().fleet]); }
+  function nsfDirty(){ var S = nsfS(); return !!(nsfDash() && modalBackdrop.classList.contains('open') && S.snap && nsfSnapStr() !== S.snap); }
+  function nsfOpened(){
+    if(!nsfDash()) return; nsfBuild();
+    var S = nsfS(); S.ack = false; S.tried = false; S.ackSig = ''; S.touched = !!editingId; S.bypass = false;
+    var prev = editingId ? duties.filter(function(x){ return x.id === editingId; })[0] : null;
+    S.fleet = {}; if(prev && prev.blockFleet) Object.keys(prev.blockFleet).forEach(function(k){ if(prev.blockFleet[k]) S.fleet[k] = prev.blockFleet[k]; });
+    var fl = nsfEl('nsfFleet'); if(fl) fl.innerHTML = '';
+    var body = document.querySelector('#modalBackdrop .nsf-body'); if(body) body.scrollTop = 0; var m = document.querySelector('#modalBackdrop .nsf-modal'); if(m) m.scrollTop = 0;
+    S.snap = ''; nsfUpdate();
+    setTimeout(function(){ S.snap = nsfSnapStr(); nsfUpdate(); }, 0);
+  }
+  function nsfExtra(o){
+    if(!nsfDash()) return; var S = nsfS(), g = nsfBlocks(o), bf = {};
+    var prev = editingId ? duties.filter(function(x){ return x.id === editingId; })[0] : null; if(prev && prev.blockFleet) Object.keys(prev.blockFleet).forEach(function(k){ bf[k] = prev.blockFleet[k]; });
+    Object.keys(S.fleet).forEach(function(k){ if(S.fleet[k]) bf[k] = S.fleet[k]; });
+    if(g.length) g.forEach(function(seg, i){ if(!S.fleet[i] && !(prev && prev.blockFleet && prev.blockFleet[i])) delete bf[i]; else if(!S.fleet[i]) delete bf[i]; });
+    Object.keys(bf).forEach(function(k){ if(!bf[k]) delete bf[k]; });
+    if(Object.keys(bf).length){ o.blockFleet = bf; Object.keys(S.fleet).forEach(function(k){ if(S.fleet[k]) try{ rememberFleet(S.fleet[k], (g[k] && g[k].r) || ''); }catch(e){} }); } else delete o.blockFleet;
+    var was = !!editingId; setTimeout(function(){ nssToast(was ? 'Duty updated.' : 'Duty saved.'); }, 0);
+    S.snap = '';
+  }
+  function nsfLeave(go){
+    if(!nsfDirty()){ go(); return; }
+    window.a11yDialog({ title: 'Discard your changes?', message: 'You have unsaved changes to this duty. If you leave now they will be lost.', buttons: [{ label: 'Keep editing', value: 'cancel', primary: true }, { label: 'Discard changes', value: 'discard' }] }, function(val){ if(val === 'discard'){ nsfS().snap = ''; go(); } });
+  }
+  // capture-phase guards on the form
+  modalBackdrop.addEventListener('click', function(e){
+    if(!nsfDash() || nsfS().bypass) return; var t = e.target;
+    var sv = t.closest && t.closest('#saveBtn');
+    if(sv){
+      var S = nsfS(); S.tried = true; var v = nsfValidate(); nsfUpdate();
+      if(v.errors.length){ e.stopImmediatePropagation(); e.preventDefault(); var b = nsfEl('nsfIssues'); if(b) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      if(v.warns.length && !S.ack){ e.stopImmediatePropagation(); e.preventDefault(); var b2 = nsfEl('nsfIssues'); if(b2) b2.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      return;
+    }
+    var cn = t.closest && t.closest('#cancelBtn');
+    if(cn && nsfDirty()){ e.stopImmediatePropagation(); e.preventDefault(); nsfLeave(function(){ var S2 = nsfS(); S2.bypass = true; try{ nsfEl('cancelBtn').click(); }finally{ S2.bypass = false; } }); return; }
+    var lk = t.closest && t.closest('[data-route-open],[data-toilet-open],[data-detail-duty],[data-incident-duty]');
+    if(lk && nsfDash() && lk.closest('.nsf-modal') && nsfDirty()){ e.stopImmediatePropagation(); e.preventDefault(); nsfLeave(function(){ var S3 = nsfS(); S3.bypass = true; try{ closeModal(); lk.click(); }finally{ S3.bypass = false; } }); }
+  }, true);
+  window.addEventListener('beforeunload', function(e){ if(nsfDirty()){ e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---- delete (confirmed) ---- */
+  function nsfConfirmDelete(id, fromForm){
+    var d = duties.filter(function(x){ return x.id === id; })[0]; if(!d) return;
+    var inc = nscIncs(d).length, msg = 'Duty ' + (d.dutyNumber || '—') + ' on ' + nsaDMY(d.date) + ' (' + fmtTime(d.start) + '–' + fmtTime(d.end) + ') will be removed from your records. Pay, Analytics, the calendar and weekly contract progress will update.' + (inc ? ' ' + inc + ' incident' + (inc === 1 ? '' : 's') + ' logged against it will stay in Incidents.' : '') + ' This can’t be undone.';
+    window.a11yDialog({ title: 'Delete this duty?', message: msg, buttons: [{ label: 'Cancel', value: 'cancel', primary: true }, { label: 'Delete duty', value: 'delete' }] }, function(val){
+      if(val !== 'delete') return;
+      if(fromForm){ nsfS().snap = ''; closeModal(); }
+      deleteDuty(id); nssToast('Duty deleted.');
+    });
+  }
+  document.addEventListener('click', function(e){
+    if(!nsfDash()) return; var b = e.target.closest && e.target.closest('[data-del]'); if(!b) return;
+    e.preventDefault(); e.stopImmediatePropagation(); nsfConfirmDelete(b.getAttribute('data-del'), false);
+  }, true);
+
+  /* ---- duplicate with preview ---- */
+  function nsfDupBuild(src, date, mode){
+    var f = nsfFound(src.dutyNumber, date), d = { id: '__nsf_dup', dutyNumber: src.dutyNumber, date: date, dayType: null, bogey: !!src.bogey, notes: src.notes || '' };
+    var useRoster = mode === 'roster' && f;
+    if(useRoster){
+      var r = f.duty; d.start = r.report; d.end = r.signOff; d.route = nsfRosterRoute(f); d.routeKey = f.routeKey;
+      d.breaks = (r.breaks || []).map(function(b){ var same = (src.breaks || []).filter(function(x){ return x.start === b.start && x.end === b.end; })[0]; return { start: b.start, end: b.end, label: (same && same.label) || b.label || '', worked: false }; });
+      d.dayType = f.day.toLowerCase().indexOf('sunday') > -1 ? 'Sunday' : defaultDayType(date);
+    } else {
+      d.start = src.start; d.end = src.end; d.route = src.route || ''; d.routeKey = src.routeKey || null; d.breaks = (src.breaks || []).map(function(b){ return { start: b.start, end: b.end, label: b.label || '', worked: false }; });
+      d.dayType = src.dayType === 'Work Rest Day' ? 'Work Rest Day' : defaultDayType(date);
+    }
+    return { d: d, f: f, used: useRoster ? 'roster' : 'copy' };
+  }
+  function nsfDupBody(){
+    var S = nsfS(), D = S.dup; if(!D) return ''; var src = duties.filter(function(x){ return x.id === D.id; })[0]; if(!src) return '<p>That duty no longer exists.</p>';
+    var f = nsfFound(src.dutyNumber, D.date), mode = (D.mode === 'roster' && f) ? 'roster' : 'copy', B = nsfDupBuild(src, D.date, mode), d = B.d, srcProv = nsfProvOf(src);
+    if(!D.modeSet) mode = f && srcProv.state !== 'edited' ? 'roster' : 'copy', B = nsfDupBuild(src, D.date, mode), d = B.d;
+    D.shown = mode;
+    var e = engDuty(d), ver = nsfVer(f ? f.routeKey : 'zone3', D.date), warn = [];
+    duties.forEach(function(o){ if(o.date === D.date){ if(normaliseDutyNum(o.dutyNumber || '') === normaliseDutyNum(src.dutyNumber || '')) warn.push('Duty ' + o.dutyNumber + ' is already logged on ' + nsaDMY(o.date) + ' — this would be a duplicate.'); } });
+    var iv = nsfInterval(d); if(iv) duties.forEach(function(o){ if(o.id === src.id && o.date === D.date) return; var oi = nsfInterval(o); if(oi && iv.a < oi.b && oi.a < iv.b && !(o.date === D.date && normaliseDutyNum(o.dutyNumber || '') === normaliseDutyNum(src.dutyNumber || ''))) warn.push('Overlaps Duty ' + (o.dutyNumber || '—') + ' on ' + nsaDMY(o.date) + ' (' + fmtTime(o.start) + '–' + fmtTime(o.end) + ').'); });
+    D.warn = warn;
+    var h = '<div class="nsf-dupdate"><label for="nsfDupDate">New date</label><input type="date" id="nsfDupDate" value="' + nsaA(D.date) + '"><div class="nsf-datechips"><button type="button" data-nsf-dd="1">+1 day</button><button type="button" data-nsf-dd="7">+1 week</button><button type="button" data-nsf-dd="35">+5 weeks (next rota cycle)</button></div></div>';
+    h += '<p class="nsf-dupmeta">' + escapeHtml(nsaDMY(D.date)) + (ver ? ' · timetable: <b>' + escapeHtml(ver.text) + '</b>' : '') + '</p>';
+    if(f){ h += '<div class="nsf-dupmode" role="radiogroup" aria-label="Which values to use"><label><input type="radio" name="nsfDupMode" value="roster"' + (mode === 'roster' ? ' checked' : '') + '><span><b>Use the roster for this date</b><small>Sign-on ' + escapeHtml(fmtTime(f.duty.report)) + ' · sign-off ' + escapeHtml(fmtTime(f.duty.signOff)) + ' · ' + escapeHtml(nsfRosterRoute(f)) + '</small></span></label><label><input type="radio" name="nsfDupMode" value="copy"' + (mode === 'copy' ? ' checked' : '') + '><span><b>Copy my values exactly</b><small>Sign-on ' + escapeHtml(fmtTime(src.start)) + ' · sign-off ' + escapeHtml(fmtTime(src.end)) + (srcProv.state === 'edited' ? ' · you had adjusted this duty' : '') + '</small></span></label></div>'; }
+    else h += '<p class="nsf-rs manual"><b>Duty ' + escapeHtml(src.dutyNumber || '—') + ' isn’t in the roster for this date</b><span>Your values are copied and the new duty is saved as a manual entry. Check them before saving.</span></p>';
+    var diff = []; if(d.start !== src.start || d.end !== src.end) diff.push('Times change: ' + fmtTime(src.start) + '–' + fmtTime(src.end) + ' → ' + fmtTime(d.start) + '–' + fmtTime(d.end)); if(nsfBrk(d.breaks) !== nsfBrk(src.breaks)) diff.push('Breaks change');
+    h += '<div class="nsf-card"><h4>Preview of the new duty</h4><div class="nsr-lines"><div><span>Duty</span><b>' + escapeHtml(d.dutyNumber || '—') + '</b></div><div><span>Date</span><b>' + escapeHtml(nsaDMY(d.date)) + '</b></div><div><span>Sign on / off</span><b>' + escapeHtml(fmtTime(d.start) + ' – ' + fmtTime(d.end)) + (nsfOver(d) ? ' ☾' : '') + '</b></div><div><span>Route</span><b>' + escapeHtml(d.route || '—') + '</b></div><div><span>Breaks</span><b>' + (d.breaks.length ? d.breaks.map(function(b){ return escapeHtml(fmtTime(b.start) + '–' + fmtTime(b.end) + (b.label ? ' ' + b.label : '')); }).join(', ') : 'none') + '</b></div><div><span>Paid hours</span><b>' + fmtHM(e.paid) + '</b></div><div><span>Estimated gross</span><b>' + (e.pay != null ? nsaEur(e.pay) : 'No pay settings') + '</b></div></div>' + (diff.length ? '<p class="nsa-note nsf-changed">' + diff.map(escapeHtml).join(' · ') + ' — the timetable for this date differs.</p>' : '') + '<p class="nsa-note">Overtime, worked-through breaks, bus numbers and incidents are not copied — they belong to the day they happened.</p></div>';
+    if(warn.length) h += '<div class="nsf-iss warn"><b>Check before saving</b><ul>' + warn.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>';
+    D.built = d; return h;
+  }
+  function nsfDupOpen(id){
+    var src = duties.filter(function(x){ return x.id === id; })[0]; if(!src) return;
+    var S = nsfS(); S.dup = { id: id, date: nsaAdd(src.date, 7), mode: 'roster', modeSet: false };
+    var bd = nsfEl('nsfDup');
+    if(!bd){ bd = document.createElement('div'); bd.id = 'nsfDup'; bd.className = 'nsf-dlg-backdrop'; bd.innerHTML = '<div class="nsf-dlg" role="dialog" aria-modal="true" aria-labelledby="nsfDupT" tabindex="-1"><header><h3 id="nsfDupT">Duplicate duty</h3><button type="button" class="nsf-x" data-nsf-dupx="1" aria-label="Close">×</button></header><div class="nsf-dlg-body" id="nsfDupBody"></div><footer><button type="button" class="btn-secondary" data-nsf-dupx="1">Cancel</button><button type="button" class="btn-primary" id="nsfDupSave">Save duplicate</button></footer></div>'; document.body.appendChild(bd);
+      bd.addEventListener('click', function(e){ var t = e.target, D = nsfS().dup; if(!D) return; if(t === bd || t.closest('[data-nsf-dupx]')){ nsfDupClose(); return; }
+        var dd = t.closest('[data-nsf-dd]'); if(dd){ var base = duties.filter(function(x){ return x.id === D.id; })[0]; D.date = nsaAdd(D.date, parseInt(dd.getAttribute('data-nsf-dd'), 10)); D.modeSet = false; nsfDupRender(); return; }
+        if(t.closest('#nsfDupSave')){ nsfDupSave(); } });
+      bd.addEventListener('change', function(e){ var D = nsfS().dup; if(!D) return; if(e.target.id === 'nsfDupDate' && e.target.value){ D.date = e.target.value; D.modeSet = false; nsfDupRender(); } else if(e.target.name === 'nsfDupMode'){ D.mode = e.target.value; D.modeSet = true; nsfDupRender(); } });
+      bd.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ e.stopPropagation(); nsfDupClose(); } else if(e.key === 'Tab'){ var f = [].slice.call(bd.querySelectorAll('button,input,select')).filter(function(x){ return !x.disabled && x.offsetParent !== null; }); if(!f.length) return; var i = f.indexOf(document.activeElement); if(e.shiftKey && (i <= 0)){ e.preventDefault(); f[f.length - 1].focus(); } else if(!e.shiftKey && i === f.length - 1){ e.preventDefault(); f[0].focus(); } } });
+    }
+    S.dupTrigger = document.activeElement; nsfDupRender(); bd.classList.add('open'); setTimeout(function(){ var dlg = bd.querySelector('.nsf-dlg'); if(dlg) dlg.focus({ preventScroll: true }); }, 30);
+  }
+  function nsfDupRender(){ var b = nsfEl('nsfDupBody'); if(!b) return; var keep = document.activeElement && document.activeElement.id; b.innerHTML = nsfDupBody(); if(keep){ var k = nsfEl(keep); if(k && k.focus) k.focus(); } }
+  function nsfDupClose(){ var bd = nsfEl('nsfDup'); if(bd) bd.classList.remove('open'); var S = nsfS(); S.dup = null; if(S.dupTrigger && document.contains(S.dupTrigger) && S.dupTrigger.focus) S.dupTrigger.focus(); }
+  function nsfDupSave(){
+    var D = nsfS().dup; if(!D || !D.built) return; var d = D.built, src = duties.filter(function(x){ return x.id === D.id; })[0]; if(!src) return;
+    if(!d.date){ nssToast('Choose a date for the new duty.'); return; }
+    var f = nsfFound(d.dutyNumber, d.date), o = { id: uid(), dutyNumber: d.dutyNumber, signOnNumber: f && f.duty.signOn ? f.duty.signOn : (src.signOnNumber || null), date: d.date, start: d.start, end: d.end, route: d.route, routeKey: d.routeKey || guessRouteKeyFromText(d.route), direction: '', notes: d.notes, dayType: d.dayType, bogey: !!d.bogey, breaks: d.breaks };
+    o.direction = getRouteEndpointLabel(o.routeKey) || '';
+    duties.push(o); saveDuties(); render(); var date = o.date; nsfDupClose(); nssToast('Duplicated to ' + nsaDMY(date) + '.');
+    try{ var S = nscS(); S.sel = date; S.focus = date; }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    if(!nsfDash()) return; var b = e.target.closest && e.target.closest('[data-nsf-dup]'); if(!b) return; e.preventDefault(); e.stopPropagation(); nsfDupOpen(b.getAttribute('data-nsf-dup'));
+  }, true);
+
+  /* ---- keep every page current after any change to duties ---- */
+  function nsfRefreshAll(){
+    if(!nsfDash()) return; clearTimeout(nsfRefreshAll.t);
+    nsfRefreshAll.t = setTimeout(function(){
+      try{ var act = Object.keys(VIEW_MAP).filter(function(k){ var s = VIEW_MAP[k].section; return s && s.style.display !== 'none'; })[0];
+        if(act === 'pay') renderPayView(); else if(act === 'stats'){ renderProfileCard(); renderStatsView(); } else if(act === 'incidents') renderIncidentsView(); else if(act === 'routes') renderRouteChooser(); else if(act === 'toilets') renderToiletsView();
+        updateTopbarStats(); }catch(e){ if(window.console) console.error('Refresh', e); }
+    }, 0);
+  }
+  window.__nsf = { build: nsfBuild, update: nsfUpdate, validate: nsfValidate, draft: nsfDraft, prov: nsfProvOf, dirty: nsfDirty, dupOpen: nsfDupOpen, dupState: function(){ return nsfS().dup; }, state: nsfS, suggest: nsfSuggest, fleet: nsfFleet, summary: function(){ return nsfSummary(nsfDraft(), nsfValidate()); } };
+/* ===== Night Service — Phase 7 shell polish (Layout 3 only): contextual header, grouped navigation, history, overlay hygiene ===== */
+(function(){
+  if(document.documentElement.getAttribute('data-layout') !== 'dash') return;
+  var NSH = {
+    tabStats:    { grp: 'Account' },
+    tabMyDuties: { grp: 'Work', title: 'My Duties', sub: '' },
+    tabCalendar: { grp: 'Work', title: 'Calendar & Roster', sub: 'Month, week and rota view of your duties' },
+    tabRoutes:   { grp: 'Work', title: 'Routes', sub: 'Duty sheets, timings and facilities by route' },
+    tabPay:      { grp: 'Money & records', title: 'Pay', sub: 'Estimates from the shared pay engine, not payslips' },
+    tabIncidents:{ grp: 'Money & records', title: 'Incidents', sub: 'Reports kept on this device' },
+    tabToilets:  { grp: 'Reference', title: 'Toilets', sub: 'Facility codes and locations on your routes' }
+  };
+  var PANE = {
+    profile:  { title: 'Driver Profile', sub: 'Contract, garage, pay rates and personal details', slug: 'profile' },
+    stats:    { title: 'Driver Analytics', sub: 'Hours, earnings and patterns from your recorded duties', slug: 'analytics' },
+    settings: { title: 'Preferences & Settings', sub: 'Appearance, notifications, backup and data on this device', slug: 'settings' }
+  };
+  var SLUG = { tabMyDuties: 'duties', tabCalendar: 'calendar', tabRoutes: 'routes', tabPay: 'pay', tabIncidents: 'incidents', tabToilets: 'toilets', tabStats: 'profile' };
+  var ORDER = [['Work', ['tabMyDuties', 'tabCalendar', 'tabRoutes']], ['Money & records', ['tabPay', 'tabIncidents']], ['Reference', ['tabToilets']], ['Account', ['tabStats']]];
+  function $(id){ return document.getElementById(id); }
+  function today(){ return new Date().toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); }
+
+  function init(){
+    var nav = document.querySelector('.bottom-nav'), bar = document.querySelector('.board-bar'); if(!nav || !bar) return;
+    var left = bar.querySelector('.board-left > div:not(.board-badge)'), head = $('dashHeading'); if(!left || !head) return;
+
+    // ---- grouped sidebar (DOM order = visual order = keyboard order; the phone bar keeps its old order through CSS) ----
+    var old = nav.querySelector('.dash-nav-label'); if(old && old.parentNode) old.parentNode.removeChild(old);
+    var foot = nav.querySelector('.dash-side-foot');
+    ORDER.forEach(function(g){
+      var lab = document.createElement('div'); lab.className = 'dash-nav-label nsh-grp'; lab.setAttribute('role', 'presentation'); lab.textContent = g[0];
+      nav.insertBefore(lab, foot || null);
+      g[1].forEach(function(id){ var b = $(id); if(b) nav.insertBefore(b, foot || null); });
+    });
+
+    // ---- contextual header: category line, page title, one-line context ----
+    head.setAttribute('role', 'heading'); head.setAttribute('aria-level', '1');
+    var sub = document.createElement('div'); sub.id = 'dashSub'; sub.className = 'nsh-sub'; left.appendChild(sub);
+    function stat(label){ var out = ''; [].forEach.call(document.querySelectorAll('#topbarStats .topbar-stat'), function(s){ var l = s.querySelector('.ts-label'); if(l && l.textContent === label) out = s.querySelector('.ts-value').textContent; }); return out; }
+    function paint(){
+      var a = nav.querySelector('.nav-btn[aria-current="page"]') || nav.querySelector('.nav-btn.active'), id = a ? a.id : 'tabMyDuties', c = NSH[id] || NSH.tabMyDuties, t = c.title, s = c.sub, g = c.grp;
+      if(id === 'tabStats'){ var p = PANE[document.documentElement.getAttribute('data-dash-pane') || 'profile'] || PANE.profile; t = p.title; s = p.sub; }
+      if(id === 'tabMyDuties'){ var up = stat('Upcoming duties'), nx = stat('Next duty'); s = up ? (up + ' upcoming' + (nx ? ' · next ' + nx : '')) : 'No upcoming duties recorded'; }
+      left.setAttribute('data-eyebrow', g); head.textContent = t; sub.textContent = (id === 'tabMyDuties' ? today() + ' · ' : '') + s + (id !== 'tabMyDuties' ? ' · ' + today() : '');
+      document.title = t + ' · Night Service';
+    }
+    var root = document.documentElement;
+    new MutationObserver(function(){ paint(); histSync(); }).observe(root, { attributes: true, attributeFilter: ['data-dash-view', 'data-dash-pane'] });
+    var ts = $('topbarStats'); if(ts) new MutationObserver(paint).observe(ts, { childList: true, subtree: true, characterData: true });
+    setInterval(paint, 60000);
+
+    // ---- avatar and layout shortcut open the right Profile area ----
+    function openPane(pane){
+      var tab = $('tabStats'); if(tab && !tab.classList.contains('active')) tab.click();
+      setTimeout(function(){ var t = document.querySelector('#profTabs .prof-tab[data-pane="' + pane + '"]'); if(t && !t.classList.contains('active')) t.click(); }, 0);
+    }
+    var user = bar.querySelector('.dash-user');
+    if(user) user.addEventListener('click', function(e){ e.stopImmediatePropagation(); closeOverlays(); openPane('profile'); }, true);
+    var card = nav.querySelector('.dash-side-card');
+    if(card) card.addEventListener('click', function(e){ e.stopImmediatePropagation(); closeOverlays(); var tab = $('tabStats'); if(tab && !tab.classList.contains('active')) tab.click(); setTimeout(function(){ try{ window.__nss.open('layout'); }catch(x){ openPane('settings'); } }, 0); }, true);
+
+    // ---- stale overlays: anything open when the page changes is closed first ----
+    function overlays(){
+      var o = [];
+      [].forEach.call(document.querySelectorAll('.modal-backdrop.open,.lightbox-backdrop.open,.a11y-dlg-backdrop,.nss-ov,.nsf-dlg-backdrop,#nsfDup.open'), function(e){ if(e.offsetParent !== null || getComputedStyle(e).position === 'fixed') o.push(e); });
+      return o.filter(function(e){ var cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden'; });
+    }
+    function closeOverlays(){
+      var n = 0, guard = 0;
+      while(overlays().length && guard++ < 6){ n++; var el = document.activeElement && document.activeElement !== document.body ? document.activeElement : overlays()[overlays().length - 1]; el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); if(overlays().length){ document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); } break; }
+      return n;
+    }
+    NSH.overlays = overlays; NSH.closeOverlays = closeOverlays;
+    nav.addEventListener('click', function(e){ if(e.target.closest('.nav-btn')) closeOverlays(); }, true);
+
+    // ---- history: Back / Forward move between pages; Back closes an open dialog first ----
+    var fromPop = false, cur = null;
+    function state(){ var a = nav.querySelector('.nav-btn[aria-current="page"]') || nav.querySelector('.nav-btn.active'), id = a ? a.id : 'tabMyDuties', pane = id === 'tabStats' ? (root.getAttribute('data-dash-pane') || 'profile') : null; return { nsh: 1, id: id, pane: pane, key: id === 'tabStats' ? (PANE[pane] || PANE.profile).slug : SLUG[id] }; }
+    function histSync(){
+      var s = state(); if(cur && cur.key === s.key) return;
+      if(fromPop){ cur = s; return; }
+      try{ if(!cur) history.replaceState(s, '', '#' + s.key); else history.pushState(s, '', '#' + s.key); }catch(e){}
+      cur = s;
+    }
+    window.addEventListener('popstate', function(e){
+      var s = e.state; if(!s || !s.nsh) return;
+      if(overlays().length){ closeOverlays(); try{ history.pushState(cur, '', '#' + cur.key); }catch(x){} return; }
+      fromPop = true; var b = $(s.id); if(b && !b.classList.contains('active')) b.click();
+      if(s.id === 'tabStats' && s.pane) setTimeout(function(){ var t = document.querySelector('#profTabs .prof-tab[data-pane="' + s.pane + '"]'); if(t && !t.classList.contains('active')) t.click(); }, 0);
+      setTimeout(function(){ fromPop = false; cur = state(); }, 60);
+    });
+    paint(); histSync();
+    NSH.state = state; NSH.paint = paint;
+  }
+  window.__nsh = NSH;
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 0); }); else setTimeout(init, 0);
+})();
   window.__rv = { pick: rvPick, days: rvDays, versions: rvVersions, find: findDutyByNumber, detail: detailForDuty, note: rvDetailNote };
   window.__nsr = { build: nsrBuild, open: nsrOpen, favs: nsrFavs };
   function renderStatsView(){

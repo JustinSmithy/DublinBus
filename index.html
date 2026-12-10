@@ -3694,6 +3694,7 @@ html[data-layout="new"] .more-menu button:hover,html[data-layout="new"] .more-me
     html[data-layout="dash"] .nsh-grp{ padding:9px 14px 3px; }
     html[data-layout="dash"] .dash-side-foot{ padding-top:8px; }
   }
+  @media (min-width:1100px) and (max-height:760px){ html[data-layout="dash"] .nav-btn{ min-height:40px; padding-top:4px; padding-bottom:4px; } html[data-layout="dash"] .nsh-grp{ padding:6px 14px 2px; } }
   @media (min-width:1100px) and (max-height:760px){ html[data-layout="dash"] .dash-side-card span{ display:none; } html[data-layout="dash"] .dash-side-card{ padding:8px 12px; } html[data-layout="dash"] .dash-side-status{ padding-top:8px; padding-bottom:8px; } }
   /* consistent keyboard focus and reduced motion */
   html[data-layout="dash"] :where(a,button,input,select,textarea,summary,[tabindex],[role="tab"],[role="button"]):focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
@@ -3971,6 +3972,47 @@ html[data-layout="dash"] .skip-link{ color:#0B1228; }
   }
   @media (min-width:700px){ html[data-nsai-fab-d="off"] .nsai-fab{ display:none !important; } html[data-nsai-fab-d="off"] .nsai-panel:not(.open){ display:none !important; } }
   @media (prefers-reduced-motion: no-preference){ .nsai-a, .nsai-u{ animation:nsaiIn .18s ease-out; } @keyframes nsaiIn{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } } }
+
+  @media (max-width:699px){
+    .nsai-form textarea{ font-size:16px; }   /* 16px stops iOS zooming the page when the field is focused */
+    html.nsai-kbd .nsai-panel.open{ top:var(--nsai-vvt, 0px); bottom:auto; left:0; right:0; width:auto; height:var(--nsai-vvh, 100%); border-radius:0; border-left:0; border-right:0; }
+    html.nsai-kbd .nsai-fab{ display:none !important; }
+    html.nsai-kbd[data-dash-view="tabAI"] .bottom-nav{ display:none !important; }
+    html.nsai-kbd[data-dash-view="tabAI"] .nsai{ height:calc(var(--nsai-vvh, 100%) - 76px); min-height:0; }
+  }
+  /* ===== Phase 11 — Cloud sync (Layout 3 only; nothing here is reachable from Classic or Layout 2) ===== */
+  html[data-layout="dash"] .nsy-status{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-bottom:10px; }
+  html[data-layout="dash"] .nsy-meta{ font-size:13px; color:var(--text-secondary); } html[data-layout="dash"] .nsy-meta b{ color:var(--text); font-weight:600; }
+  html[data-layout="dash"] .nsy-pill{ display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; font:700 13px var(--font-body); border:1px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); }
+  html[data-layout="dash"] .nsy-pill i, html[data-layout="dash"] .nsy-chip i{ width:9px; height:9px; border-radius:50%; background:#8A93A6; flex:none; }
+  html[data-layout="dash"] .nsy-pill.synced i, html[data-layout="dash"] .nsy-chip.synced i{ background:#2FB872; }
+  html[data-layout="dash"] .nsy-pill.syncing i, html[data-layout="dash"] .nsy-chip.syncing i{ background:var(--amber); animation:nsyPulse 1s ease-in-out infinite; }
+  html[data-layout="dash"] .nsy-pill.pending i, html[data-layout="dash"] .nsy-pill.offline i, html[data-layout="dash"] .nsy-chip.pending i, html[data-layout="dash"] .nsy-chip.offline i{ background:var(--amber); }
+  html[data-layout="dash"] .nsy-pill.attention i, html[data-layout="dash"] .nsy-chip.attention i{ background:#E5484D; }
+  @keyframes nsyPulse{ 50%{ opacity:.35; } } @media (prefers-reduced-motion:reduce){ html[data-layout="dash"] .nsy-pill.syncing i, html[data-layout="dash"] .nsy-chip.syncing i{ animation:none; } }
+  html[data-layout="dash"] .nsy-err{ margin:8px 0; padding:10px 12px; border-radius:10px; font-size:13.5px; line-height:1.45; background:rgba(229,72,77,.12); border:1px solid rgba(229,72,77,.35); color:var(--text); }
+  html[data-layout="dash"] .nss-card.nsy-warn{ border-color:rgba(245,166,35,.55); }
+  html[data-layout="dash"] .nsy-tabs{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  html[data-layout="dash"] .nsy-tabs button{ appearance:none; cursor:pointer; min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); font:600 13.5px var(--font-body); }
+  html[data-layout="dash"] .nsy-tabs button[aria-selected="true"]{ background:var(--amber); color:#11182B; border-color:transparent; }
+  html[data-layout="dash"] .nsy-f{ display:block; margin:0 0 12px; } html[data-layout="dash"] .nsy-f > span{ display:block; font-size:12.5px; font-weight:600; color:var(--text-secondary); margin-bottom:5px; }
+  html[data-layout="dash"] .nsy-f input[type=text], html[data-layout="dash"] .nsy-f input[type=url], html[data-layout="dash"] .nsy-f input[type=password]{ width:100%; box-sizing:border-box; min-height:44px; padding:0 12px; border-radius:11px; border:1px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); font:16px var(--font-body); }
+  html[data-layout="dash"] .nsy-f input:focus-visible{ outline:2px solid var(--amber); outline-offset:1px; }
+  html[data-layout="dash"] .nsy-ck{ display:flex; align-items:center; gap:10px; margin:0 0 12px; font-size:14px; } html[data-layout="dash"] .nsy-ck input{ width:20px; height:20px; accent-color:var(--amber); }
+  html[data-layout="dash"] .nsy-two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0 12px; } html[data-layout="dash"] .nsy-two > div{ padding:10px 12px; border:1px solid var(--dash-edge-soft); border-radius:12px; background:var(--dash-surf-2); min-width:0; }
+  html[data-layout="dash"] .nsy-two small{ display:block; font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--text-secondary); } html[data-layout="dash"] .nsy-two p{ margin:4px 0 0; font-size:13.5px; line-height:1.4; overflow-wrap:anywhere; }
+  html[data-layout="dash"] .nsy-conf{ padding:10px 0; border-top:1px solid var(--dash-edge-soft); }
+  html[data-layout="dash"] .nsy-opts{ display:grid; gap:8px; margin:6px 0 12px; }
+  html[data-layout="dash"] .nsy-opt{ display:flex; gap:10px; align-items:flex-start; padding:12px; border:1px solid var(--dash-edge); border-radius:12px; cursor:pointer; background:var(--dash-surf-2); } html[data-layout="dash"] .nsy-opt input{ margin-top:3px; accent-color:var(--amber); width:18px; height:18px; flex:none; }
+  html[data-layout="dash"] .nsy-opt b{ display:block; font-size:14px; } html[data-layout="dash"] .nsy-opt small{ display:block; margin-top:2px; font-size:12.5px; line-height:1.45; color:var(--text-secondary); }
+  html[data-layout="dash"] .nsy-sub{ display:block; font-size:12px; color:var(--text-secondary); font-weight:400; overflow-wrap:anywhere; }
+  html[data-layout="dash"] .nsy-h{ margin:14px 0 4px; font-size:13px; color:var(--text-secondary); }
+  html[data-layout="dash"] .nsy-pair, html[data-layout="dash"] .nsy-rec{ margin:10px 0; padding:12px; border-radius:12px; border:1px dashed var(--amber); background:var(--dash-surf-2); text-align:center; }
+  html[data-layout="dash"] .nsy-pair b, html[data-layout="dash"] .nsy-rec b{ display:block; font:700 24px/1.2 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.08em; overflow-wrap:anywhere; user-select:all; } html[data-layout="dash"] .nsy-rec.big b{ font-size:19px; }
+  html[data-layout="dash"] .nsy-pair small, html[data-layout="dash"] .nsy-rec small{ display:block; margin-top:6px; font-size:12.5px; color:var(--text-secondary); }
+  html[data-layout="dash"] .nsy-chip{ appearance:none; cursor:pointer; display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:0 12px; margin-right:8px; border-radius:999px; border:1px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); font:600 12.5px var(--font-body); white-space:nowrap; }
+  html[data-layout="dash"] .nsy-chip[hidden]{ display:none; } html[data-layout="dash"] .nsy-chip:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  @media (max-width:760px){ html[data-layout="dash"] .nsy-two{ grid-template-columns:1fr; } html[data-layout="dash"] .nsy-chip span{ display:none; } html[data-layout="dash"] .nsy-chip{ padding:0 10px; min-width:36px; justify-content:center; } html[data-layout="dash"] .nsy-chip.attention span, html[data-layout="dash"] .nsy-chip.pending span{ display:inline; } }
   html[data-layout="dash"]:not([data-nsr-legacy="1"]) #routesView > :not(#nsRoutes){ display:none !important; }
   html[data-layout="dash"][data-nsr-legacy="1"] #nsRoutes{ display:none; }
   html:not([data-layout="dash"]) #nsRoutes{ display:none; }
@@ -8992,6 +9034,7 @@ if(GARAGE_PACK){(function(){
     { id: 'calendar', label: 'Calendar', icon: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', desc: 'Export duties to your calendar' },
     { id: 'data', label: 'Data & privacy', icon: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4', desc: 'What is stored, and clearing it' },
     { id: 'assistant', label: 'Night Service AI', icon: 'M12 3.2 13.9 8l4.9 1.9-4.9 1.9L12 16.6l-1.9-4.8-4.9-1.9L10.1 8 12 3.2z', desc: 'Assistant, launcher and history' },
+    { id: 'cloud', label: 'Cloud sync', icon: 'M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18H7z', desc: 'Optional private copy across your devices' },
     { id: 'backup', label: 'Backup & restore', icon: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5', desc: 'Download, send and restore' }
   ];
   function nssSvg(path){ return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>'; }
@@ -9115,11 +9158,11 @@ if(GARAGE_PACK){(function(){
 
   /* ---- Data & privacy ---- */
   function nssInventory(){
-    var groups = {}, total = 0, own = [], order = ['Duties', 'Incidents', 'Profile', 'Pay settings', 'Historical pay & contract', 'Payslips', 'Recent fleet numbers', 'Preferences', 'Night Service AI', 'Backup status', 'Other app data'];
+    var groups = {}, total = 0, own = [], order = ['Duties', 'Incidents', 'Profile', 'Pay settings', 'Historical pay & contract', 'Payslips', 'Recent fleet numbers', 'Preferences', 'Night Service AI', 'Cloud sync (this device only)', 'Backup status', 'Other app data'];
     function grp(k){
       if(/_duties_/.test(k)) return 'Duties'; if(/_incidents/.test(k)) return 'Incidents'; if(/_profile/.test(k)) return 'Profile'; if(/pay_settings/.test(k)) return 'Pay settings';
       if(/_history_/.test(k)) return 'Historical pay & contract'; if(/_payslips/.test(k)) return 'Payslips'; if(/_fleet_/.test(k)) return 'Recent fleet numbers';
-      if(/_(theme|layout|garage|garage_name|remindmins|profpane|dash_debug)$|_fav_routes_/.test(k)) return 'Preferences'; if(/lastbackup/.test(k)) return 'Backup status'; if(/_ai_/.test(k)) return 'Night Service AI'; return 'Other app data';
+      if(/_(theme|layout|garage|garage_name|remindmins|profpane|dash_debug)$|_fav_routes_/.test(k)) return 'Preferences'; if(/lastbackup/.test(k)) return 'Backup status'; if(/_ai_/.test(k)) return 'Night Service AI'; if(/_sync_|_sync$/.test(k)) return 'Cloud sync (this device only)'; return 'Other app data';
     }
     try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf(NSS_PREFIX) === 0){ var v = localStorage.getItem(k) || '', g = grp(k); (groups[g] = groups[g] || { bytes: 0, keys: 0 }); groups[g].bytes += (k.length + v.length) * 2; groups[g].keys++; total += (k.length + v.length) * 2; own.push(k); } } }catch(e){}
     return { groups: groups, total: total, own: own, order: order };
@@ -9193,7 +9236,7 @@ if(GARAGE_PACK){(function(){
   }
   function nssPanel(){
     var id = nssCat(), c = NSS_CATS.filter(function(x){ return x.id === id; })[0] || NSS_CATS[0], body = '';
-    if(c.id === 'general') body = nssGeneral(); else if(c.id === 'appearance') body = nssAppearance(); else if(c.id === 'layout') body = nssLayoutPanel(); else if(c.id === 'notifications') body = nssNotifications(); else if(c.id === 'calendar') body = nssCalendar(); else if(c.id === 'data') body = nssData(); else if(c.id === 'assistant') body = (window.__nsaiSettings ? window.__nsaiSettings() : ''); else body = nssBackup();
+    if(c.id === 'general') body = nssGeneral(); else if(c.id === 'appearance') body = nssAppearance(); else if(c.id === 'layout') body = nssLayoutPanel(); else if(c.id === 'notifications') body = nssNotifications(); else if(c.id === 'calendar') body = nssCalendar(); else if(c.id === 'data') body = nssData(); else if(c.id === 'assistant') body = (window.__nsaiSettings ? window.__nsaiSettings() : ''); else if(c.id === 'cloud') body = (window.__nsyncSettings ? window.__nsyncSettings() : ''); else body = nssBackup();
     return nssPanelHead(c) + '<div class="nss-grid">' + body + '</div>';
   }
   function nssRender(){
@@ -9357,7 +9400,7 @@ if(GARAGE_PACK){(function(){
   }
   (function(){ try{ var n = sessionStorage.getItem('nss_cleared'); if(n){ sessionStorage.removeItem('nss_cleared'); setTimeout(function(){ nssToast('Device data cleared (' + nssN(+n, 'entry', 'entries') + ' removed).'); }, 600); } }catch(e){} })();
 
-  window.__nss = { validate: nssValidate, status: nssBackupStatus, sig: nssSig, inventory: nssInventory, open: nssOpen, restore: nssRestoreFlow, cats: NSS_CATS }; /* read-only handle for automated tests and Phase 7 shortcuts */
+  window.__nss = { validate: nssValidate, status: nssBackupStatus, sig: nssSig, inventory: nssInventory, open: nssOpen, restore: nssRestoreFlow, cats: NSS_CATS, build: buildBackupObject }; /* read-only handle for automated tests and Phase 7 shortcuts */
 
   /* =====================================================================
      PAY (Layout 3) — Phase 6A. A personal earnings workspace built entirely on the shared engine
@@ -12004,10 +12047,63 @@ if(GARAGE_PACK){(function(){
     if(ent && ent.route) bits.push('route ' + ent.route); if(ent && ent.duty && (intent === 'timetable' || intent === 'duties')) bits.push('duty ' + ent.duty);
     var s = bits.join(' · '); if(N && N.fixes && N.fixes.length) s += ' (read "' + N.fixes.map(function(f){ return f[0]; }).join('", "') + '" as ' + N.fixes.map(function(f){ return '"' + f[1] + '"'; }).join(', ') + ')'; return s;
   }
+
+  /* ---- Phase 10.1: requests to add / edit / delete records. The assistant never changes data: it offers to open the app's own form (optionally pre-filled with what was asked for) and the user must confirm there. ---- */
+  var AI_ACT_VERB = /^(?:(?:hey|hi|ok|okay|please|pls|so|and)\s+)*(?:(?:can|could|would|will|may)\s+(?:you|u)\s+(?:please\s+|pls\s+)?|(?:i\s+)?(?:want|need|would\s+like|wanna|d\s+like|have)\s+(?:you\s+)?to\s+|how\s+(?:do|can|would|should)\s+i\s+|help\s+me\s+(?:to\s+)?|let'?s\s+|lets\s+|go\s+and\s+|just\s+)?(add|create|new|log|record|enter|insert|put\s+in|make|edit|change|update|modify|amend|fix|correct|delete|remove|cancel|erase|clear|wipe)\b\s*(.*)$/;
+  var AI_ADDV = /^(add|create|new|log|record|enter|insert|put\s+in|make)$/, AI_DELV = /^(delete|remove|cancel|erase|clear|wipe)$/;
+  function aiActDuties(rest, ent, Pp, ctx){
+    var pick = [], day = null; (Pp.periods || []).forEach(function(p){ if(p.from && p.from === p.to && !day) day = p.from; });
+    var recs = nsaRecs();
+    if(ent.duty) pick = recs.filter(function(r){ return String(r.d.dutyNumber || '').toUpperCase() === ent.duty && (!day || r.date === day); });
+    else if(day) pick = recs.filter(function(r){ return r.date === day; });
+    else if(/\b(next|upcoming)\b/.test(rest)) { var n = aiNextDuty(); if(n) pick = [n]; }
+    else if(/\b(current|today|this|that|it|last)\b/.test(rest) || /\bmy duty\b/.test(rest)){ var f = ctx && ctx.last && ctx.last.duty ? recs.filter(function(r){ return r.id === ctx.last.duty; })[0] : null; var c = aiFocusDuty(); pick = f ? [f] : c ? [c] : []; }
+    return pick.sort(function(a, b){ return (a.startMs || 0) - (b.startMs || 0); }).slice(0, 6);
+  }
+  function aiActions(raw, N, Pp, ent, ctx){
+    var low = String(raw || '').toLowerCase().replace(/[“”"]/g, '').replace(/[?!.]+$/, '').trim(), m = AI_ACT_VERB.exec(low); if(!m) return null;
+    var verb = m[1].replace(/\s+/g, ' '), rest = m[2] || '', kind = AI_DELV.test(verb) ? 'delete' : AI_ADDV.test(verb) ? 'add' : 'edit';
+    var noun = /\b(incidents?|accidents?|payslips?|pay\s*slips?)\b/.exec(rest), isInc = noun && /incident|accident/.test(noun[1]), isPay = noun && /pay/.test(noun[1]);
+    var isDuty = /\b(duty|duties|shift|shifts|roster|rota|sign\s*on)\b/.test(rest) || (!noun && /\b\d{3}\b/.test(rest) && kind !== 'add');
+    if(kind === 'add' && !noun && !isDuty && /^(?:a\s+|an\s+|the\s+|new\s+)*(?:new\s+)?$/.test(rest)) return null;
+    if(!isInc && !isPay && !isDuty){ if(/^(?:an?\s+|the\s+|new\s+)*(?:entry|record|day|one)\b/.test(rest) && kind === 'add') isDuty = true; else return null; }
+    if(kind === 'add' && /\b(hours?|overtime|rate|pay|earn\w*)\b/.test(rest) && !isInc && !/\b(duty|shift)\b/.test(rest)) return null;   // "add 8 hours" is a what-if, not a record
+    var rest2 = Pp.rest || rest, a;
+    if(isPay){
+      a = aiA('action', 'I can\'t add or change payslips for you, but I can take you to the Pay page, where payslips are entered and checked against the estimate. Nothing has been changed.');
+      a.links = [{ t: 'Open Pay & payslips', tab: 'tabPay' }]; a.meta.intent = 'action'; a.understood = 'Request to ' + kind + ' a payslip'; a.follow = ['Show my payslips']; return a;
+    }
+    if(isInc){
+      if(kind === 'add'){ a = aiA('action', 'I can\'t save an incident for you, but I can open the new incident form. Nothing is saved until you fill it in and press Save there.'); a.acts = [{ kind: 'add', what: 'incident', t: 'Open the new incident form' }]; }
+      else { a = aiA('action', 'I can\'t ' + kind + ' incidents for you. Open the Incidents page, choose the incident, and ' + (kind === 'delete' ? 'use its Delete button (it asks you to confirm)' : 'use Edit') + '. Nothing has been changed.'); a.links = [{ t: 'Open Incidents', tab: 'tabIncidents' }]; }
+      a.meta.intent = 'action'; a.understood = 'Request to ' + kind + ' an incident'; a.follow = ['Any incidents this month?']; return a;
+    }
+    if(kind === 'delete' && /\b(all|every|everything|each|whole|entire)\b/.test(rest)){
+      a = aiA('action', 'I won\'t delete records in bulk, and I can\'t delete anything myself. A single duty can be deleted from its own form (it asks you to confirm). To clear everything, use Settings → Data & storage, which shows what will be removed first.');
+      a.links = [{ t: 'Open My Duties', tab: 'tabMyDuties' }]; a.meta.intent = 'action'; a.understood = 'Request to delete many records'; return a;
+    }
+    if(kind === 'add'){
+      var pre = {}, day = null; (Pp.periods || []).forEach(function(p){ if(p.from && p.from === p.to && !day) day = p.from; });
+      if(day) pre.date = day; if(ent.duty && /^\d{3,4}[A-Z]?$/.test(ent.duty)) pre.duty = ent.duty;
+      var tm = []; String(low).replace(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g, function(x, h, mi){ tm.push(('0' + h).slice(-2) + ':' + mi); return x; }); if(tm.length >= 1) pre.start = tm[0]; if(tm.length >= 2) pre.end = tm[1];
+      var bits = []; if(pre.duty) bits.push('duty ' + pre.duty); if(pre.date) bits.push(aiDM(pre.date)); if(pre.start) bits.push('start ' + pre.start); if(pre.end) bits.push('finish ' + pre.end);
+      a = aiA('action', 'I can\'t save a duty for you, but I can open the Add duty form' + (bits.length ? ' with ' + bits.join(', ') + ' filled in' : '') + '. Nothing is saved until you check the details and press Save there.' + (pre.duty ? ' The form may also fill in times from the roster; please check them.' : ''));
+      a.acts = [{ kind: 'add', what: 'duty', pre: pre, t: 'Open the Add duty form' + (bits.length ? ' (' + bits.join(', ') + ')' : '') }]; a.meta.intent = 'action'; a.understood = 'Request to add a duty' + (bits.length ? ' (' + bits.join(', ') + ')' : ''); a.follow = ['What is my next duty?']; return a;
+    }
+    var pk = aiActDuties(rest2, ent, Pp, ctx);
+    if(!pk.length){
+      a = aiClar('Which duty do you mean? Give me a duty number and/or a date, for example "' + kind + ' duty 313 on Monday" or "' + kind + ' my next duty". I can\'t change anything myself: I\'ll open the duty\'s form and you make the change there.', ['What is my next duty?', 'What duties do I have this week?']); a.understood = 'Request to ' + kind + ' a duty'; return a;
+    }
+    a = aiA('action', kind === 'delete' ? 'I can\'t delete duties for you. I can open ' + (pk.length === 1 ? 'this duty' : 'the one you mean') + ' so you can use its Delete duty button, which asks you to confirm. Nothing has been deleted.' : 'I can\'t change duties for you, but I can open ' + (pk.length === 1 ? 'this duty' : 'the one you mean') + ' in the edit form. Nothing changes until you press Save there.');
+    a.acts = pk.map(function(r){ return { kind: kind, what: 'duty', id: r.id, t: (kind === 'delete' ? 'Open to delete: ' : 'Edit: ') + aiDutyLabel(r.d) + (r.d.start && r.d.end ? ' · ' + r.d.start + '–' + r.d.end : '') }; });
+    a.meta.intent = 'action'; a.meta.duty = pk[0].id; a.understood = 'Request to ' + kind + ' a duty'; a.follow = ['What is my next duty?']; return a;
+  }
+
   function aiOne(text, ctx){
     var N = aiNormalise(text), Pp = aiPeriods(N.text), rest = Pp.rest, ps = Pp.periods, ent = aiEntities(rest), sc = aiScore(rest), a = null, intent = null, metric = null;
     var words = rest.split(' ').filter(function(w){ return w && !AI_STOP[w]; }), inherit = !ps.length && ctx.focus && (/^(and|what about|how about|also|then|same)\b/.test(rest) || /\b(that|those|it|same)\b/.test(rest));
     if(!N.text){ return aiClar('Ask me something about your duties, pay, hours or routes.', ['What can you do?', 'How much will I earn this week?', 'What is my next duty?']); }
+    var actA = aiActions(text, N, Pp, ent, ctx); if(actA) return actA;
     var topAll = sc[0] || ['', 0];
     // simple intents
     if(topAll[0] === 'chat' && topAll[1] >= 3 && aiS(sc, 'chat') >= Math.max.apply(null, sc.map(function(x){ return x[0] === 'chat' ? 0 : x[1]; }).concat([0])) + 1){ a = aiA('chat', /thank|cheers/.test(rest) ? 'You\'re welcome. Ask me anything else about your duties, pay or routes.' : /bye/.test(rest) ? 'Bye for now.' : 'Hello. I\'m your on-device query assistant: ask about your duties, hours, pay, rota, routes or facilities.'); a.follow = ['How much will I earn this week?', 'What is my next duty?', 'Anything I should know?']; a.meta = { intent: 'chat' }; a.understood = ''; return a; }
@@ -12113,6 +12209,12 @@ if(GARAGE_PACK){(function(){
     ['links', 'list'].forEach(function(k){ if(Array.isArray(a[k])) o[k] = a[k].slice(0, 8).map(function(l){ if(!l || typeof l !== 'object' || !AI_TABS[l.tab] && l.tab !== 'tabAI') return null; var c = { t: aiStr(l.t, 120), tab: l.tab }; if(typeof l.pane === 'string' && AI_PANES[l.pane]) c.pane = l.pane; ['duty', 'route', 'date', 'incident'].forEach(function(f){ if(typeof l[f] === 'string' || typeof l[f] === 'number') c[f] = aiStr(String(l[f]), 40); }); return c; }).filter(Boolean); });
     if(Array.isArray(a.fac)) o.fac = a.fac.slice(0, 8).map(function(f){ return f && typeof f.name === 'string' ? { name: aiStr(f.name, 80) } : null; }).filter(Boolean);
     if(Array.isArray(a.insights)) o.insights = a.insights.slice(0, 8).map(function(i){ return i && typeof i === 'object' ? { id: aiStr(i.id, 20), title: aiStr(i.title, 200), text: aiStr(i.text, 400), q: aiStr(i.q, 200), tab: AI_TABS[i.tab] ? i.tab : 'tabMyDuties', pane: AI_PANES[i.pane] ? i.pane : undefined, duty: typeof i.duty === 'string' ? aiStr(i.duty, 40) : undefined } : null; }).filter(Boolean);
+    o.acts = []; if(Array.isArray(a.acts)) o.acts = a.acts.slice(0, 6).map(function(x){
+      if(!x || typeof x !== 'object' || !/^(add|edit|delete)$/.test(x.kind) || !/^(duty|incident)$/.test(x.what)) return null;
+      var c = { kind: x.kind, what: x.what, t: aiStr(x.t, 160) };
+      if(x.kind !== 'add'){ if(typeof x.id !== 'string' || !/^[A-Za-z0-9_-]{1,60}$/.test(x.id)) return null; c.id = x.id; }
+      if(x.pre && typeof x.pre === 'object'){ var p = {}; if(/^\d{4}-\d{2}-\d{2}$/.test(x.pre.date)) p.date = x.pre.date; if(/^\d{3,4}[A-Za-z]?$/.test(x.pre.duty)) p.duty = x.pre.duty; if(/^([01]\d|2[0-3]):[0-5]\d$/.test(x.pre.start)) p.start = x.pre.start; if(/^([01]\d|2[0-3]):[0-5]\d$/.test(x.pre.end)) p.end = x.pre.end; c.pre = p; }
+      return c; }).filter(Boolean);
     if(a.clarify) o.clarify = true; if(a.error) o.error = true;
     o.meta = { intent: aiStr(a.meta && a.meta.intent, 30) };
     return o;
@@ -12182,6 +12284,7 @@ if(GARAGE_PACK){(function(){
     if(a.table && a.table.rows.length) h += '<div class="nsai-tbl"><table><thead><tr>' + a.table.head.map(function(x){ return '<th scope="col">' + aiEsc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + a.table.rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return i === 0 ? '<th scope="row" style="font-weight:600;color:inherit;text-transform:none;letter-spacing:0;font-size:13px">' + aiEsc(c) + '</th>' : '<td>' + aiEsc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     if(a.steps && a.steps.length) h += '<ul class="nsai-steps">' + a.steps.map(function(s){ return '<li><span>' + aiEsc(s.k) + (s.f ? ' — ' + aiEsc(s.f) : '') + '</span>' + (s.v != null ? '<b>' + aiEsc((s.v > 0 ? '+' : s.v < 0 ? '−' : '') + aiMoney(Math.abs(s.v))) + '</b>' : '') + '</li>'; }).join('') + '</ul>';
     if(a.fac && a.fac.length) h += a.fac.map(aiFacHtml).join('');
+    if(a.acts && a.acts.length) h += '<div class="nsai-links">' + a.acts.map(function(x){ return '<button type="button" class="nsai-link nsai-act" data-nsai-act="' + aiEsc(x.kind + '-' + x.what) + '"' + (x.id ? ' data-id="' + aiEsc(x.id) + '"' : '') + (x.pre ? ' data-pre="' + aiEsc(JSON.stringify(x.pre)) + '"' : '') + '>' + aiEsc(x.t) + ' →</button>'; }).join('') + '</div><p class="nsai-foot" style="margin:6px 0 0">Nothing is saved until you press Save in the form.</p>';
     if(a.list && a.list.length) h += '<div class="nsai-links">' + a.list.map(aiLinkHtml).join('') + '</div>';
     var why = [];
     if(a.understood) why.push('<p><b>Understood as:</b> ' + aiEsc(a.understood) + '</p>');
@@ -12229,7 +12332,12 @@ if(GARAGE_PACK){(function(){
     var tt = H.el.querySelector('[data-nsai-title]'); if(tt) tt.textContent = c ? c.title : 'New conversation';
     var note = H.el.querySelector('.nsai-limit'); if(note){ var lim = aiLimits(); note.innerHTML = lim.map(aiEsc).join('<br>'); note.hidden = !lim.length || H.kind !== 'panel'; }
     var ta = H.el.querySelector('textarea'), sb = H.el.querySelector('.nsai-send'), ok = aiCanSend(); if(ta){ ta.disabled = !ok; ta.placeholder = ok ? 'Ask about your duties, pay, routes, rota…' : 'This conversation is full — start a new one'; } if(sb) sb.disabled = !ok;
-    if(!c || !c.msgs.length) th.scrollTop = 0; else if(scroll || atBottom) th.scrollTop = th.scrollHeight;
+    if(!c || !c.msgs.length) th.scrollTop = 0;
+    else if(scroll || atBottom){
+      var us = th.querySelectorAll('.nsai-u'), lu = us[us.length - 1], as = th.querySelectorAll('.nsai-a'), la = as[as.length - 1];
+      if(scroll && lu && la && la.getBoundingClientRect().bottom - lu.getBoundingClientRect().top > th.clientHeight - 24) th.scrollTop += lu.getBoundingClientRect().top - th.getBoundingClientRect().top - 8;   /* long answer: show it from the question down */
+      else th.scrollTop = th.scrollHeight;
+    }
   }
   function aiRenderAll(scroll){ AIU.hosts.forEach(function(H){ if(H.el.isConnected) aiRenderHost(H, scroll); }); }
 
@@ -12257,6 +12365,23 @@ if(GARAGE_PACK){(function(){
     if(duty && tab === 'tabMyDuties') setTimeout(function(){ var ed = document.querySelector('#myDutiesView [data-edit="' + duty + '"]'), card = ed && ed.closest('.duty-card'); if(card){ var ps = document.getElementById('pastSection'); if(ps && ps.contains(card)) ps.classList.add('nsm-open'); card.classList.add('nsm-open'); card.scrollIntoView({ block: 'center', behavior: 'auto' }); card.style.outline = '3px solid var(--amber)'; setTimeout(function(){ card.style.outline = ''; }, 2400); } }, 60);
     if(date && tab === 'tabCalendar') setTimeout(function(){ try{ nscSelect(date); }catch(e){} }, 60);
   }
+  function aiAct(el){
+    var spec = el.getAttribute('data-nsai-act') || '', id = el.getAttribute('data-id'), pre = {}; try{ pre = JSON.parse(el.getAttribute('data-pre') || '{}') || {}; }catch(e){}
+    AIU.panelClose && AIU.panelClose(true);
+    function set(i, v){ var f = document.getElementById(i); if(!f || v == null) return; f.value = v; try{ f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); }catch(e){} }
+    setTimeout(function(){
+      if(spec === 'add-duty'){
+        openAdd();
+        if(pre.duty) set('f-dutynum', pre.duty);
+        if(/^\d{4}-\d{2}-\d{2}$/.test(pre.date || '')) set('f-date', pre.date);
+        if(pre.start) set('f-start', pre.start); if(pre.end) set('f-end', pre.end);
+        nssToast('Form opened. Check the details, then press Save. Nothing is saved yet.');
+      } else if(spec === 'edit-duty' || spec === 'delete-duty'){
+        if(!duties.some(function(d){ return d.id === id; })){ nssToast('That duty no longer exists.'); return; }
+        openEdit(id); nssToast(spec === 'delete-duty' ? 'Duty opened. Use Delete duty if you want to remove it; you will be asked to confirm.' : 'Duty opened. Change what you need, then press Save.');
+      } else if(spec === 'add-incident'){ try{ openIncidentModal(null); nssToast('Form opened. Nothing is saved until you press Save.'); }catch(e){ var b = document.getElementById('tabIncidents'); if(b) b.click(); } }
+    }, 60);
+  }
   function aiReveal(btn){
     var box = btn.closest('.nsai-fac'), code = box.querySelector('.nsai-code'), name = box.getAttribute('data-nsai-fac');
     if(!code.hidden){ code.hidden = true; code.innerHTML = ''; btn.textContent = 'Reveal code'; btn.setAttribute('aria-expanded', 'false'); return; }
@@ -12276,7 +12401,8 @@ if(GARAGE_PACK){(function(){
   document.addEventListener('click', function(e){
     var t = e.target, el;
     if(!t.closest || !t.closest('.nsai, .nsai-panel, #nsSettings, .nsai-fab')) return;
-    if((el = t.closest('[data-nsai-ask]'))){ var host = el.closest('.nsai, .nsai-panel'); aiSend(el.getAttribute('data-nsai-ask')); if(host){ var ta = host.querySelector('textarea'); if(ta) ta.focus({ preventScroll: true }); } return; }
+    if((el = t.closest('[data-nsai-ask]'))){ var host = el.closest('.nsai, .nsai-panel'); aiSend(el.getAttribute('data-nsai-ask')); if(host && window.innerWidth >= 700){ var ta = host.querySelector('textarea'); if(ta) ta.focus({ preventScroll: true }); } return; }
+    if((el = t.closest('[data-nsai-act]'))){ aiAct(el); return; }
     if((el = t.closest('[data-nsai-go]'))){ aiGo(el); return; }
     if((el = t.closest('[data-nsai-copycode]'))){ aiCopy(el.getAttribute('data-nsai-copycode')); return; }
     if((el = t.closest('[data-nsai-reveal]'))){ aiReveal(el); return; }
@@ -12329,7 +12455,13 @@ if(GARAGE_PACK){(function(){
       else if(e.target.closest('[data-nsai-pnew]')) aiNew();
       else if(e.target.closest('[data-nsai-pfull]')){ close(true); var b = document.getElementById('tabAI'); if(b) b.click(); }
     });
-    document.addEventListener('click', function(e){ if(p.classList.contains('open') && !e.target.closest('.nsai-panel, .nsai-fab') && !e.target.closest('.nss-ov')) close(true); });
+    document.addEventListener('click', function(e){
+      /* capture phase: decide before any handler re-renders the thread (a re-rendered chip is detached, which used to look like an outside tap) */
+      if(!p.classList.contains('open')) return; var t = e.target; if(!t || !t.isConnected || !t.closest) return;
+      var path = e.composedPath ? e.composedPath() : []; if(path.indexOf(p) >= 0 || path.indexOf(fab) >= 0) return;
+      if(t.closest('.nsai-panel, .nsai-fab, .nss-ov, .modal-backdrop, .nsm-bd')) return;
+      close(true);
+    }, true);
   }
   function aiFabSync(){ if(!AIU.fab) return; var on = document.getElementById('tabAI') && !document.getElementById('tabAI').classList.contains('active'); AIU.fab.classList.toggle('show', true); if(!on) AIU.panelClose && AIU.panelClose(true); }
 
@@ -12342,6 +12474,7 @@ if(GARAGE_PACK){(function(){
       + nssCard('Conversation history', 'Saved only on this device.', '<div class="nss-row"><span>Conversations</span><b>' + s.convs.length + ' of ' + AIU.maxC + '</b></div><div class="nss-row"><span>Approximate size</span><b>' + nssKB(kb) + '</b></div><p class="nss-note">Each conversation can hold up to ' + AIU.maxM + ' messages. Nothing is ever deleted automatically: you will see a warning as you approach a limit.</p><div class="nss-actions"><button type="button" class="nss-btn" data-nsai-clearall2' + (s.convs.length ? '' : ' disabled') + '>Delete all conversations…</button></div>')
       + nssCard('Backups', 'Off by default.', sw('backup', 'Include conversations in backups', 'When on, downloaded and sent backups also contain your Night Service AI conversations (the questions and answers shown on screen; never access codes). Off keeps them out. Older apps ignore this part of a backup.'));
   };
+  window.__nsaiReload = function(){ AIU.store = null; AIU.cur = null; try{ aiRenderAll(true); }catch(e){} };
   window.__nsaiBackup = function(){ if(!aiPrefs().backup) return undefined; var c = aiLoad().convs; return c.length ? JSON.parse(JSON.stringify(c)) : undefined; };
   window.__nsaiClean = aiCleanConvs;
   window.__nsaiRestore = function(list, replace){
@@ -12351,6 +12484,17 @@ if(GARAGE_PACK){(function(){
     s.convs.sort(function(x, y){ return (y.updated || '') < (x.updated || '') ? -1 : 1; }); if(!aiCur()) AIU.cur = null; aiSave(); aiRenderAll(true);
     return replace ? 'Night Service AI: ' + added + ' conversation' + (added === 1 ? '' : 's') + ' loaded' : 'Night Service AI: ' + added + ' conversation' + (added === 1 ? '' : 's') + ' added' + (skipped ? ', ' + skipped + ' skipped (limit of ' + AIU.maxC + ')' : '');
   };
+
+
+  /* ---- phone keyboard: pin the panel / page to the visual viewport while the on-screen keyboard is up (iOS keeps fixed elements on the layout viewport, which hides the composer) ---- */
+  function aiKb(){
+    var vv = window.visualViewport, root = document.documentElement; if(!vv || window.innerWidth >= 700){ root.classList.remove('nsai-kbd'); return; }
+    var ae = document.activeElement, inAi = ae && ae.tagName === 'TEXTAREA' && ae.closest && ae.closest('.nsai, .nsai-panel'), open = !!inAi && (window.innerHeight - vv.height) > 120;
+    root.style.setProperty('--nsai-vvh', Math.round(vv.height) + 'px'); root.style.setProperty('--nsai-vvt', Math.round(vv.offsetTop) + 'px');
+    var was = root.classList.contains('nsai-kbd'); root.classList.toggle('nsai-kbd', open);
+    if(open && !was){ var th = ae.closest('.nsai, .nsai-panel').querySelector('.nsai-thread'); if(th) setTimeout(function(){ th.scrollTop = th.scrollHeight; }, 60); }
+  }
+  AIU.kb = aiKb;
 
   /* ---- navigation entry + page ---- */
   function aiInit(){
@@ -12362,12 +12506,509 @@ if(GARAGE_PACK){(function(){
     VIEW_MAP.ai = { section: sec, tab: btn, title: 'Night Service AI' };
     btn.addEventListener('click', function(){ switchView('ai'); if(!sec.firstChild) aiBuildPage(); else aiRenderAll(true); setTimeout(function(){ var ta = sec.querySelector('textarea'); if(ta && window.innerWidth >= 700 && !window.__nsaiNoFocus) ta.focus({ preventScroll: true }); }, 30); });
     aiApplyPrefs(); aiBuildPage(); aiBuildPanel(); aiFabSync();
+    try{ if(window.visualViewport){ window.visualViewport.addEventListener('resize', aiKb); window.visualViewport.addEventListener('scroll', aiKb); } document.addEventListener('focusin', function(){ setTimeout(aiKb, 60); }); document.addEventListener('focusout', function(){ setTimeout(aiKb, 120); }); window.addEventListener('orientationchange', function(){ setTimeout(aiKb, 300); }); }catch(e){}
     new MutationObserver(aiFabSync).observe(btn, { attributes: true, attributeFilter: ['class'] });
   }
-  AI.ui = { send: aiSend, cur: aiCur, store: aiLoad, prefs: aiPrefs, limits: aiLimits, init: aiInit, answerText: aiAnswerText, clean: aiCleanConvs, caps: function(){ return { maxC: AIU.maxC, maxM: AIU.maxM }; }, setCur: function(id){ AIU.cur = id; aiRenderAll(true); }, reset: function(){ AIU.store = null; AIU.cur = null; aiRenderAll(true); }, panel: function(){ return AIU.panel; } };
+  AI.ui = { kb: function(){ aiKb(); }, send: aiSend, cur: aiCur, store: aiLoad, prefs: aiPrefs, limits: aiLimits, init: aiInit, answerText: aiAnswerText, clean: aiCleanConvs, caps: function(){ return { maxC: AIU.maxC, maxM: AIU.maxM }; }, setCur: function(id){ AIU.cur = id; aiRenderAll(true); }, reset: function(){ AIU.store = null; AIU.cur = null; aiRenderAll(true); }, panel: function(){ return AIU.panel; } };
   aiInit();
 
   window.__nsai = AI;
+})();
+/* ===== Night Service Cloud Sync — Phase 11 ===== */
+/* ===== Night Service Cloud Sync — Phase 11 engine (optional; inert until the user connects a cloud account; layout-independent) ===== */
+var SYNC = (function(){
+  var KEY = 'dublinbus_sync_v1', TRASH = 'dublinbus_sync_trash_v1', PRE = 'dublinbus_sync_prebackup_v1', LOCK = 'dublinbus_sync_lock';
+  var CATS = { duties: ['duties'], incidents: ['incidents'], payslips: ['payslips'], pay: ['profile', 'pay_settings', 'history'], extras: ['toilet_prefs', 'fav_routes', 'prefs'], ai: ['ai_conversations'] };
+  var CAT_LABEL = { duties: 'Duties', incidents: 'Incidents', payslips: 'Payslips', pay: 'Pay settings, profile and history', extras: 'Favourites and preferences', ai: 'Night Service AI conversations' };
+  var garageOk = !(window.__GARAGE && window.__GARAGE !== 'ringsend');
+  /* the app's key constants are assigned further down the file, so they are read lazily (keysReady) */
+  var COLS = {
+    duties: { key: '', kind: 'list' }, incidents: { key: '', kind: 'list' }, payslips: { key: '', kind: 'list' },
+    profile: { key: '', kind: 'single' }, pay_settings: { key: '', kind: 'single' }, history: { key: '', kind: 'single' },
+    toilet_prefs: { key: '', kind: 'single', merge: true }, fav_routes: { key: '', kind: 'array', merge: true }, prefs: { key: 'dublinbus_remindmins', kind: 'scalar' },
+    ai_conversations: { key: 'dublinbus_ai_conversations_v1', kind: 'ailist' }
+  };
+  var WATCH = {}, keysReady = false;
+  function initKeys(){ if(keysReady) return; if(typeof INCIDENTS_KEY !== 'string' || typeof PAYSLIP_KEY !== 'string' || typeof NST_KEY !== 'string' || typeof NSR_FAV_KEY !== 'string' || typeof PROFILE_KEY !== 'string') return; COLS.duties.key = STORAGE_KEY; COLS.incidents.key = INCIDENTS_KEY; COLS.payslips.key = PAYSLIP_KEY; COLS.profile.key = PROFILE_KEY; COLS.pay_settings.key = PAY_SETTINGS_KEY; COLS.history.key = HIST_KEY; COLS.toilet_prefs.key = NST_KEY; COLS.fav_routes.key = NSR_FAV_KEY; Object.keys(COLS).forEach(function(c){ WATCH[COLS[c].key] = c; }); keysReady = true; }
+  var S = null, busy = false, applying = false, timer = null, periodic = null, listeners = [], pendingN = 0, wrapped = false, lastScan = null, backoffUntil = 0, failN = 0, inFlight = null;
+  var _set = Storage.prototype.setItem, _rem = Storage.prototype.removeItem;
+
+  /* ---- small utils ---- */
+  function now(){ return Date.now(); }
+  function canon(v){ if(v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v); if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']'; return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}'; }
+  function hash(v){ var s = canon(v), h1 = 0xdeadbeef, h2 = 0x41c6ce57; for(var i = 0; i < s.length; i++){ var ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + '.' + s.length.toString(36); }
+  function rawGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function rawSet(k, v){ applying = true; try{ _set.call(localStorage, k, v); return true; }catch(e){ return false; }finally{ applying = false; } }
+  function rawRem(k){ applying = true; try{ _rem.call(localStorage, k); }catch(e){} finally{ applying = false; } }
+  function emit(){ listeners.forEach(function(f){ try{ f(); }catch(e){} }); }
+  function clone(o){ return o === undefined ? undefined : JSON.parse(JSON.stringify(o)); }
+
+  /* ---- persistent state ---- */
+  function fresh(){ return { v: 1, enabled: false, endpoint: '', token: '', accountId: '', deviceId: '', deviceName: '', cats: { duties: true, incidents: true, payslips: true, pay: true, extras: true, ai: false }, base: {}, cursor: 0, lastOk: 0, lastErr: '', errCode: '', conflicts: [], firstDone: false, held: null, revoked: false, allowDeletes: false, rescan: false, lastDevice: '' }; }
+  function load(){ initKeys(); if(S) return S; var o = null; try{ o = JSON.parse(rawGet(KEY) || 'null'); }catch(e){} S = fresh(); if(o && typeof o === 'object'){ Object.keys(o).forEach(function(k){ S[k] = o[k]; }); S.cats = Object.assign(fresh().cats, o.cats || {}); S.base = S.base || {}; S.conflicts = Array.isArray(S.conflicts) ? S.conflicts : []; } return S; }
+  function save(){ rawSet(KEY, JSON.stringify(S)); }
+  function catOn(c){ for(var k in CATS) if(CATS[k].indexOf(c) >= 0) return !!S.cats[k] && (c !== 'duties' || garageOk); return false; }
+  function enabledCols(){ return Object.keys(COLS).filter(catOn); }
+
+  /* ---- reading / writing the app's own storage ---- */
+  function readCol(c){   // -> {ok, map:{id:value}}; ok:false when storage is unreadable, so we never mistake it for "everything deleted"
+    var d = COLS[c], raw = rawGet(d.key), v;
+    if(raw === null || raw === undefined){ return { ok: true, map: {}, absent: true }; }
+    try{ v = JSON.parse(raw); }catch(e){ if(d.kind === 'scalar'){ v = raw; } else return { ok: false, map: {} }; }
+    var map = {};
+    if(d.kind === 'list'){ if(!Array.isArray(v)) return { ok: false, map: {} }; v.forEach(function(x){ if(x && typeof x === 'object' && x.id !== undefined && x.id !== '' && /^[A-Za-z0-9_.:-]{1,80}$/.test(String(x.id))) map[String(x.id)] = x; }); }
+    else if(d.kind === 'ailist'){ if(!v || !Array.isArray(v.convs)) return { ok: false, map: {} }; v.convs.forEach(function(x){ if(x && x.id && /^[A-Za-z0-9_.:-]{1,80}$/.test(String(x.id))) map[String(x.id)] = x; }); }
+    else if(d.kind === 'array'){ if(!Array.isArray(v)) return { ok: false, map: {} }; map.main = { list: v.slice() }; }
+    else if(d.kind === 'scalar'){ map.main = { v: String(v) }; }
+    else { if(!v || typeof v !== 'object' || Array.isArray(v)) return { ok: false, map: {} }; map.main = v; }
+    return { ok: true, map: map };
+  }
+  function writeCol(c, map){   // replace the local collection with this id->value map, preserving local order where possible
+    var d = COLS[c], ids = Object.keys(map), out;
+    if(d.kind === 'list'){
+      var cur = []; try{ cur = JSON.parse(rawGet(d.key) || '[]'); if(!Array.isArray(cur)) cur = []; }catch(e){ cur = []; }
+      var seen = {}; out = [];
+      cur.forEach(function(x){ if(x && x.id !== undefined && map[String(x.id)] && !seen[String(x.id)]){ out.push(map[String(x.id)]); seen[String(x.id)] = 1; } else if(x && (x.id === undefined || x.id === '' || !/^[A-Za-z0-9_.:-]{1,80}$/.test(String(x.id)))) out.push(x); });
+      ids.forEach(function(id){ if(!seen[id]) out.push(map[id]); });
+      return rawSet(d.key, JSON.stringify(out));
+    }
+    if(d.kind === 'ailist'){ out = ids.map(function(i){ return map[i]; }).sort(function(a, b){ return (b.updated || '') < (a.updated || '') ? -1 : 1; }); return rawSet(d.key, JSON.stringify({ v: 1, convs: out })); }
+    if(!map.main){ return true; }
+    if(d.kind === 'array') return rawSet(d.key, JSON.stringify(map.main.list || []));
+    if(d.kind === 'scalar') return rawSet(d.key, String(map.main.v));
+    return rawSet(d.key, JSON.stringify(map.main));
+  }
+  function pushTrash(c, id, val, why){ try{ var t = JSON.parse(rawGet(TRASH) || '[]'); if(!Array.isArray(t)) t = []; t.unshift({ c: c, id: id, d: val, at: now(), why: why }); t = t.filter(function(x){ return now() - x.at < 30 * 864e5; }).slice(0, 300); rawSet(TRASH, JSON.stringify(t)); }catch(e){} }
+
+  /* ---- diff against the last-synced state ---- */
+  function scan(){
+    var res = { cols: {}, pending: 0, deletions: {}, readFail: [] };
+    enabledCols().forEach(function(c){
+      var r = readCol(c); if(!r.ok){ res.readFail.push(c); return; }
+      var base = S.base[c] || {}, up = [], del = [], single = COLS[c].kind !== 'list' && COLS[c].kind !== 'ailist';
+      var conflictIds = {}; S.conflicts.forEach(function(k){ if(k.c === c) conflictIds[k.id] = 1; });
+      Object.keys(r.map).forEach(function(id){ if(conflictIds[id]) return; var h = hash(r.map[id]), b = base[id]; if(!b || b.del || b.h !== h) up.push({ id: id, h: h, base: b ? b.seq : 0 }); });
+      if(!single) Object.keys(base).forEach(function(id){ var b = base[id]; if(!b.del && !r.map[id] && !conflictIds[id]) del.push({ id: id, base: b.seq }); });
+      res.cols[c] = { map: r.map, up: up, del: del, nBase: Object.keys(base).filter(function(i){ return !base[i].del; }).length };
+      res.pending += up.length + del.length;
+    });
+    lastScan = res; pendingN = res.pending; return res;
+  }
+  function pendingCount(){ if(!S.enabled) return 0; try{ return scan().pending; }catch(e){ return pendingN; } }
+
+  /* ---- network ---- */
+  function api(method, path, body, auth){
+    var ep = String(S.endpoint || '').replace(/\/+$/, ''); if(!ep) return Promise.reject({ code: 'no_endpoint' });
+    var ctl = ('AbortController' in window) ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 25000);
+    var h = { 'content-type': 'application/json' }; if(auth !== false && S.token) h.authorization = 'Bearer ' + S.token;
+    return fetch(ep + path, { method: method, headers: h, body: body === undefined ? undefined : JSON.stringify(body), signal: ctl ? ctl.signal : undefined, cache: 'no-store', credentials: 'omit' }).then(function(r){
+      clearTimeout(to);
+      return r.text().then(function(t){ var j = null; try{ j = t ? JSON.parse(t) : null; }catch(e){} if(r.ok) return j; var err = { status: r.status, code: (j && j.error) || ('http_' + r.status), body: j }; throw err; });
+    }, function(){ clearTimeout(to); throw { code: 'offline', status: 0 }; });
+  }
+  function describe(e){
+    var m = { offline: 'Can\'t reach the cloud right now. Your changes are kept on this device and will sync when you\'re back online.', unauthorized: 'This device is no longer signed in to the cloud.', revoked: 'This device was removed from your cloud account.', rate_limited: 'Too many requests. Sync will retry shortly.', server_error: 'The cloud had a problem. Sync will retry.', http_503: 'The cloud is temporarily unavailable. Sync will retry.', bad_code: 'That code is wrong or has expired.', forbidden: 'The setup key was not accepted.', account_limit: 'This cloud already has the maximum number of accounts.', setup_disabled: 'Account creation is switched off on this cloud (no setup key has been set).', no_endpoint: 'Enter your Worker address first.', too_large: 'A record is too large to sync.' };
+    return m[e && e.code] || ('Something went wrong (' + ((e && (e.code || e.status)) || 'unknown') + ').');
+  }
+
+  /* ---- applying remote changes to this device ---- */
+  function formOpen(){ var m = document.getElementById('modalBackdrop'); return !!(m && m.classList.contains('open')); }
+  function refreshApp(touched){
+    try{ if(touched.duties){ loadDuties(); saveDuties_quiet(); } }catch(e){}
+    try{ if(touched.incidents) loadIncidents(); }catch(e){}
+    try{ HIST_PARSED = null; HIST_RAW = null; }catch(e){}
+    [function(){ renderPayHistory(); }, function(){ render(); }, function(){ renderIncidentsView(); }, function(){ renderProfileCard(); }, function(){ renderStatsView(); }, function(){ updateTopbarStats(); }, function(){ renderBackupNote(); }, function(){ scheduleReminders(); }].forEach(function(f){ try{ f(); }catch(e){} });
+    try{ if(touched.ai && window.__nsaiReload) window.__nsaiReload(); }catch(e){}
+    try{ if(typeof nssRefreshIf === 'function') nssRefreshIf(); }catch(e){}
+  }
+  function saveDuties_quiet(){ applying = true; try{ saveDuties(); }catch(e){} finally{ applying = false; } }
+  function natKey(d){ return [d.date, d.dutyNumber, d.start, d.end].join('|'); }
+
+  /* conflict helpers */
+  function addConflict(c, id, local, remote){
+    S.conflicts = S.conflicts.filter(function(k){ return !(k.c === c && k.id === id); });
+    S.conflicts.push({ c: c, id: id, local: local === undefined ? null : clone(local), remote: { d: remote.del ? null : clone(remote.d), h: remote.h, seq: remote.seq, del: remote.del ? 1 : 0, ts: remote.ts || 0 }, at: now() });
+  }
+  function mergeFor(c, local, remote){
+    if(c === 'toilet_prefs'){ try{ return nstMerge(local || nstPrefs(), remote).prefs; }catch(e){ return null; } }
+    if(c === 'fav_routes'){ var l = (local && local.list) || []; (remote.list || []).forEach(function(x){ if(l.indexOf(x) < 0) l.push(x); }); return { list: l.slice(0, 60) }; }
+    return null;
+  }
+
+  /* ---- one sync cycle ---- */
+  function lockTake(){ try{ var o = JSON.parse(rawGet(LOCK) || 'null'); if(o && now() - o.t < 60000 && o.id !== tabId) return false; rawSet(LOCK, JSON.stringify({ t: now(), id: tabId })); return true; }catch(e){ return true; } }
+  function lockDrop(){ try{ var o = JSON.parse(rawGet(LOCK) || 'null'); if(o && o.id === tabId) rawRem(LOCK); }catch(e){} }
+  var tabId = Math.random().toString(36).slice(2);
+
+  function pull(opts){
+    opts = opts || {}; var touched = {}, changedCols = {}, changes = 0, working = {};
+    function wk(c){ if(!working[c]){ var r = readCol(c); working[c] = r.ok ? { map: r.map, dirty: false, ok: true } : { ok: false, map: {} }; } return working[c]; }
+    function loop(){
+      return api('GET', '/v1/changes?since=' + S.cursor).then(function(res){
+        var lastSeq = S.cursor;
+        (res.records || []).forEach(function(r){
+          lastSeq = Math.max(lastSeq, r.seq);
+          if(!COLS[r.c] || !catOn(r.c)) return;
+          var w = wk(r.c); if(!w.ok) return;
+          var base = (S.base[r.c] = S.base[r.c] || {}), b = base[r.id], lv = w.map[r.id], lh = lv ? hash(lv) : null, single = COLS[r.c].kind !== 'list' && COLS[r.c].kind !== 'ailist';
+          var remote = { d: r.d, h: r.h, seq: r.seq, del: !!r.del, ts: r.ts };
+          if(!remote.del && lv && lh === hash(r.d)){ base[r.id] = { h: lh, seq: r.seq }; return; }                         // identical already
+          if(remote.del && !lv){ base[r.id] = { del: 1, seq: r.seq }; return; }
+          if(opts.restore && opts.restore[r.c] && !lv && !remote.del){ w.map[r.id] = r.d; w.dirty = true; base[r.id] = { h: hash(r.d), seq: r.seq }; touched[r.c] = 1; changes++; return; }
+          if(b && !remote.del && !b.del && b.h === r.h){ b.seq = r.seq; return; }   // echo of what we already have (or pushed): nothing new from the cloud
+          if(b && b.del && remote.del){ b.seq = r.seq; return; }
+          var localChanged = lv ? (!b || b.del || b.h !== lh) : false, localDeleted = !lv && b && !b.del && !single;
+          if(!lv && !localDeleted && !remote.del){   // brand-new here
+            if(r.c === 'duties' && opts.adopt){   // first sync: identical duty already here under another id -> adopt the cloud id (links are re-pointed), never duplicate
+              var nk = natKey(r.d), twin = null; Object.keys(w.map).forEach(function(id){ var x = w.map[id]; if(!twin && id !== r.id && natKey(x) === nk && !(S.base.duties && S.base.duties[id])) twin = id; });
+              if(twin){ var ow = w.map[twin]; delete w.map[twin]; w.map[r.id] = r.d; w.dirty = true; base[r.id] = { h: hash(r.d), seq: r.seq }; opts.adopted = (opts.adopted || 0) + 1; var iw = wk('incidents'); if(iw.ok) Object.keys(iw.map).forEach(function(k){ if(iw.map[k] && iw.map[k].dutyId === twin){ iw.map[k] = Object.assign({}, iw.map[k], { dutyId: r.id }); iw.dirty = true; } }); touched.duties = 1; touched.incidents = 1; changes++; return; }
+            }
+            w.map[r.id] = r.d; w.dirty = true; base[r.id] = { h: hash(r.d), seq: r.seq }; touched[r.c] = 1; changes++; return;
+          }
+          if(!localChanged && !localDeleted){   // we hadn't touched it: take the cloud version
+            if(remote.del){ pushTrash(r.c, r.id, lv, 'deleted on another device'); delete w.map[r.id]; base[r.id] = { del: 1, seq: r.seq }; }
+            else { w.map[r.id] = r.d; base[r.id] = { h: hash(r.d), seq: r.seq }; }
+            w.dirty = true; touched[r.c] = 1; changes++; return;
+          }
+          if(localDeleted && remote.del){ base[r.id] = { del: 1, seq: r.seq }; return; }
+          if(COLS[r.c].merge && lv && !remote.del){ var mg = mergeFor(r.c, lv, r.d); if(mg){ w.map[r.id] = mg; w.dirty = true; base[r.id] = { h: r.h, seq: r.seq }; if(hash(mg) === hash(r.d)) base[r.id].h = hash(mg); touched[r.c] = 1; changes++; return; } }
+          if(r.c === 'prefs' && lv && !remote.del){ w.map[r.id] = r.d; w.dirty = true; base[r.id] = { h: hash(r.d), seq: r.seq }; touched[r.c] = 1; return; }
+          addConflict(r.c, r.id, lv || null, remote);   // both sides changed: never overwrite silently
+        });
+        S.cursor = res.more ? res.cursor : Math.max(res.cursor || 0, lastSeq);
+        if(res.more) return loop();
+      });
+    }
+    return loop().then(function(){
+      var any = false;
+      Object.keys(working).forEach(function(c){ var w = working[c]; if(w.ok && w.dirty){ any = true; if(!writeCol(c, w.map)) throw { code: 'storage_full' }; } });
+      if(any){ if(formOpen()){ S.rescan = true; } refreshApp(touched); }
+      return changes;
+    });
+  }
+
+  function pushAll(scanRes){
+    var held = null, jobs = [];
+    Object.keys(scanRes.cols).forEach(function(c){
+      var x = scanRes.cols[c], delOk = S.allowDeletes || !(x.del.length > 5 && x.nBase && x.del.length / x.nBase > 0.3);
+      if(!delOk){ held = held || {}; held[c] = x.del.length; }
+      x.up.forEach(function(u){ jobs.push({ c: c, id: u.id, h: u.h, base: u.base, d: x.map[u.id] }); });
+      if(delOk) x.del.forEach(function(u){ jobs.push({ c: c, id: u.id, h: 'del', base: u.base, del: 1 }); });
+    });
+    S.held = held;
+    var i = 0, sent = 0;
+    function next(){
+      if(i >= jobs.length) return Promise.resolve(sent);
+      var batch = [], size = 0;
+      while(i < jobs.length && batch.length < 40 && size < 300000){ var j = jobs[i++], rec = { c: j.c, id: j.id, h: j.h, base: j.base }; if(j.del) rec.del = 1; else rec.d = j.d; size += JSON.stringify(rec).length; batch.push(rec); }
+      return api('PUT', '/v1/records', { records: batch }).then(function(res){
+        var cursorFloor = null;
+        (res.results || []).forEach(function(r, k){
+          var sent0 = batch[k], base = (S.base[r.c] = S.base[r.c] || {});
+          if(r.status === 'ok' || r.status === 'same'){ base[r.id] = sent0.del ? { del: 1, seq: r.seq || 0 } : { h: sent0.h, seq: r.seq || 0 }; sent++; }
+          else if(r.status === 'conflict'){ var srv = r.server || {}; var lv = sent0.del ? null : sent0.d; addConflict(r.c, r.id, lv, { d: srv.d, h: srv.h, seq: srv.seq, del: !!srv.del }); }
+          else if(r.status === 'too_large'){ S.lastErr = 'A record is too large to sync.'; S.errCode = 'too_large'; }
+        });
+        return next();
+      });
+    }
+    return next();
+  }
+
+  function sync(reason){
+    load();
+    if(!S.enabled || !S.token) return Promise.resolve({ skipped: 'off' });
+    if(!S.firstDone && reason !== 'forced') return Promise.resolve({ skipped: 'first sync not chosen yet' });   // never copy anything before the user has chosen how to combine
+    if(busy) return inFlight || Promise.resolve({ skipped: 'busy' });
+    if(!navigator.onLine && reason !== 'manual'){ emit(); return Promise.resolve({ skipped: 'offline' }); }
+    if(reason !== 'manual' && reason !== 'forced' && now() < backoffUntil) return Promise.resolve({ skipped: 'backoff' });
+    if(!lockTake()) return Promise.resolve({ skipped: 'other tab' });
+    busy = true; S.syncing = true; emit();
+    inFlight = Promise.resolve().then(function(){
+      return pull({ restore: S.restore || null, adopt: !!S.adoptNext }).then(function(){ S.restore = null; return pushAll(scan()); });
+    }).then(function(n){
+      if(S.rescan && !formOpen()){ S.rescan = false; }
+      S.lastOk = now(); S.lastErr = ''; S.errCode = ''; failN = 0; backoffUntil = 0; S.allowDeletes = false;
+      if(S.held) S.errCode = 'held';
+      return { ok: true, pushed: n };
+    }).catch(function(e){
+      var code = e && e.code;
+      if(code === 'revoked' || code === 'unauthorized'){ S.revoked = true; S.enabled = false; S.token = ''; S.lastErr = describe({ code: 'revoked' }); S.errCode = 'revoked'; }
+      else { S.lastErr = describe(e); S.errCode = code || 'error'; failN++; backoffUntil = now() + Math.min(15 * 60000, 5000 * Math.pow(2, Math.min(failN, 8))); }
+      return { ok: false, error: code };
+    }).then(function(r){ busy = false; S.syncing = false; inFlight = null; lockDrop(); save(); lastScan = null; pendingN = pendingCount(); emit(); return r; });
+    return inFlight;
+  }
+
+  /* ---- triggers ---- */
+  var scanT = null;
+  function onLocal(){ if(!S || !S.enabled || applying) return; if(timer) clearTimeout(timer); timer = setTimeout(function(){ timer = null; pendingN = pendingCount(); emit(); sync('change'); }, 3000); if(scanT) clearTimeout(scanT); scanT = setTimeout(function(){ scanT = null; pendingN = pendingCount(); emit(); }, 150); }
+  function wrap(){
+    if(wrapped) return; wrapped = true;
+    Storage.prototype.setItem = function(k, v){ var r = _set.apply(this, arguments); try{ if(this === window.localStorage && WATCH[k]) onLocal(); }catch(e){} return r; };
+    Storage.prototype.removeItem = function(k){ var r = _rem.apply(this, arguments); try{ if(this === window.localStorage && WATCH[k]) onLocal(); }catch(e){} return r; };
+  }
+  function start(){
+    load(); if(!S.enabled) return; wrap();
+    if(!periodic) periodic = setInterval(function(){ if(document.visibilityState !== 'hidden') sync('periodic'); }, 5 * 60000);
+    window.addEventListener('online', function(){ if(S.enabled) sync('online'); });
+    document.addEventListener('visibilitychange', function(){ if(S.enabled && document.visibilityState === 'visible' && now() - (S.lastOk || 0) > 60000) sync('visible'); });
+    setTimeout(function(){ sync('open'); }, 1500);
+  }
+  var started = false;
+  function begin(){ if(started) return; started = true; start(); }
+
+  /* ---- account flows ---- */
+  function setAuth(r, endpoint){ S.endpoint = endpoint; S.token = r.device_token; S.accountId = r.account_id; S.deviceId = r.device_id; S.revoked = false; S.enabled = true; S.cursor = 0; S.base = {}; S.conflicts = []; S.firstDone = false; S.lastErr = ''; S.errCode = ''; S.held = null; save(); started = false; begin(); }
+  function cleanEp(ep){ ep = String(ep || '').trim().replace(/\/+$/, ''); if(!/^https:\/\/[^\s/]+(\/.*)?$/.test(ep) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(ep)) throw { code: 'bad_endpoint' }; return ep; }
+  var API = {
+    state: function(){ return load(); },
+    garageOk: garageOk, CATS: CATS, CAT_LABEL: CAT_LABEL,
+    on: function(f){ listeners.push(f); }, off: function(f){ listeners = listeners.filter(function(x){ return x !== f; }); },
+    status: function(){
+      load(); var n = S.enabled ? pendingN : 0, conf = S.conflicts.length;
+      var st = !S.enabled ? (S.revoked ? 'attention' : 'off') : !S.firstDone ? 'attention' : S.syncing ? 'syncing' : (conf || S.held || (S.errCode && S.errCode !== 'offline' && S.errCode !== 'held' && S.lastErr)) ? 'attention' : (!navigator.onLine || S.errCode === 'offline') ? 'offline' : n > 0 ? 'pending' : 'synced';
+      return { state: st, pending: n, conflicts: conf, held: S.held, lastOk: S.lastOk, error: S.lastErr, errCode: S.errCode, revoked: S.revoked, enabled: S.enabled, online: navigator.onLine };
+    },
+    syncNow: function(){ if(!S.enabled) return Promise.resolve({ skipped: 'off' }); return sync('manual'); },
+    createAccount: function(o){ load(); var ep; try{ ep = cleanEp(o.endpoint); }catch(e){ return Promise.reject({ code: 'bad_endpoint' }); } S.endpoint = ep; return api('POST', '/v1/account', { setup_key: o.setupKey, device_name: o.deviceName || 'This device' }, false).then(function(r){ setAuth(r, ep); S.deviceName = o.deviceName || ''; save(); return { recovery_code: r.recovery_code }; }); },
+    joinWithCode: function(o){ load(); var ep; try{ ep = cleanEp(o.endpoint); }catch(e){ return Promise.reject({ code: 'bad_endpoint' }); } S.endpoint = ep; return api('POST', '/v1/pair/claim', { code: o.code, device_name: o.deviceName || 'New device' }, false).then(function(r){ setAuth(r, ep); S.deviceName = o.deviceName || ''; save(); return {}; }); },
+    recover: function(o){ load(); var ep; try{ ep = cleanEp(o.endpoint); }catch(e){ return Promise.reject({ code: 'bad_endpoint' }); } S.endpoint = ep; return api('POST', '/v1/recover', { recovery_code: o.code, device_name: o.deviceName || 'Recovered device', revoke_others: !!o.revokeOthers }, false).then(function(r){ setAuth(r, ep); S.deviceName = o.deviceName || ''; save(); return {}; }); },
+    summary: function(){ return api('GET', '/v1/summary'); },
+    localCounts: function(){ var o = {}; enabledCols().forEach(function(c){ var r = readCol(c); if(r.ok){ var n = Object.keys(r.map).length; if(n) o[c] = n; } }); return o; },
+    firstSync: function(mode){   // 'merge' | 'cloud' (replace this device) | 'local' (replace cloud)
+      load(); if(!S.enabled) return Promise.reject({ code: 'off' });
+      safetyCopy('before first sync (' + mode + ')');
+      if(mode === 'cloud'){ enabledCols().forEach(function(c){ var r = readCol(c); if(r.ok) Object.keys(r.map).forEach(function(id){ if(COLS[c].kind === 'list' || COLS[c].kind === 'ailist') pushTrash(c, id, r.map[id], 'replaced by cloud copy'); }); writeColEmpty(c); }); S.base = {}; S.cursor = 0; S.firstDone = true; save(); refreshApp({ duties: 1, incidents: 1, ai: 1 }); return sync('forced'); }
+      if(mode === 'local'){ S.base = {}; S.cursor = 0; S.firstDone = true; S.allowDeletes = true; save();
+        var seen = [], since = 0;
+        var loopAll = function(){ return api('GET', '/v1/changes?since=' + since).then(function(res){ (res.records || []).forEach(function(r){ if(!COLS[r.c] || !catOn(r.c)) return; var b = (S.base[r.c] = S.base[r.c] || {}); b[r.id] = r.del ? { del: 1, seq: r.seq } : { h: 'stale', seq: r.seq }; }); since = res.cursor || since; if(res.more) return loopAll(); S.cursor = since; save(); }); };
+        return loopAll().then(function(){ return sync('forced'); }); }
+      S.adoptNext = true; S.firstDone = true; S.cursor = 0; save(); return sync('forced').then(function(r){ S.adoptNext = false; save(); return r; });
+    },
+    setCat: function(k, on){ load(); S.cats[k] = !!on; save(); if(S.enabled) onLocal(); emit(); },
+    resolve: function(i, choice){
+      load(); var k = S.conflicts[i]; if(!k) return Promise.resolve();
+      var base = (S.base[k.c] = S.base[k.c] || {});
+      if(choice === 'cloud'){   // keep the cloud version, set the other aside
+        if(k.local) pushTrash(k.c, k.id, k.local, 'replaced by cloud version');
+        var r = readCol(k.c); if(r.ok){ if(k.remote.del) delete r.map[k.id]; else r.map[k.id] = k.remote.d; writeCol(k.c, r.map); }
+        base[k.id] = k.remote.del ? { del: 1, seq: k.remote.seq } : { h: hash(k.remote.d), seq: k.remote.seq }; S.conflicts.splice(i, 1); save(); refreshApp(tchd(k.c)); emit(); return sync('forced');
+      }
+      if(choice === 'local'){   // keep this device: push over the cloud version knowingly
+        base[k.id] = { h: '#', seq: k.remote.seq }; if(!k.local){ base[k.id] = { h: '#', seq: k.remote.seq }; }
+        S.conflicts.splice(i, 1); S.allowDeletes = !k.local || S.allowDeletes; save(); emit(); return sync('forced');
+      }
+      return Promise.resolve();
+    },
+    allowHeld: function(){ load(); S.allowDeletes = true; S.held = null; save(); return sync('forced'); },
+    restoreHeld: function(){ load(); if(!S.held) return Promise.resolve(); S.restore = {}; Object.keys(S.held).forEach(function(c){ S.restore[c] = true; }); S.cursor = 0; S.held = null; save(); return sync('forced'); },
+    devices: function(){ return api('GET', '/v1/devices'); },
+    revoke: function(id){ return api('DELETE', '/v1/devices/' + encodeURIComponent(id)).then(function(r){ if(r.self){ return API.localDisconnect(); } return r; }); },
+    pairCode: function(){ return api('POST', '/v1/pair/create', {}); },
+    regenRecovery: function(){ return api('POST', '/v1/recovery/regenerate', {}); },
+    importKeys: function(){ return api('GET', '/v1/import-keys'); },
+    createImportKey: function(label){ return api('POST', '/v1/import-keys', { label: label || 'Import key' }); },
+    revokeImportKey: function(id){ return api('DELETE', '/v1/import-keys/' + encodeURIComponent(id)); },
+    snapshots: function(){ return api('GET', '/v1/snapshots'); },
+    snapshot: function(day){ return api('GET', '/v1/snapshots/' + encodeURIComponent(day)); },
+    deleted: function(){ return api('GET', '/v1/deleted'); },
+    localTrash: function(){ try{ var t = JSON.parse(rawGet(TRASH) || '[]'); return Array.isArray(t) ? t : []; }catch(e){ return []; } },
+    restoreLocal: function(i){ var t = API.localTrash(), x = t[i]; if(!x) return false; var r = readCol(x.c); if(!r.ok) return false; r.map[x.id] = x.d; writeCol(x.c, r.map); t.splice(i, 1); rawSet(TRASH, JSON.stringify(t)); refreshApp(tchd(x.c)); if(S.enabled) onLocal(); return true; },
+    restoreDeleted: function(c, id, d){ if(!COLS[c]) return false; var r = readCol(c); if(!r.ok) return false; r.map[id] = d; writeCol(c, r.map); refreshApp(tchd(c)); if(S.enabled) onLocal(); return true; },
+    snapshotPlan: function(day){ return API.snapshot(day).then(function(s){ var recs = []; (s.chunks || []).forEach(function(ch){ recs = recs.concat(ch); }); var by = {}; recs.forEach(function(r){ if(!r.del && COLS[r.c] && catOn(r.c)) (by[r.c] = by[r.c] || {})[r.id] = r.d; }); var cur = {}, diff = {}; Object.keys(by).concat(enabledCols()).forEach(function(c){ if(diff[c]) return; var rr = readCol(c); var lm = rr.ok ? rr.map : {}, sm = by[c] || {}; var add = 0, chg = 0, rem = 0; Object.keys(sm).forEach(function(id){ if(!lm[id]) add++; else if(hash(lm[id]) !== hash(sm[id])) chg++; }); if(COLS[c].kind === 'list' || COLS[c].kind === 'ailist') Object.keys(lm).forEach(function(id){ if(!sm[id]) rem++; }); diff[c] = { add: add, change: chg, remove: rem, snap: Object.keys(sm).length, local: Object.keys(lm).length }; }); return { day: day, by: by, diff: diff }; }); },
+    snapshotApply: function(plan){ load(); safetyCopy('before restoring snapshot ' + plan.day); Object.keys(plan.diff).forEach(function(c){ if(!catOn(c)) return; var sm = plan.by[c] || {}; var rr = readCol(c); if(rr.ok) Object.keys(rr.map).forEach(function(id){ if(!sm[id] && (COLS[c].kind === 'list' || COLS[c].kind === 'ailist')) pushTrash(c, id, rr.map[id], 'removed by snapshot restore'); }); if(Object.keys(sm).length || COLS[c].kind === 'list' || COLS[c].kind === 'ailist') writeCol(c, sm); }); refreshApp({ duties: 1, incidents: 1, ai: 1 }); S.allowDeletes = true; save(); return sync('forced'); },
+    prebackup: function(){ try{ return JSON.parse(rawGet(PRE) || 'null'); }catch(e){ return null; } },
+    restorePrebackup: function(){ var p = API.prebackup(); if(!p) return false; Object.keys(p.keys).forEach(function(k){ if(p.keys[k] === null) rawRem(k); else rawSet(k, p.keys[k]); }); refreshApp({ duties: 1, incidents: 1, ai: 1 }); if(S.enabled) onLocal(); return true; },
+    localDisconnect: function(){ load(); S.enabled = false; S.token = ''; S.base = {}; S.cursor = 0; S.conflicts = []; S.held = null; S.firstDone = false; S.revoked = false; S.lastErr = ''; S.errCode = ''; save(); emit(); return Promise.resolve({ ok: true }); },
+    disconnect: function(){ return API.localDisconnect(); },
+    deleteCloud: function(){ return api('POST', '/v1/account/delete', { confirm: 'DELETE' }).then(function(){ return API.localDisconnect(); }); },
+    dismissRevoked: function(){ load(); S.revoked = false; S.lastErr = ''; S.errCode = ''; save(); emit(); },
+    pendingCount: pendingCount, scan: scan, hash: hash, _readCol: readCol
+  };
+  function tchd(c){ var t = {}; if(c === 'duties') t.duties = 1; if(c === 'incidents') t.incidents = 1; if(c === 'ai_conversations') t.ai = 1; return t; }
+  function writeColEmpty(c){ var d = COLS[c]; if(d.kind === 'list') rawSet(d.key, '[]'); else if(d.kind === 'ailist') rawSet(d.key, JSON.stringify({ v: 1, convs: [] })); }
+  function safetyCopy(why){ var keys = {}; Object.keys(COLS).forEach(function(c){ var k = COLS[c].key; keys[k] = rawGet(k); }); rawSet(PRE, JSON.stringify({ at: now(), why: why, keys: keys })); }
+  setTimeout(begin, 0);
+  return API;
+})();
+window.__nsync = SYNC;
+
+(function(){
+  if(document.documentElement.getAttribute('data-layout') !== 'dash') return;
+  /* ---- Cloud sync UI (Layout 3 only): Settings → Cloud sync, status chip, wizards ---- */
+  var SY = window.__nsync, U = { mode: 'first', ep: '', name: '', devs: null, keys: null, snaps: null, del: null, busy: '', msg: '', pair: null, show: {}, fsMode: '' };
+  try{ U.ep = (SY.state().endpoint || ''); U.name = SY.state().deviceName || ''; }catch(e){}
+  function E(s){ return escapeHtml(String(s === undefined || s === null ? '' : s)); }
+  function ago(t){ if(!t) return 'never'; var s = Math.round((Date.now() - t) / 1000); if(s < 45) return 'just now'; if(s < 3600) return Math.round(s / 60) + ' min ago'; if(s < 86400) return Math.round(s / 3600) + ' h ago'; return new Date(t).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' }); }
+  function when(t){ return t ? new Date(t).toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'; }
+  function errText(e){ return (e && e.code === 'bad_endpoint') ? 'Enter the full https:// address of your Worker.' : describeErr(e); }
+  function describeErr(e){ var m = { offline: 'Can\'t reach the cloud right now.', bad_code: 'That code is wrong or has expired.', forbidden: 'The setup key was not accepted.', account_limit: 'This cloud already has the maximum number of accounts.', setup_disabled: 'Account creation is switched off on this cloud (no setup key has been set).', rate_limited: 'Too many attempts. Wait a few minutes and try again.', no_endpoint: 'Enter your Worker address first.', revoked: 'This device was removed from the account.', unauthorized: 'This device is not signed in.' }; return m[e && e.code] || ('Something went wrong (' + ((e && (e.code || e.status)) || 'unknown') + ').'); }
+  var LBL = { duties: 'Duties', incidents: 'Incidents', payslips: 'Payslips', profile: 'Profile', pay_settings: 'Pay settings', history: 'Pay history', toilet_prefs: 'Toilet notes', fav_routes: 'Favourite routes', prefs: 'Preferences', ai_conversations: 'AI conversations' };
+  function recLabel(c, d){
+    if(!d) return '<i>deleted</i>';
+    if(c === 'duties') return 'Duty ' + E(d.dutyNumber || '—') + ' · ' + E(d.date || '') + ' · ' + E(d.start || '') + '–' + E(d.end || '') + (d.notes ? ' · “' + E(String(d.notes).slice(0, 40)) + '”' : '');
+    if(c === 'incidents') return E((d.type || 'Incident') + ' · ' + (d.date || '') + ' · ' + String(d.desc || d.notes || '').slice(0, 50));
+    if(c === 'payslips') return 'Week from ' + E(d.start || '');
+    if(c === 'ai_conversations') return E(d.title || 'Conversation');
+    return Object.keys(d).slice(0, 4).map(function(k){ var v = d[k]; return E(k) + ': ' + E(typeof v === 'object' ? '…' : String(v).slice(0, 24)); }).join(' · ');
+  }
+  function stLabel(s){ return { off: 'Off', synced: 'Synced', syncing: 'Syncing…', pending: 'Changes waiting', offline: 'Offline — changes waiting', attention: 'Needs attention' }[s.state] || s.state; }
+  function pill(s){ return '<span class="nsy-pill ' + s.state + '" role="status"><i></i>' + E(stLabel(s)) + '</span>'; }
+
+  /* ---------- panel ---------- */
+  window.__nsyncSettings = function(){
+    var st = SY.state(), s = SY.status(), h = '';
+    h += nssCard('Cloud sync', 'Optional. Off by default. Your records always stay on this device first; sync only adds a private copy you control.',
+      '<div class="nsy-status">' + pill(s) + '<span class="nsy-meta">Last successful sync: <b>' + E(ago(st.lastOk)) + '</b></span>' + (st.enabled ? '<span class="nsy-meta">Pending changes: <b>' + s.pending + '</b></span>' : '') + '</div>'
+      + (s.error ? '<p class="nsy-err" role="alert">' + E(s.error) + '</p>' : '')
+      + (st.revoked ? '<p class="nsy-err" role="alert">This device was removed from your cloud account. Your records on this device are untouched. You can connect again below.</p><div class="nss-actions"><button type="button" class="nss-btn" data-nsy="dismissrev">OK</button></div>' : '')
+      + (st.enabled ? '<div class="nss-actions"><button type="button" class="nss-btn primary" data-nsy="syncnow"' + (s.state === 'syncing' ? ' disabled' : '') + '>Sync now</button></div>' : ''));
+    if(!st.enabled) { h += connectCard(); return h; }
+    if(!st.firstDone) h += firstSyncCard();
+    if(st.held){ var n = 0; Object.keys(st.held).forEach(function(c){ n += st.held[c]; }); h += nssCard('Deletions on hold', 'Sync paused sending deletions so nothing is lost by accident.', '<p class="nss-note">' + n + ' records disappeared from this device at once (' + Object.keys(st.held).map(function(c){ return E(LBL[c] || c); }).join(', ') + '). They are still safe in the cloud and nothing has been deleted there.</p><div class="nss-actions"><button type="button" class="nss-btn primary" data-nsy="restoreheld">Bring them back from the cloud</button><button type="button" class="nss-btn" data-nsy="allowheld">These deletions are intended</button></div>', 'nsy-warn'); }
+    if(st.conflicts.length) h += nssCard('Conflicts to review (' + st.conflicts.length + ')', 'The same record was changed on two devices. Nothing was overwritten.', st.conflicts.map(function(k, i){ return '<div class="nsy-conf"><b>' + E(LBL[k.c] || k.c) + '</b><div class="nsy-two"><div><small>This device</small><p>' + recLabel(k.c, k.local) + '</p></div><div><small>Cloud (' + E(when(k.remote.ts)) + ')</small><p>' + recLabel(k.c, k.remote.d) + (k.remote.del ? '' : '') + '</p></div></div><div class="nss-actions sm"><button type="button" class="nss-btn" data-nsy-res="' + i + ':local">Keep this device</button><button type="button" class="nss-btn" data-nsy-res="' + i + ':cloud">Keep cloud</button></div></div>'; }).join('') + '<p class="nss-note">The version you don\'t keep is set aside and can be restored for 30 days. “Decide later” = leave it here; sync carries on with everything else.</p>', 'nsy-warn');
+    h += nssCard('What to sync', 'Switch categories on or off. Turning one off stops syncing it; nothing is deleted.', Object.keys(SY.CATS).map(function(k){ var on = !!st.cats[k], dis = (k === 'duties' && !SY.garageOk); return '<div class="nsai-set"><span><b>' + E(SY.CAT_LABEL[k]) + '</b><small>' + (k === 'ai' ? 'Off by default. Conversations can hold personal questions.' : dis ? 'Not available for a non-Ringsend garage store.' : '') + '</small></span><button type="button" role="switch" class="nsai-sw" aria-checked="' + (on && !dis ? 'true' : 'false') + '" aria-label="' + E(SY.CAT_LABEL[k]) + '" data-nsy-cat="' + k + '"' + (dis ? ' disabled' : '') + '>' + (on && !dis ? 'On' : 'Off') + '</button></div>'; }).join(''));
+    h += devicesCard() + recoveryCard() + snapshotsCard() + deletedCard() + importCard();
+    h += nssCard('Disconnect', 'Stops syncing on this device. Your records stay here exactly as they are.', '<div class="nss-actions"><button type="button" class="nss-btn" data-nsy="disconnect">Disconnect this device</button><button type="button" class="nss-btn danger" data-nsy="deletecloud">Delete my cloud data…</button></div>');
+    return h;
+  };
+  function connectCard(){
+    var m = U.mode, tabs = [['first', 'First device'], ['join', 'Add with pairing code'], ['recover', 'Recovery code']];
+    var f = '<label class="nsy-f"><span>Worker address</span><input type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" data-nsy-in="ep" placeholder="https://nightservice-sync.yourname.workers.dev" value="' + E(U.ep) + '"></label>'
+      + '<label class="nsy-f"><span>Name for this device</span><input type="text" autocomplete="off" maxlength="40" data-nsy-in="name" placeholder="e.g. iPhone 14" value="' + E(U.name) + '"></label>';
+    if(m === 'first') f += '<label class="nsy-f"><span>Setup key</span><input type="password" autocomplete="off" data-nsy-in="skey" placeholder="The key you set with wrangler secret put SETUP_KEY"></label><p class="nss-note">Only needed once, to create your account. It is sent over HTTPS and never stored on this device.</p><div class="nss-actions"><button type="button" class="nss-btn primary" data-nsy="create">Create my cloud account</button></div>';
+    if(m === 'join') f += '<label class="nsy-f"><span>8-digit pairing code</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-nsy-in="pcode" placeholder="from Settings → Cloud sync → Add a device"></label><div class="nss-actions"><button type="button" class="nss-btn primary" data-nsy="join">Connect this device</button></div>';
+    if(m === 'recover') f += '<label class="nsy-f"><span>Recovery code</span><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-nsy-in="rcode" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"></label><label class="nsy-ck"><input type="checkbox" data-nsy-in="revoke"> Sign out all my other devices</label><div class="nss-actions"><button type="button" class="nss-btn primary" data-nsy="recover">Recover</button></div>';
+    return nssCard('Connect', 'Choose how to connect. You need your own Worker address (see the deployment guide).', '<div class="nsy-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (m === t[0]) + '" data-nsy-mode="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' + f + (U.msg ? '<p class="nsy-err" role="alert">' + E(U.msg) + '</p>' : '') + (U.busy ? '<p class="nss-note">Working…</p>' : ''));
+  }
+  function firstSyncCard(){
+    var lc = SY.localCounts(), tot = 0; Object.keys(lc).forEach(function(k){ tot += lc[k]; });
+    var cl = U.cloudSum, ct = 0; if(cl) Object.keys(cl.counts).forEach(function(k){ ct += cl.counts[k]; });
+    var body = '<p class="nss-note">Before anything is copied, choose how this device and the cloud should be combined. A safety copy of this device\'s data is kept first.</p>'
+      + '<div class="nsy-two"><div><small>On this device</small><p><b>' + tot + '</b> records' + (lc.duties ? ' (' + lc.duties + ' duties)' : '') + '</p></div><div><small>In the cloud</small><p>' + (cl ? '<b>' + ct + '</b> records' + (cl.counts.duties ? ' (' + cl.counts.duties + ' duties)' : '') : 'checking…') + '</p></div></div>'
+      + '<div class="nsy-opts">'
+      + '<label class="nsy-opt"><input type="radio" name="nsyfs" value="merge" ' + (U.fsMode !== 'cloud' && U.fsMode !== 'local' ? 'checked' : '') + ' data-nsy-fs> <span><b>Merge (recommended)</b><small>Keep everything from both. Identical duties are matched, not duplicated. Anything that differs is shown to you to decide.</small></span></label>'
+      + '<label class="nsy-opt"><input type="radio" name="nsyfs" value="cloud" ' + (U.fsMode === 'cloud' ? 'checked' : '') + ' data-nsy-fs> <span><b>Replace this device with the cloud copy</b><small>This device\'s duties and incidents are set aside (restorable for 30 days) and replaced.</small></span></label>'
+      + '<label class="nsy-opt"><input type="radio" name="nsyfs" value="local" ' + (U.fsMode === 'local' ? 'checked' : '') + ' data-nsy-fs> <span><b>Replace the cloud with this device</b><small>Cloud-only records are marked deleted (kept 30 days). Type REPLACE to confirm.</small></span></label></div>'
+      + (U.fsMode === 'local' ? '<label class="nsy-f"><span>Type REPLACE to confirm</span><input type="text" autocomplete="off" autocapitalize="characters" data-nsy-in="rep"></label>' : '')
+      + '<div class="nss-actions"><button type="button" class="nss-btn primary" data-nsy="firstsync">Start syncing</button></div>' + (U.msg ? '<p class="nsy-err">' + E(U.msg) + '</p>' : '');
+    return nssCard('First sync', 'This device is connected. Decide what happens to the data already here.', body, 'nsy-first');
+  }
+  function devicesCard(){
+    var d = U.devs, body = '';
+    if(!d) body = '<div class="nss-actions"><button type="button" class="nss-btn" data-nsy="devs">Show connected devices</button></div>';
+    else body = d.devices.map(function(x){ return '<div class="nss-row"><span><b>' + E(x.name) + '</b>' + (x.id === d.this_device ? ' <small>(this device)</small>' : '') + '<small class="nsy-sub">Added ' + E(when(x.created_at)) + ' · last seen ' + E(ago(x.last_seen)) + (x.revoked ? ' · removed' : '') + '</small></span>' + (x.revoked ? '' : '<button type="button" class="nss-btn" data-nsy-rev="' + E(x.id) + '">' + (x.id === d.this_device ? 'Sign out' : 'Remove') + '</button>') + '</div>'; }).join('') + '<div class="nss-actions"><button type="button" class="nss-btn" data-nsy="devs">Refresh</button></div>';
+    var pc = U.pair && U.pair.expires_at > Date.now() ? '<div class="nsy-pair"><b>' + E(U.pair.code.replace(/(\d{4})(\d{4})/, '$1 $2')) + '</b><small>Valid for <span data-nsy-count>' + Math.max(0, Math.ceil((U.pair.expires_at - Date.now()) / 1000)) + '</span> s. Enter it on the new device under “Add with pairing code”. Single use.</small></div>' : '';
+    return nssCard('Devices', 'Remove a device and it stops syncing immediately.', body + pc + '<div class="nss-actions"><button type="button" class="nss-btn primary" data-nsy="pair">Add a device</button></div>');
+  }
+  function recoveryCard(){ return nssCard('Recovery code', 'The only way back in if you lose every device. Shown once; the cloud keeps only a one-way hash and cannot show it again.', '<div class="nss-actions"><button type="button" class="nss-btn" data-nsy="regen">Create a new recovery code…</button></div>' + (U.rec ? '<div class="nsy-rec"><b>' + E(U.rec) + '</b><small>Write this down or store it in a password manager. The old code no longer works.</small></div>' : '')); }
+  function snapshotsCard(){
+    var s = U.snaps; var body = !s ? '<div class="nss-actions"><button type="button" class="nss-btn" data-nsy="snaps">Show daily snapshots</button></div>' : (s.length ? s.map(function(x){ return '<div class="nss-row"><span><b>' + E(x.day) + '</b><small class="nsy-sub">' + x.records + ' records</small></span><button type="button" class="nss-btn" data-nsy-snap="' + E(x.day) + '">Preview &amp; restore…</button></div>'; }).join('') : '<p class="nss-note">No snapshots yet. The cloud takes one automatically each night when something has changed, and keeps 30 days.</p>');
+    return nssCard('Daily snapshots', 'Automatic server-side copies, kept 30 days. Restoring shows a preview first and keeps a safety copy.', body);
+  }
+  function deletedCard(){
+    var loc = SY.localTrash(), body = '';
+    if(U.del) body += (U.del.length ? U.del.map(function(x, i){ return '<div class="nss-row"><span><b>' + E(LBL[x.c] || x.c) + '</b><small class="nsy-sub">' + recLabel(x.c, x.d) + ' · deleted ' + E(when(x.deleted_at)) + '</small></span><button type="button" class="nss-btn" data-nsy-undel="' + i + '">Restore</button></div>'; }).join('') : '<p class="nss-note">Nothing in the cloud\'s recently-deleted list.</p>');
+    else body += '<div class="nss-actions"><button type="button" class="nss-btn" data-nsy="deleted">Show recently deleted (cloud)</button></div>';
+    if(loc.length) body += '<h4 class="nsy-h">Set aside on this device</h4>' + loc.slice(0, 12).map(function(x, i){ return '<div class="nss-row"><span><b>' + E(LBL[x.c] || x.c) + '</b><small class="nsy-sub">' + recLabel(x.c, x.d) + ' · ' + E(x.why) + '</small></span><button type="button" class="nss-btn" data-nsy-undeloc="' + i + '">Restore</button></div>'; }).join('');
+    var pb = SY.prebackup(); if(pb) body += '<p class="nss-note">Safety copy from ' + E(when(pb.at)) + ' (' + E(pb.why) + ').</p><div class="nss-actions"><button type="button" class="nss-btn" data-nsy="prebackup">Put this device back to that copy…</button></div>';
+    return nssCard('Recently deleted', 'Deleted records stay recoverable for 30 days.', body);
+  }
+  function importCard(){
+    var k = U.keys, body = '<p class="nss-note">For the iPhone Shortcuts automation (a later update). An import key can only add duty-import entries; it cannot read or change any of your data. Shown once.</p>';
+    if(k) body += k.map(function(x){ return '<div class="nss-row"><span><b>' + E(x.label) + '</b><small class="nsy-sub">' + (x.revoked ? 'revoked' : 'last used ' + E(ago(x.last_used))) + '</small></span>' + (x.revoked ? '' : '<button type="button" class="nss-btn" data-nsy-ikrev="' + E(x.id) + '">Revoke</button>') + '</div>'; }).join('');
+    body += '<div class="nss-actions"><button type="button" class="nss-btn" data-nsy="ikeys">' + (k ? 'Refresh' : 'Show import keys') + '</button><button type="button" class="nss-btn" data-nsy="ikeynew">Create import key</button></div>' + (U.newKey ? '<div class="nsy-rec"><b>' + E(U.newKey) + '</b><small>Copy it now; it can\'t be shown again.</small></div>' : '');
+    return nssCard('Import keys (preparation)', 'No import feature is active yet.', body);
+  }
+
+  /* ---------- actions ---------- */
+  function repaint(){ try{ nssRender(); }catch(e){} chip(); }
+  function typing(){ var a = document.activeElement; return a && a.matches && a.matches('[data-nsy-in]'); }
+  function codeModal(title, code, note, after){
+    var m = nssModal({ title: title, persistent: true });
+    m.set('<p class="nss-note">' + note + '</p><div class="nsy-rec big"><b>' + E(code) + '</b></div><label class="nsy-ck"><input type="checkbox" id="nsyOk"> I have saved this code somewhere safe</label>', '<button type="button" class="nss-btn" id="nsyCopy">Copy</button><button type="button" class="nss-btn primary" id="nsyDone" disabled>Done</button>');
+    var ok = m.el.querySelector('#nsyOk'), dn = m.el.querySelector('#nsyDone');
+    ok.addEventListener('change', function(){ dn.disabled = !ok.checked; });
+    m.el.querySelector('#nsyCopy').addEventListener('click', function(){ try{ navigator.clipboard.writeText(code); nssToast('Copied'); }catch(e){} });
+    dn.addEventListener('click', function(){ m.close(); if(after) after(); });
+    m.focus('#nsyOk');
+  }
+  function confirmModal(title, body, label, danger, go, typed){
+    var m = nssModal({ title: title, danger: !!danger });
+    m.set('<p class="nss-note">' + body + '</p>' + (typed ? '<label class="nsy-f"><span>Type ' + typed + ' to confirm</span><input type="text" id="nsyTy" autocomplete="off" autocapitalize="characters"></label>' : ''), '<button type="button" class="nss-btn" data-nss-close>Cancel</button><button type="button" class="nss-btn ' + (danger ? 'danger' : 'primary') + '" id="nsyGo"' + (typed ? ' disabled' : '') + '>' + label + '</button>');
+    if(typed){ var ty = m.el.querySelector('#nsyTy'), g = m.el.querySelector('#nsyGo'); ty.addEventListener('input', function(){ g.disabled = ty.value.trim() !== typed; }); }
+    m.el.querySelector('#nsyGo').addEventListener('click', function(){ m.close(); go(); });
+    m.focus(typed ? '#nsyTy' : '#nsyGo');
+  }
+  function wrapP(p, ok){ U.busy = '1'; U.msg = ''; repaint(); return p.then(function(r){ U.busy = ''; if(ok) ok(r); repaint(); }, function(e){ U.busy = ''; U.msg = errText(e); repaint(); }); }
+  function val(sel){ var e = document.querySelector('[data-nsy-in="' + sel + '"]'); return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }
+  function loadCloudSum(){ SY.summary().then(function(r){ U.cloudSum = r; repaint(); }, function(){}); }
+  function afterConnect(){ U.cloudSum = null; loadCloudSum(); }
+
+  document.addEventListener('input', function(e){ var t = e.target; if(t && t.getAttribute && t.getAttribute('data-nsy-in') === 'ep') U.ep = t.value; if(t && t.getAttribute && t.getAttribute('data-nsy-in') === 'name') U.name = t.value; });
+  document.addEventListener('change', function(e){ var t = e.target; if(t && t.matches && t.matches('[data-nsy-fs]')){ U.fsMode = t.value; U.msg = ''; repaint(); } });
+  document.addEventListener('click', function(e){
+    var t = e.target; if(!t || !t.closest) return; var el;
+    if((el = t.closest('[data-nsy-mode]'))){ U.mode = el.getAttribute('data-nsy-mode'); U.msg = ''; repaint(); return; }
+    if((el = t.closest('[data-nsy-cat]'))){ var k = el.getAttribute('data-nsy-cat'); SY.setCat(k, !SY.state().cats[k]); repaint(); return; }
+    if((el = t.closest('[data-nsy-res]'))){ var p = el.getAttribute('data-nsy-res').split(':'); SY.resolve(+p[0], p[1]).then(function(){ repaint(); }); return; }
+    if((el = t.closest('[data-nsy-rev]'))){ var id = el.getAttribute('data-nsy-rev'), self = U.devs && U.devs.this_device === id; confirmModal(self ? 'Sign this device out?' : 'Remove this device?', self ? 'This device will stop syncing. Your records here are kept.' : 'It will stop syncing straight away and will need a new pairing code to come back. Its own records stay on that device.', self ? 'Sign out' : 'Remove', true, function(){ SY.revoke(id).then(function(){ U.devs = null; if(!self) return SY.devices().then(function(d){ U.devs = d; }); }).then(repaint, repaint); }); return; }
+    if((el = t.closest('[data-nsy-snap]'))){ snapFlow(el.getAttribute('data-nsy-snap')); return; }
+    if((el = t.closest('[data-nsy-undel]'))){ var x = U.del[+el.getAttribute('data-nsy-undel')]; if(x && SY.restoreDeleted(x.c, x.id, x.d)){ U.del.splice(+el.getAttribute('data-nsy-undel'), 1); nssToast('Restored'); repaint(); } return; }
+    if((el = t.closest('[data-nsy-undeloc]'))){ if(SY.restoreLocal(+el.getAttribute('data-nsy-undeloc'))){ nssToast('Restored'); repaint(); } return; }
+    if((el = t.closest('[data-nsy-ikrev]'))){ var kid = el.getAttribute('data-nsy-ikrev'); confirmModal('Revoke this import key?', 'Anything using it will stop working immediately.', 'Revoke', true, function(){ SY.revokeImportKey(kid).then(function(){ return SY.importKeys(); }).then(function(r){ U.keys = r.keys; repaint(); }); }); return; }
+    if(!(el = t.closest('[data-nsy]'))) return; var a = el.getAttribute('data-nsy');
+    if(a === 'syncnow'){ SY.syncNow().then(function(){ repaint(); }); repaint(); return; }
+    if(a === 'dismissrev'){ SY.dismissRevoked(); repaint(); return; }
+    if(a === 'create'){ var ep = val('ep'), nm = val('name'), sk = val('skey'); U.ep = ep; U.name = nm; if(!sk){ U.msg = 'Enter the setup key.'; repaint(); return; } wrapP(SY.createAccount({ endpoint: ep, setupKey: sk, deviceName: nm || 'This device' }), function(r){ afterConnect(); codeModal('Your recovery code', r.recovery_code, 'This is the only way back into your account if you lose every device. It is shown once and the cloud cannot show it again. Store it somewhere safe, away from this phone.', repaint); }); return; }
+    if(a === 'join'){ U.ep = val('ep'); U.name = val('name'); wrapP(SY.joinWithCode({ endpoint: U.ep, code: val('pcode'), deviceName: U.name || 'New device' }), afterConnect); return; }
+    if(a === 'recover'){ U.ep = val('ep'); U.name = val('name'); wrapP(SY.recover({ endpoint: U.ep, code: val('rcode'), deviceName: U.name || 'Recovered device', revokeOthers: val('revoke') }), afterConnect); return; }
+    if(a === 'firstsync'){ var mode = U.fsMode || 'merge'; if(mode === 'local' && String(val('rep')).trim() !== 'REPLACE'){ U.msg = 'Type REPLACE to confirm.'; repaint(); return; } U.busy = '1'; repaint(); SY.firstSync(mode).then(function(){ U.busy = ''; U.fsMode = ''; repaint(); nssToast('Sync complete'); }, function(e){ U.busy = ''; U.msg = errText(e); repaint(); }); return; }
+    if(a === 'restoreheld'){ SY.restoreHeld().then(repaint); return; }
+    if(a === 'allowheld'){ confirmModal('Send these deletions to the cloud?', 'The records will be marked deleted in the cloud (recoverable for 30 days) and removed on your other devices.', 'Send deletions', true, function(){ SY.allowHeld().then(repaint); }); return; }
+    if(a === 'devs'){ SY.devices().then(function(d){ U.devs = d; repaint(); }, function(er){ U.msg = errText(er); repaint(); }); return; }
+    if(a === 'pair'){ SY.pairCode().then(function(r){ U.pair = r; repaint(); startCount(); }, function(er){ nssToast(errText(er)); }); return; }
+    if(a === 'regen'){ confirmModal('Create a new recovery code?', 'The current code stops working. You will be shown the new one once.', 'Create new code', false, function(){ SY.regenRecovery().then(function(r){ codeModal('New recovery code', r.recovery_code, 'The old code no longer works. Store this one safely.', repaint); }, function(er){ nssToast(errText(er)); }); }); return; }
+    if(a === 'snaps'){ SY.snapshots().then(function(r){ U.snaps = r.snapshots; repaint(); }, function(er){ nssToast(errText(er)); }); return; }
+    if(a === 'deleted'){ SY.deleted().then(function(r){ U.del = r.records; repaint(); }, function(er){ nssToast(errText(er)); }); return; }
+    if(a === 'prebackup'){ confirmModal('Restore the safety copy?', 'This device\'s synced data goes back to how it was before the last first-sync or restore. Sync will then send the differences.', 'Restore safety copy', true, function(){ SY.restorePrebackup(); nssToast('Restored'); repaint(); }); return; }
+    if(a === 'ikeys'){ SY.importKeys().then(function(r){ U.keys = r.keys; repaint(); }, function(er){ nssToast(errText(er)); }); return; }
+    if(a === 'ikeynew'){ SY.createImportKey('Shortcut').then(function(r){ U.newKey = r.key; return SY.importKeys(); }).then(function(r){ U.keys = r.keys; repaint(); }, function(er){ nssToast(errText(er)); }); return; }
+    if(a === 'disconnect'){ confirmModal('Disconnect this device?', 'Syncing stops here. Everything on this device stays exactly as it is, and the cloud copy is left alone.', 'Disconnect', false, function(){ SY.disconnect().then(function(){ U.devs = U.snaps = U.del = U.keys = U.rec = U.newKey = U.pair = null; repaint(); }); }); return; }
+    if(a === 'deletecloud'){ confirmModal('Delete all cloud data?', 'This permanently deletes your cloud account, every synced record, all snapshots and all devices. Other devices will stop syncing. Records on your devices are not touched.', 'Delete cloud data', true, function(){ SY.deleteCloud().then(function(){ U.devs = U.snaps = U.del = U.keys = U.pair = null; repaint(); nssToast('Cloud data deleted'); }, function(er){ nssToast(errText(er)); }); }, 'DELETE'); return; }
+  });
+  function snapFlow(day){
+    var m = nssModal({ title: 'Restore ' + E(day) });
+    m.set('<p class="nss-note">Loading preview…</p>', '<button type="button" class="nss-btn" data-nss-close>Cancel</button>');
+    SY.snapshotPlan(day).then(function(plan){
+      var rows = Object.keys(plan.diff).filter(function(c){ var d = plan.diff[c]; return d.snap || d.local; }).map(function(c){ var d = plan.diff[c]; return '<div class="nss-row"><span>' + E(LBL[c] || c) + '</span><b>' + d.snap + ' in snapshot · ' + d.local + ' now' + (d.add || d.change || d.remove ? ' · +' + d.add + ' ~' + d.change + ' −' + d.remove : ' · same') + '</b></div>'; }).join('');
+      m.set('<p class="nss-note">This puts the synced categories back how they were on ' + E(day) + '. + records come back, ~ records revert, − records added since are set aside (restorable for 30 days). A safety copy is kept first. Other devices will receive the result when they next sync.</p>' + rows + '<label class="nsy-f"><span>Type RESTORE to confirm</span><input type="text" id="nsyTy" autocomplete="off" autocapitalize="characters"></label>', '<button type="button" class="nss-btn" data-nss-close>Cancel</button><button type="button" class="nss-btn danger" id="nsyGo" disabled>Restore this snapshot</button>');
+      var ty = m.el.querySelector('#nsyTy'), g = m.el.querySelector('#nsyGo'); ty.addEventListener('input', function(){ g.disabled = ty.value.trim() !== 'RESTORE'; });
+      g.addEventListener('click', function(){ m.close(); SY.snapshotApply(plan).then(function(){ nssToast('Snapshot restored'); repaint(); }); });
+    }, function(er){ m.set('<p class="nsy-err">' + E(errText(er)) + '</p>', '<button type="button" class="nss-btn" data-nss-close>Close</button>'); });
+  }
+  var cd = null;
+  function startCount(){ if(cd) return; cd = setInterval(function(){ var n = document.querySelector('[data-nsy-count]'); if(!U.pair || U.pair.expires_at <= Date.now()){ clearInterval(cd); cd = null; U.pair = null; repaint(); return; } if(n) n.textContent = Math.max(0, Math.ceil((U.pair.expires_at - Date.now()) / 1000)); }, 1000); }
+
+  /* ---------- status chip in the Layout 3 header ---------- */
+  var chipEl = null;
+  function chip(){ try{ chip0(); }catch(e){} }
+  function chip0(){
+    var s = SY.status(), bar = document.querySelector('.board-bar');
+    if(!bar) return;
+    var show = SY.state().enabled || SY.state().revoked;
+    if(!chipEl){ chipEl = document.createElement('button'); chipEl.type = 'button'; chipEl.className = 'nsy-chip'; chipEl.addEventListener('click', function(){ try{ window.__nss.open('cloud'); }catch(e){} }); var u = bar.querySelector('.dash-user'); if(u && u.parentNode) u.parentNode.insertBefore(chipEl, u); else bar.appendChild(chipEl); }
+    chipEl.hidden = !show; if(!show) return;
+    chipEl.className = 'nsy-chip ' + s.state; chipEl.setAttribute('aria-label', 'Cloud sync: ' + stLabel(s) + (s.pending ? ', ' + s.pending + ' changes waiting' : '') + '. Open cloud sync settings.');
+    chipEl.innerHTML = '<i></i><span>' + (s.state === 'synced' ? 'Synced' : s.state === 'syncing' ? 'Syncing' : s.state === 'offline' ? 'Offline' : s.state === 'attention' ? 'Check sync' : s.pending + ' waiting') + '</span>';
+  }
+  SY.on(function(){ chip(); try{ var h = document.getElementById('nsSettings'); if(h && h.offsetParent !== null && !document.querySelector('.nss-ov') && !typing() && (window.__nssCat === 'cloud')) nssRender(); }catch(e){} });
+  setTimeout(chip, 800); setInterval(chip, 30000);
+  window.addEventListener('online', function(){ setTimeout(chip, 100); }); window.addEventListener('offline', function(){ setTimeout(chip, 100); });
+  /* load the cloud summary when the first-sync card is shown */
+  var lastCat = null; setInterval(function(){ if(window.__nssCat === 'cloud' && SY.state().enabled && !SY.state().firstDone && !U.cloudSum && !U.loading){ U.loading = true; SY.summary().then(function(r){ U.cloudSum = r; U.loading = false; repaint(); }, function(){ U.loading = false; }); } }, 800);
+
 })();
   window.__rv = { pick: rvPick, days: rvDays, versions: rvVersions, find: findDutyByNumber, detail: detailForDuty, note: rvDetailNote };
   window.__nsr = { build: nsrBuild, open: nsrOpen, favs: nsrFavs };

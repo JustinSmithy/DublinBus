@@ -4013,6 +4013,26 @@ html[data-layout="dash"] .skip-link{ color:#0B1228; }
   html[data-layout="dash"] .nsy-chip{ appearance:none; cursor:pointer; display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:0 12px; margin-right:8px; border-radius:999px; border:1px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); font:600 12.5px var(--font-body); white-space:nowrap; }
   html[data-layout="dash"] .nsy-chip[hidden]{ display:none; } html[data-layout="dash"] .nsy-chip:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
   @media (max-width:760px){ html[data-layout="dash"] .nsy-two{ grid-template-columns:1fr; } html[data-layout="dash"] .nsy-chip span{ display:none; } html[data-layout="dash"] .nsy-chip{ padding:0 10px; min-width:36px; justify-content:center; } html[data-layout="dash"] .nsy-chip.attention span, html[data-layout="dash"] .nsy-chip.pending span{ display:inline; } }
+  /* ===== Phase 12 — Duty import (Layout 3 only) ===== */
+  html[data-layout="dash"] .nim-item{ padding:12px 0; border-top:1px solid var(--dash-edge-soft); }
+  html[data-layout="dash"] .nim-item:first-of-type{ border-top:0; }
+  html[data-layout="dash"] .nim-head{ font-size:15px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  html[data-layout="dash"] .nim-sum{ margin:6px 0 2px; font-size:13.5px; line-height:1.45; color:var(--text); overflow-wrap:anywhere; }
+  html[data-layout="dash"] .nim-sub{ margin:6px 0; font-size:13px; line-height:1.45; color:var(--text-secondary); overflow-wrap:anywhere; }
+  html[data-layout="dash"] .nim-warn{ margin:6px 0; padding:8px 10px; border-radius:10px; font-size:13px; line-height:1.45; background:rgba(245,166,35,.14); border:1px solid rgba(245,166,35,.45); color:var(--text); }
+  html[data-layout="dash"] .nim-badge{ display:inline-block; padding:2px 9px; border-radius:999px; font:700 11.5px var(--font-body); border:1px solid var(--dash-edge); }
+  html[data-layout="dash"] .nim-badge.ok{ background:rgba(47,184,114,.16); border-color:rgba(47,184,114,.5); } html[data-layout="dash"] .nim-badge.warn{ background:rgba(245,166,35,.16); border-color:rgba(245,166,35,.5); } html[data-layout="dash"] .nim-badge.bad{ background:rgba(229,72,77,.14); border-color:rgba(229,72,77,.45); }
+  html[data-layout="dash"] .nim-ta{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:11px; border:1px solid var(--dash-edge); background:var(--dash-surf-2); color:var(--text); font:16px/1.4 var(--font-body); resize:vertical; min-height:92px; }
+  html[data-layout="dash"] .nim-ta:focus-visible{ outline:2px solid var(--amber); outline-offset:1px; }
+  html[data-layout="dash"] .nim-steps{ margin:0 0 8px; padding-left:20px; font-size:13.5px; line-height:1.55; } html[data-layout="dash"] .nim-steps code{ font:12.5px ui-monospace,Menlo,Consolas,monospace; overflow-wrap:anywhere; background:var(--dash-surf-2); padding:1px 5px; border-radius:6px; }
+  html[data-layout="dash"] .nss-actions.sm{ margin-top:8px; }
+
+/* Phase 12.1: on phones every Settings category is visible at once (no sideways swiping) */
+@media (max-width: 900px){
+  html[data-layout="dash"] .nss-nav{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); overflow:visible; gap:4px; padding:6px; }
+  html[data-layout="dash"] .nss-nav button{ flex:none; min-width:0; min-height:44px; padding:0 10px; gap:9px; }
+  html[data-layout="dash"] .nss-nav button span{ min-width:0; line-height:1.15; text-align:left; }
+}
   html[data-layout="dash"]:not([data-nsr-legacy="1"]) #routesView > :not(#nsRoutes){ display:none !important; }
   html[data-layout="dash"][data-nsr-legacy="1"] #nsRoutes{ display:none; }
   html:not([data-layout="dash"]) #nsRoutes{ display:none; }
@@ -9034,6 +9054,7 @@ if(GARAGE_PACK){(function(){
     { id: 'calendar', label: 'Calendar', icon: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', desc: 'Export duties to your calendar' },
     { id: 'data', label: 'Data & privacy', icon: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM9 12l2 2 4-4', desc: 'What is stored, and clearing it' },
     { id: 'assistant', label: 'Night Service AI', icon: 'M12 3.2 13.9 8l4.9 1.9-4.9 1.9L12 16.6l-1.9-4.8-4.9-1.9L10.1 8 12 3.2z', desc: 'Assistant, launcher and history' },
+    { id: 'import', label: 'Duty import', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', desc: 'Read duty text messages' },
     { id: 'cloud', label: 'Cloud sync', icon: 'M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18H7z', desc: 'Optional private copy across your devices' },
     { id: 'backup', label: 'Backup & restore', icon: 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5', desc: 'Download, send and restore' }
   ];
@@ -9158,11 +9179,11 @@ if(GARAGE_PACK){(function(){
 
   /* ---- Data & privacy ---- */
   function nssInventory(){
-    var groups = {}, total = 0, own = [], order = ['Duties', 'Incidents', 'Profile', 'Pay settings', 'Historical pay & contract', 'Payslips', 'Recent fleet numbers', 'Preferences', 'Night Service AI', 'Cloud sync (this device only)', 'Backup status', 'Other app data'];
+    var groups = {}, total = 0, own = [], order = ['Duties', 'Incidents', 'Profile', 'Pay settings', 'Historical pay & contract', 'Payslips', 'Recent fleet numbers', 'Preferences', 'Night Service AI', 'Cloud sync (this device only)', 'Duty import (this device only)', 'Backup status', 'Other app data'];
     function grp(k){
       if(/_duties_/.test(k)) return 'Duties'; if(/_incidents/.test(k)) return 'Incidents'; if(/_profile/.test(k)) return 'Profile'; if(/pay_settings/.test(k)) return 'Pay settings';
       if(/_history_/.test(k)) return 'Historical pay & contract'; if(/_payslips/.test(k)) return 'Payslips'; if(/_fleet_/.test(k)) return 'Recent fleet numbers';
-      if(/_(theme|layout|garage|garage_name|remindmins|profpane|dash_debug)$|_fav_routes_/.test(k)) return 'Preferences'; if(/lastbackup/.test(k)) return 'Backup status'; if(/_ai_/.test(k)) return 'Night Service AI'; if(/_sync_|_sync$/.test(k)) return 'Cloud sync (this device only)'; return 'Other app data';
+      if(/_(theme|layout|garage|garage_name|remindmins|profpane|dash_debug)$|_fav_routes_/.test(k)) return 'Preferences'; if(/lastbackup/.test(k)) return 'Backup status'; if(/_ai_/.test(k)) return 'Night Service AI'; if(/_sync_|_sync$/.test(k)) return 'Cloud sync (this device only)'; if(/_import_/.test(k)) return 'Duty import (this device only)'; return 'Other app data';
     }
     try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf(NSS_PREFIX) === 0){ var v = localStorage.getItem(k) || '', g = grp(k); (groups[g] = groups[g] || { bytes: 0, keys: 0 }); groups[g].bytes += (k.length + v.length) * 2; groups[g].keys++; total += (k.length + v.length) * 2; own.push(k); } } }catch(e){}
     return { groups: groups, total: total, own: own, order: order };
@@ -9236,7 +9257,7 @@ if(GARAGE_PACK){(function(){
   }
   function nssPanel(){
     var id = nssCat(), c = NSS_CATS.filter(function(x){ return x.id === id; })[0] || NSS_CATS[0], body = '';
-    if(c.id === 'general') body = nssGeneral(); else if(c.id === 'appearance') body = nssAppearance(); else if(c.id === 'layout') body = nssLayoutPanel(); else if(c.id === 'notifications') body = nssNotifications(); else if(c.id === 'calendar') body = nssCalendar(); else if(c.id === 'data') body = nssData(); else if(c.id === 'assistant') body = (window.__nsaiSettings ? window.__nsaiSettings() : ''); else if(c.id === 'cloud') body = (window.__nsyncSettings ? window.__nsyncSettings() : ''); else body = nssBackup();
+    if(c.id === 'general') body = nssGeneral(); else if(c.id === 'appearance') body = nssAppearance(); else if(c.id === 'layout') body = nssLayoutPanel(); else if(c.id === 'notifications') body = nssNotifications(); else if(c.id === 'calendar') body = nssCalendar(); else if(c.id === 'data') body = nssData(); else if(c.id === 'assistant') body = (window.__nsaiSettings ? window.__nsaiSettings() : ''); else if(c.id === 'cloud') body = (window.__nsyncSettings ? window.__nsyncSettings() : ''); else if(c.id === 'import') body = (window.__nsimportSettings ? window.__nsimportSettings() : ''); else body = nssBackup();
     return nssPanelHead(c) + '<div class="nss-grid">' + body + '</div>';
   }
   function nssRender(){
@@ -12530,6 +12551,7 @@ var SYNC = (function(){
   };
   var WATCH = {}, keysReady = false;
   function initKeys(){ if(keysReady) return; if(typeof INCIDENTS_KEY !== 'string' || typeof PAYSLIP_KEY !== 'string' || typeof NST_KEY !== 'string' || typeof NSR_FAV_KEY !== 'string' || typeof PROFILE_KEY !== 'string') return; COLS.duties.key = STORAGE_KEY; COLS.incidents.key = INCIDENTS_KEY; COLS.payslips.key = PAYSLIP_KEY; COLS.profile.key = PROFILE_KEY; COLS.pay_settings.key = PAY_SETTINGS_KEY; COLS.history.key = HIST_KEY; COLS.toilet_prefs.key = NST_KEY; COLS.fav_routes.key = NSR_FAV_KEY; Object.keys(COLS).forEach(function(c){ WATCH[COLS[c].key] = c; }); keysReady = true; }
+  var afterSync = [];
   var S = null, busy = false, applying = false, timer = null, periodic = null, listeners = [], pendingN = 0, wrapped = false, lastScan = null, backoffUntil = 0, failN = 0, inFlight = null;
   var _set = Storage.prototype.setItem, _rem = Storage.prototype.removeItem;
 
@@ -12736,7 +12758,7 @@ var SYNC = (function(){
       if(code === 'revoked' || code === 'unauthorized'){ S.revoked = true; S.enabled = false; S.token = ''; S.lastErr = describe({ code: 'revoked' }); S.errCode = 'revoked'; }
       else { S.lastErr = describe(e); S.errCode = code || 'error'; failN++; backoffUntil = now() + Math.min(15 * 60000, 5000 * Math.pow(2, Math.min(failN, 8))); }
       return { ok: false, error: code };
-    }).then(function(r){ busy = false; S.syncing = false; inFlight = null; lockDrop(); save(); lastScan = null; pendingN = pendingCount(); emit(); return r; });
+    }).then(function(r){ busy = false; S.syncing = false; inFlight = null; lockDrop(); save(); lastScan = null; pendingN = pendingCount(); emit(); if(r && r.ok) afterSync.forEach(function(f){ try{ f(); }catch(e){} }); return r; });
     return inFlight;
   }
 
@@ -12775,6 +12797,10 @@ var SYNC = (function(){
     joinWithCode: function(o){ load(); var ep; try{ ep = cleanEp(o.endpoint); }catch(e){ return Promise.reject({ code: 'bad_endpoint' }); } S.endpoint = ep; return api('POST', '/v1/pair/claim', { code: o.code, device_name: o.deviceName || 'New device' }, false).then(function(r){ setAuth(r, ep); S.deviceName = o.deviceName || ''; save(); return {}; }); },
     recover: function(o){ load(); var ep; try{ ep = cleanEp(o.endpoint); }catch(e){ return Promise.reject({ code: 'bad_endpoint' }); } S.endpoint = ep; return api('POST', '/v1/recover', { recovery_code: o.code, device_name: o.deviceName || 'Recovered device', revoke_others: !!o.revokeOthers }, false).then(function(r){ setAuth(r, ep); S.deviceName = o.deviceName || ''; save(); return {}; }); },
     summary: function(){ return api('GET', '/v1/summary'); },
+    inboxList: function(){ return api('GET', '/v1/inbox'); },
+    inboxDecide: function(id, action, recordId){ return api('POST', '/v1/inbox/' + encodeURIComponent(id) + '/decision', { action: action, record_id: recordId || null }); },
+    onAfterSync: function(f){ afterSync.push(f); },
+    endpoint: function(){ load(); return S.endpoint || ''; },
     localCounts: function(){ var o = {}; enabledCols().forEach(function(c){ var r = readCol(c); if(r.ok){ var n = Object.keys(r.map).length; if(n) o[c] = n; } }); return o; },
     firstSync: function(mode){   // 'merge' | 'cloud' (replace this device) | 'local' (replace cloud)
       load(); if(!S.enabled) return Promise.reject({ code: 'off' });
@@ -12998,16 +13024,315 @@ window.__nsync = SYNC;
     var s = SY.status(), bar = document.querySelector('.board-bar');
     if(!bar) return;
     var show = SY.state().enabled || SY.state().revoked;
-    if(!chipEl){ chipEl = document.createElement('button'); chipEl.type = 'button'; chipEl.className = 'nsy-chip'; chipEl.addEventListener('click', function(){ try{ window.__nss.open('cloud'); }catch(e){} }); var u = bar.querySelector('.dash-user'); if(u && u.parentNode) u.parentNode.insertBefore(chipEl, u); else bar.appendChild(chipEl); }
+    if(!chipEl){ chipEl = document.createElement('button'); chipEl.type = 'button'; chipEl.className = 'nsy-chip'; chipEl.addEventListener('click', function(){ try{ var n = window.__nsimp ? window.__nsimp.pendingCount() : 0; window.__nss.open(n > 0 && SY.status().state === 'synced' ? 'import' : 'cloud'); }catch(e){} }); var u = bar.querySelector('.dash-user'); if(u && u.parentNode) u.parentNode.insertBefore(chipEl, u); else bar.appendChild(chipEl); }
     chipEl.hidden = !show; if(!show) return;
     chipEl.className = 'nsy-chip ' + s.state; chipEl.setAttribute('aria-label', 'Cloud sync: ' + stLabel(s) + (s.pending ? ', ' + s.pending + ' changes waiting' : '') + '. Open cloud sync settings.');
+    var imp = 0; try{ imp = window.__nsimp ? window.__nsimp.pendingCount() : 0; }catch(e){}
+    if(imp > 0 && (s.state === 'synced' || s.state === 'pending')){ chipEl.className = 'nsy-chip pending'; chipEl.setAttribute('aria-label', imp + ' duty message' + (imp > 1 ? 's' : '') + ' to review. Open duty import.'); chipEl.innerHTML = '<i></i><span>' + imp + ' to review</span>'; return; }
     chipEl.innerHTML = '<i></i><span>' + (s.state === 'synced' ? 'Synced' : s.state === 'syncing' ? 'Syncing' : s.state === 'offline' ? 'Offline' : s.state === 'attention' ? 'Check sync' : s.pending + ' waiting') + '</span>';
   }
+  window.__nsyChip = chip;
   SY.on(function(){ chip(); try{ var h = document.getElementById('nsSettings'); if(h && h.offsetParent !== null && !document.querySelector('.nss-ov') && !typing() && (window.__nssCat === 'cloud')) nssRender(); }catch(e){} });
   setTimeout(chip, 800); setInterval(chip, 30000);
   window.addEventListener('online', function(){ setTimeout(chip, 100); }); window.addEventListener('offline', function(){ setTimeout(chip, 100); });
   /* load the cloud summary when the first-sync card is shown */
   var lastCat = null; setInterval(function(){ if(window.__nssCat === 'cloud' && SY.state().enabled && !SY.state().firstDone && !U.cloudSum && !U.loading){ U.loading = true; SY.summary().then(function(r){ U.cloudSum = r; U.loading = false; repaint(); }, function(){ U.loading = false; }); } }, 800);
+
+})();
+/* ===== Night Service Duty Import — Phase 12 ===== */
+var DUTYSMS = (function(){
+/* Dublin Bus duty-SMS reader. ONE source file: the Worker imports it, and the app build inlines the same code
+   (dev/build_12.py strips the `export` keywords), so the phone, the cloud and the manual-paste box always agree.
+
+   IMPORTANT: written before a real message was available. The user described the format only as consistent and containing
+   "THIS IS YOUR DUTY", driver details, a duty date and a duty number. So the reader is deliberately tolerant about layout
+   but strict about trust: it reports a confidence, and only 'high' may ever be applied without a human looking first. */
+
+const MONTHS = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, SEPT: 9, OCT: 10, NOV: 11, DEC: 12 };
+const MONTH_RE = '(JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUN(?:E)?|JUL(?:Y)?|AUG(?:UST)?|SEP(?:T(?:EMBER)?)?|OCT(?:OBER)?|NOV(?:EMBER)?|DEC(?:EMBER)?)';
+const WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const WD_RE = '(?:(MON|TUE|WED|THU|FRI|SAT|SUN)[A-Z]*\\.?,?\\s*)?';
+
+function dim(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function iso(y, m, d) { return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+function wdOf(y, m, d) { return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+function validYMD(y, m, d) { return m >= 1 && m <= 12 && d >= 1 && d <= dim(y, m) && y >= 2020 && y <= 2100; }
+
+/* find every date in the text, returning {iso, start, end, yearGiven, weekday} in order of appearance */
+function findDates(text, nowMs) {
+  const out = [], now = new Date(nowMs || Date.now()), ny = now.getUTCFullYear();
+  const t = text.toUpperCase(), taken = [];
+  const overlaps = (s, e) => taken.some((r) => s < r[1] && e > r[0]);
+  function push(s, e, y, m, d, yearGiven, wd) {
+    if (overlaps(s, e)) return;
+    if (!yearGiven) {  // no year in the message: choose the occurrence nearest to "now", leaning forward
+      let best = null;
+      for (const yy of [ny - 1, ny, ny + 1]) { if (!validYMD(yy, m, d)) continue; const diff = (Date.UTC(yy, m - 1, d) - Date.UTC(ny, now.getUTCMonth(), now.getUTCDate())) / 864e5; const score = diff < -60 ? 1000 + Math.abs(diff) : Math.abs(diff); if (!best || score < best.score) best = { y: yy, score }; }
+      if (!best) return; y = best.y;
+    }
+    if (!validYMD(y, m, d)) return;
+    if (wd && WD.indexOf(wd) !== wdOf(y, m, d)) { /* keep it, but record the mismatch */ }
+    taken.push([s, e]);
+    out.push({ iso: iso(y, m, d), start: s, end: e, yearGiven: !!yearGiven, weekday: wd || null, weekdayOk: wd ? WD.indexOf(wd) === wdOf(y, m, d) : null });
+  }
+  let m;
+  const isoRe = /\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/g;
+  while ((m = isoRe.exec(t))) push(m.index, m.index + m[0].length, +m[1], +m[2], +m[3], true, null);
+  const numRe = new RegExp('\\b' + WD_RE + '(\\d{1,2})[/.\\-](\\d{1,2})(?:[/.\\-](\\d{4}|\\d{2}))?\\b', 'g');   // day-first (Irish)
+  while ((m = numRe.exec(t))) { let y = m[4] ? +m[4] : 0; if (m[4] && m[4].length === 2) y += 2000; push(m.index, m.index + m[0].length, y, +m[3], +m[2], !!m[4], m[1] || null); }
+  const dmRe = new RegExp('\\b' + WD_RE + '(\\d{1,2})(?:ST|ND|RD|TH)?[\\s\\-]*(?:OF\\s+)?' + MONTH_RE + '\\.?(?:,?\\s*(\\d{4}|\\d{2})\\b)?', 'g');   // 16 DEC 2026 / TUE 16TH DECEMBER
+  while ((m = dmRe.exec(t))) { let y = m[4] ? +m[4] : 0; if (m[4] && m[4].length === 2) y += 2000; push(m.index, m.index + m[0].length, y, MONTHS[m[3].slice(0, 4) === 'SEPT' ? 'SEPT' : m[3].slice(0, 3)], +m[2], !!m[4], m[1] || null); }
+  const mdRe = new RegExp('\\b' + WD_RE + MONTH_RE + '\\.?\\s+(\\d{1,2})(?:ST|ND|RD|TH)?(?:,?\\s*(\\d{4}))?\\b', 'g');   // DEC 16 (2026)
+  while ((m = mdRe.exec(t))) push(m.index, m.index + m[0].length, m[4] ? +m[4] : 0, MONTHS[m[2].slice(0, 4) === 'SEPT' ? 'SEPT' : m[2].slice(0, 3)], +m[3], !!m[4], m[1] || null);
+  return out.sort((a, b) => a.start - b.start);
+}
+
+const DUTY_TOKEN = '((?:[A-Z]{1,3}\\d{1,2}\\/)?(?:\\d{1,4}[A-Z]?|SPARE))';
+/* look for a duty number inside text[from,to). returns {duty, how} or null */
+function findDuty(t, spans, from, to) {
+  const seg = t.slice(from, to), inDate = (idx) => spans.some((s) => from + idx >= s.start && from + idx < s.end);
+  const label = new RegExp('\\bDUTY\\s*(?:NO\\.?|NUM(?:BER)?|#|IS|FOR|:|-|=)*\\s*' + DUTY_TOKEN + '\\b', 'g');
+  let m;
+  while ((m = label.exec(seg))) {
+    if (inDate(m.index + m[0].length - m[1].length)) continue;
+    if (/^(IS|FOR|NO|NUMBER)$/.test(m[1])) continue;
+    return { duty: normDuty(m[1]), how: 'label' };
+  }
+  const sp = /\bSPARE\b/.exec(seg); if (sp && !inDate(sp.index)) return { duty: 'Spare', how: 'label' };
+  // no label: a single stand-alone 2-4 digit number that is not part of a date and not tagged as someone's ID
+  const cands = [], re = /(^|[^\d/:.\-])(\d{2,4})(?![\d/:.\-])/g;   // (no look-behind: older iOS Safari would fail to load the whole page)
+  while ((m = re.exec(seg))) {
+    const at = m.index + m[1].length;
+    if (inDate(at)) continue;
+    const before = seg.slice(Math.max(0, at - 14), at);
+    if (/(DRIVER|PAYROLL|BADGE|STAFF|EMP(?:LOYEE)?|ID|PHONE|TEL|NO\.?|NUMBER|#|:)\s*$/.test(before) && !/DUTY/.test(before)) continue;
+    if (/^\s*(AM|PM|HRS|H\b)/.test(seg.slice(at + m[2].length))) continue;
+    cands.push(m[2]);
+  }
+  if (cands.length === 1) return { duty: normDuty(cands[0]), how: 'guess' };
+  return null;
+}
+function normDuty(s) { s = String(s || '').toUpperCase().trim(); if (s === 'SPARE') return 'Spare'; return s.replace(/^0+(\d)/, '$1'); }
+
+/* parseDutySms(text, nowMs) -> { trigger, items:[{date, duty, how, yearGiven, weekdayOk}], confidence, warnings[] } */
+function parseDutySms(text, nowMs) {
+  const raw = String(text == null ? '' : text).slice(0, 2000);
+  const norm = raw.replace(/[   ]/g, ' ').replace(/\s+/g, ' ').trim(), t = norm.toUpperCase();
+  const res = { trigger: /THIS IS YOUR DUTY/.test(t), items: [], confidence: 'none', warnings: [] };
+  if (!res.trigger) res.warnings.push('The message does not contain "THIS IS YOUR DUTY".');
+  const dates = findDates(norm, nowMs);
+  if (!dates.length) { res.warnings.push('No date found.'); return res; }
+  const unique = []; dates.forEach((d) => { if (!unique.some((u) => u.iso === d.iso)) unique.push(d); });
+  const items = [];
+  dates.forEach((d, i) => {
+    if (items.some((x) => x.date === d.iso)) return;
+    let r;
+    if (dates.length === 1) r = findDuty(t, dates, 0, t.length);
+    else { r = findDuty(t, dates, d.start, i + 1 < dates.length ? dates[i + 1].start : t.length); if (!r) r = findDuty(t, dates, i ? dates[i - 1].end : 0, d.start); }
+    if (r) items.push({ date: d.iso, duty: r.duty, how: r.how, yearGiven: d.yearGiven, weekdayOk: d.weekdayOk });
+  });
+  /* "THIS IS YOUR DUTY FOR SATURDAY": the weekday named in the trigger line is checked against the date */
+  const fw = /THIS IS YOUR DUTY FOR (MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)/.exec(t);
+  if (fw && unique.length === 1) {
+    const wd = fw[1].slice(0, 3), dd = unique[0].iso.split('-').map(Number);
+    const ok = WD.indexOf(wd) === new Date(Date.UTC(dd[0], dd[1] - 1, dd[2])).getUTCDay();
+    items.forEach((it) => { if (it.weekdayOk === null) it.weekdayOk = ok; });
+  }
+  res.items = items;
+  if (!items.length) { res.warnings.push('Found a date but no duty number.'); return res; }
+  if (unique.length > 1 && items.length < unique.length) res.warnings.push('Some dates had no duty number.');
+  let conf = 'high';
+  items.forEach((it) => {
+    if (it.how !== 'label') { conf = 'low'; res.warnings.push('Duty number was guessed (no "DUTY" label next to it).'); }
+    if (it.weekdayOk === false) { conf = 'low'; res.warnings.push('The weekday in the message does not match the date.'); }
+    if (!it.yearGiven && it.weekdayOk !== true && conf === 'high') { conf = 'medium'; res.warnings.push('The message has no year, so it was assumed.'); }
+  });
+  if (!res.trigger && conf === 'high') conf = 'medium';
+  if (unique.length > 1 && conf === 'high') conf = 'medium', res.warnings.push('More than one date in one message: please check each.');
+  res.confidence = conf;
+  return res;
+}
+
+/* Remove what the importer does not need before a message is stored in the cloud inbox (best effort: layout unknown). */
+function redact(text) {
+  let s = String(text == null ? '' : text).replace(/[   ]/g, ' ').replace(/\s+/g, ' ').trim();
+  s = s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '•••@•••');
+  s = s.replace(/(\+?\d[\d ()-]{7,}\d)/g, (m) => (m.replace(/\D/g, '').length >= 7 && !/[/.]/.test(m) ? '•••' : m));
+  s = s.replace(/\b(DRIVER|NAME|PAYROLL|STAFF|BADGE|EMPLOYEE|EMP|PAY)\s*(NO\.?|NUMBER|ID|#)?\s*[:\-]?\s*[A-Za-z0-9'. -]{2,32}?(?=\s{0,1}(?:[,;]|$|THIS IS|DUTY|DATE|\d{1,2}[/.-]\d))/gi, '$1 •••');
+  s = s.replace(/\b(DEAR|HI|HELLO)\s+[A-Za-z][A-Za-z'-]+(?:\s+[A-Za-z][A-Za-z'-]+)?/gi, '$1 •••');
+  s = s.replace(/\d{5,}/g, '•••••');
+  return s.slice(0, 400);
+}
+
+return { parse: parseDutySms, redact: redact, findDates: findDates, normDuty: normDuty };
+})();
+/* ===== Night Service — Phase 12 duty import engine (inside the app, all layouts; inert unless a message arrives or is pasted) =====
+   The phone's Shortcut only drops the message into the cloud inbox. This code, running in the app, reads it, asks the app's own
+   timetable lookup (findDutyByNumber, which already picks the right timetable version for the date) for route, times and breaks,
+   and either asks the user or (if they chose auto) adds the duty. Nothing is ever deleted without an explicit choice. */
+var IMP = (function(){
+  var KEY = 'dublinbus_import_v1', S = null, items = [], lastFetch = 0, fetching = false, listeners = [], lastErr = '', applyingNow = false;
+  function now(){ return Date.now(); }
+  function raw(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function load(){ if(S) return S; var o = null; try{ o = JSON.parse(raw(KEY) || 'null'); }catch(e){} S = { v: 1, mode: 'manual', history: [], open: 0 }; if(o && typeof o === 'object'){ if(o.mode === 'auto') S.mode = 'auto'; if(Array.isArray(o.history)) S.history = o.history.slice(0, 100); S.open = +o.open || 0; } return S; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  function emit(){ listeners.forEach(function(f){ try{ f(); }catch(e){} }); }
+  function safe(s){ return String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30); }
+  function dutyId(date, duty){ return 'imp_' + date + '_' + safe(duty); }
+  function niceDate(d){ var x = new Date(d + 'T12:00:00'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getDay()] + ' ' + x.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x.getMonth()]; }
+  function inWindow(date){ var t = todayStr(), lo = new Date(t + 'T12:00:00'); lo.setDate(lo.getDate() - 1); var hi = new Date(t + 'T12:00:00'); hi.setDate(hi.getDate() + 60); var d = new Date(date + 'T12:00:00'); return d >= lo && d <= hi; }
+
+  /* what would happen if this (date, duty number) were added? Uses the app's own lookup; changes nothing. */
+  function plan(date, duty){
+    var out = { date: date, duty: duty, kind: 'notfound', found: null, existing: null };
+    var found = null; try{ found = findDutyByNumber(duty, date); }catch(e){}
+    /* the number in a message can be the duty code or the sign-on (login) number; the app's lookup accepts either, so a duty you typed in by hand counts as the same */
+    var names = [duty]; if(found){ names.push(found.duty.duty); if(found.duty.signOn) names.push(found.duty.signOn); }
+    names = names.map(function(n){ return normaliseDutyNum(n); });
+    var same = duties.filter(function(d){ return d.date === date && (d.id === dutyId(date, duty) || names.indexOf(normaliseDutyNum(d.dutyNumber)) > -1); })[0];
+    if(same){ out.kind = 'duplicate'; out.existing = same; return out; }
+    var other = duties.filter(function(d){ return d.date === date; });
+    if(!found){ out.kind = other.length ? 'changed' : 'notfound'; out.existing = other[0] || null; return out; }
+    out.found = found; out.kind = other.length ? 'changed' : 'new'; out.existing = other[0] || null;
+    var d = found.duty; out.summary = { start: d.report, end: d.signOff, route: d.route || '', routeKey: found.routeKey, breaks: (d.breaks || []).slice(), estimated: !!d.estimated, day: found.day };
+    return out;
+  }
+  function build(date, found, number){   // same shape the add-duty form saves: the number is stored as it was typed/received, the lookup supplies the rest
+    var d = found.duty, meta = ROUTE_META.find(function(m){ return m.key === found.routeKey; });
+    return { id: dutyId(date, number), dutyNumber: number, signOnNumber: d.signOn || null, date: date, start: d.report, end: d.signOff,
+      route: (meta ? meta.name : '') + ' · ' + found.day, routeKey: found.routeKey, direction: getRouteEndpointLabel(found.routeKey) || '',
+      notes: d.estimated ? 'Times are estimated from the roster — confirm your actual report and finish times.' : '', dayType: defaultDayType(date),
+      bogey: isBogeyRoute(d.route), breaks: (d.breaks || []).map(function(b){ return { start: b.start, end: b.end, label: '' }; }), imported: 'sms' };
+  }
+  function refreshUi(){ [function(){ render(); }, function(){ updateTopbarStats(); }, function(){ renderStatsView(); }, function(){ renderBackupNote(); }, function(){ scheduleReminders(); }].forEach(function(f){ try{ f(); }catch(e){} }); }
+  function hist(h){ load(); h.at = now(); S.history.unshift(h); S.history = S.history.slice(0, 100); save(); }
+
+  /* add the duty (kind new, or changed with opts.replace / opts.keepBoth). returns {ok, duty, reason} */
+  function apply(date, duty, how, opts){
+    opts = opts || {}; var p = plan(date, duty);
+    if(p.kind === 'duplicate') return { ok: true, duplicate: true, duty: p.existing };
+    if(!p.found) return { ok: false, reason: 'notfound' };
+    if(p.kind === 'changed' && !opts.replace && !opts.keepBoth) return { ok: false, reason: 'changed', existing: p.existing };
+    var obj = build(date, p.found, duty), removed = null;
+    if(p.kind === 'changed' && opts.replace){ var old = duties.filter(function(d){ return d.date === date; }); removed = old.map(function(d){ return JSON.parse(JSON.stringify(d)); }); duties = duties.filter(function(d){ return d.date !== date; }); }
+    duties.push(obj); saveDuties(); refreshUi();
+    hist({ date: date, duty: obj.dutyNumber, how: how || 'paste', id: obj.id, removed: removed });
+    emit(); return { ok: true, duty: obj, removed: removed };
+  }
+  function undoRemoved(i){ load(); var h = S.history[i]; if(!h || !h.removed) return false; h.removed.forEach(function(d){ if(!duties.some(function(x){ return x.id === d.id; })) duties.push(d); }); saveDuties(); refreshUi(); h.removed = null; h.how += ' (restored)'; save(); emit(); return true; }
+  function prefill(date, duty){ try{ openAdd(); document.getElementById('f-date').value = date; document.getElementById('f-dutynum').value = duty; document.getElementById('f-dutynum').dispatchEvent(new Event('input')); document.getElementById('f-date').dispatchEvent(new Event('change')); }catch(e){} }
+
+  /* read a pasted message (no cloud needed) */
+  function read(text){ var r = DUTYSMS.parse(text, now()); return { parsed: r, plans: r.items.map(function(it){ return Object.assign({ confidence: r.confidence, how: it.how }, plan(it.date, it.duty)); }) }; }
+
+  /* cloud inbox */
+  function fresh(){ return items; }
+  function openItems(){ return items.filter(function(x){ return x.status === 'pending' || x.status === 'changed' || x.status === 'unparsed'; }); }
+  function pendingCount(){ load(); return S.open || 0; }
+  function setOpen(n){ load(); if(S.open !== n){ S.open = n; save(); } }
+  function refresh(force){
+    load(); if(fetching || !SYNC.state().enabled) return Promise.resolve();
+    if(!force && now() - lastFetch < 60000) return Promise.resolve();
+    fetching = true;
+    return SYNC.inboxList().then(function(r){
+      lastFetch = now(); lastErr = ''; items = (r.items || []);
+      var auto = 0, formOpenNow = false; try{ var m = document.getElementById('modalBackdrop'); formOpenNow = !!(m && m.classList.contains('open')); }catch(e){}
+      var chain = Promise.resolve();
+      openItems().forEach(function(it){
+        if(!it.date || !it.duty) return;
+        var p = plan(it.date, it.duty);
+        if(p.kind === 'duplicate'){ chain = chain.then(function(){ return SYNC.inboxDecide(it.id, 'applied', p.existing.id).then(function(){ it.status = 'applied'; }, function(){}); }); return; }   // already in your duties: tidy the inbox quietly
+        if(S.mode === 'auto' && it.status === 'pending' && it.confidence === 'high' && p.kind === 'new' && inWindow(it.date) && auto < 5 && !formOpenNow){
+          auto++;
+          chain = chain.then(function(){ var res = apply(it.date, it.duty, 'sms-auto'); if(res.ok && !res.duplicate){ it.status = 'applied'; try{ if(typeof nssToast === 'function') nssToast('Duty ' + res.duty.dutyNumber + ' on ' + niceDate(it.date) + ' added from your text message'); }catch(e){} return SYNC.inboxDecide(it.id, 'applied', res.duty.id).catch(function(){}); } });
+        }
+      });
+      return chain;
+    }).then(function(){ setOpen(openItems().length); fetching = false; emit(); }, function(e){ fetching = false; lastErr = (e && e.code) || 'error'; emit(); });
+  }
+  function decide(it, action, recId){ return SYNC.inboxDecide(it.id, action, recId).then(function(){ it.status = action; setOpen(openItems().length); emit(); }); }
+  function addFromItem(it, opts){
+    var res = apply(it.date, it.duty, 'sms-approved', opts); if(!res.ok) return Promise.resolve(res);
+    return decide(it, 'applied', res.duty.id).then(function(){ return res; }, function(){ return res; });   // the duty is already saved; a failed note to the cloud is retried on the next refresh
+  }
+  function setMode(m){ load(); S.mode = m === 'auto' ? 'auto' : 'manual'; save(); emit(); if(S.mode === 'auto') refresh(true); }
+  function init(){ load(); SYNC.onAfterSync(function(){ refresh(false); }); setTimeout(function(){ refresh(false); }, 4000); document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') refresh(false); }); }
+  return { plan: plan, apply: apply, undoRemoved: undoRemoved, prefill: prefill, read: read, refresh: refresh, items: fresh, openItems: openItems, pendingCount: pendingCount, decide: decide, addFromItem: addFromItem, setMode: setMode, mode: function(){ load(); return S.mode; }, history: function(){ load(); return S.history; }, on: function(f){ listeners.push(f); }, error: function(){ return lastErr; }, init: init, niceDate: niceDate, dutyId: dutyId, inWindow: inWindow };
+})();
+window.__nsimp = IMP;
+setTimeout(function(){ IMP.init(); }, 0);
+
+(function(){
+  if(document.documentElement.getAttribute('data-layout') !== 'dash') return;
+  /* ---- Duty import UI (Layout 3 only): Settings → Duty import ---- */
+  var IM = window.__nsimp, IU = { text: '', res: null, msg: '', busy: false, showSteps: false };
+  function IE(s){ return escapeHtml(String(s === undefined || s === null ? '' : s)); }
+  function iago(t){ if(!t) return '—'; var s = Math.round((Date.now() - t) / 1000); if(s < 60) return 'just now'; if(s < 3600) return Math.round(s / 60) + ' min ago'; if(s < 86400) return Math.round(s / 3600) + ' h ago'; return new Date(t).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }); }
+  function fmtT(t){ try{ return fmtTime(t); }catch(e){ return t; } }
+  function conf(c){ var m = { high: ['Clear', 'ok'], medium: ['Check', 'warn'], low: ['Unsure', 'warn'], none: ['Unreadable', 'bad'] }[c] || ['Check', 'warn']; return '<span class="nim-badge ' + m[1] + '">' + m[0] + '</span>'; }
+  function sumLine(p){
+    if(!p.summary) return '';
+    var s = p.summary; return '<div class="nim-sum">' + IE(fmtT(s.start)) + ' – ' + IE(fmtT(s.end)) + (s.route ? ' · ' + IE(s.route) : '') + (s.breaks.length ? ' · break ' + s.breaks.map(function(b){ return IE(fmtT(b.start)) + '–' + IE(fmtT(b.end)); }).join(', ') : ' · no break listed') + (s.estimated ? ' · <i>times estimated</i>' : '') + '</div>';
+  }
+  /* one row (inbox item or pasted result). key = 'i:<id>' or 'p:<n>' */
+  function row(key, date, duty, p, confidence, warnings, extra){
+    var h = '<div class="nim-item"><div class="nim-head"><b>Duty ' + IE(duty) + '</b> · ' + IE(IM.niceDate(date)) + ' ' + conf(confidence) + '</div>';
+    if(p.kind === 'duplicate') h += '<div class="nim-sub">✓ Already in your duties.</div><div class="nss-actions sm"><button type="button" class="nss-btn" data-nim="dismiss" data-k="' + key + '">Clear</button></div>';
+    else if(p.kind === 'new'){ h += sumLine(p) + (warnings && warnings.length ? '<div class="nim-warn">' + warnings.map(IE).join(' ') + '</div>' : '') + '<div class="nss-actions sm"><button type="button" class="nss-btn primary" data-nim="add" data-k="' + key + '">Add duty</button><button type="button" class="nss-btn" data-nim="dismiss" data-k="' + key + '">Not mine / ignore</button></div>'; }
+    else if(p.kind === 'changed'){ h += '<div class="nim-warn"><b>Different from what you have for this day:</b> Duty ' + IE(p.existing ? p.existing.dutyNumber : '?') + (p.existing ? ' (' + IE(fmtT(p.existing.start)) + '–' + IE(fmtT(p.existing.end)) + ')' : '') + '</div>' + (p.found ? sumLine(p) : '<div class="nim-sub">This duty number was not found in the timetable for that date.</div>') + '<div class="nss-actions sm">' + (p.found ? '<button type="button" class="nss-btn primary" data-nim="replace" data-k="' + key + '">Replace the old duty</button><button type="button" class="nss-btn" data-nim="both" data-k="' + key + '">Keep both</button>' : '<button type="button" class="nss-btn" data-nim="form" data-k="' + key + '">Open the form</button>') + '<button type="button" class="nss-btn" data-nim="dismiss" data-k="' + key + '">Ignore</button></div>'; }
+    else h += '<div class="nim-warn">Duty ' + IE(duty) + ' was not found in the timetable for ' + IE(IM.niceDate(date)) + ' (it may be a spare or a new roster). You can still add it by hand.</div><div class="nss-actions sm"><button type="button" class="nss-btn primary" data-nim="form" data-k="' + key + '">Open the form with these details</button><button type="button" class="nss-btn" data-nim="dismiss" data-k="' + key + '">Ignore</button></div>';
+    return h + (extra || '') + '</div>';
+  }
+  function itemFor(key){ if(key.indexOf('i:') === 0){ var id = key.slice(2); return IM.items().filter(function(x){ return x.id === id; })[0]; } if(key.indexOf('p:') === 0) return IU.res && IU.res.plans[+key.slice(2)]; }
+
+  window.__nsimportSettings = function(){
+    var sy = window.__nsync, st = sy.state(), h = '', open = IM.openItems(), mode = IM.mode();
+    var last = IM.items()[0];
+    h += nssCard('Duty import', 'When Dublin Bus texts you a duty, Night Service can read the date and duty number and fill in the route, times and breaks from the right timetable.',
+      '<div class="nsy-status"><span class="nsy-meta">Phone automation: <b>' + (!st.enabled ? 'needs Cloud sync' : (last ? 'last message ' + IE(iago(last.received_at)) : 'waiting for the first message')) + '</b></span>' + (st.enabled ? '<span class="nsy-meta">Waiting for you: <b>' + open.length + '</b></span>' : '') + '</div>'
+      + (!st.enabled ? '<p class="nss-note">Automatic import from your iPhone needs Cloud sync (Settings → Cloud sync). Pasting a message below works without it.</p>' : '<div class="nss-actions"><button type="button" class="nss-btn" data-nim="refresh">Check for new messages</button></div>')
+      + (IM.error() ? '<p class="nsy-err">Couldn\'t check the cloud just now (' + IE(IM.error()) + ').</p>' : ''));
+    h += nssCard('When a message arrives', 'You choose how much happens by itself.',
+      '<div class="nsy-opts"><label class="nsy-opt"><input type="radio" name="nimMode" value="manual" ' + (mode === 'manual' ? 'checked' : '') + ' data-nim-mode> <span><b>Ask me first (recommended)</b><small>The duty waits here with the details filled in. One tap to add it.</small></span></label>'
+      + '<label class="nsy-opt"><input type="radio" name="nimMode" value="auto" ' + (mode === 'auto' ? 'checked' : '') + ' data-nim-mode> <span><b>Add it automatically when the message is clear</b><small>Only when the date and duty number are unmistakable, the date is within the next 60 days, and it doesn\'t change a day you already have. Anything else still asks you. It is added the next time you open Night Service.</small></span></label></div>');
+    if(open.length) h += nssCard('Waiting for you (' + open.length + ')', 'Nothing changes until you tap.', open.map(function(it){
+      if(it.status === 'unparsed' || !it.date) return '<div class="nim-item"><div class="nim-head"><b>Message I couldn\'t read</b> ' + conf('none') + '</div><div class="nim-sub">“' + IE(it.text) + '”</div>' + (it.warnings.length ? '<div class="nim-warn">' + it.warnings.map(IE).join(' ') + '</div>' : '') + '<div class="nss-actions sm"><button type="button" class="nss-btn" data-nim="topaste" data-k="i:' + IE(it.id) + '">Try it in the paste box</button><button type="button" class="nss-btn" data-nim="dismiss" data-k="i:' + IE(it.id) + '">Dismiss</button></div></div>';
+      return row('i:' + it.id, it.date, it.duty, IM.plan(it.date, it.duty), it.confidence, it.warnings);
+    }).join(''), 'nsy-warn');
+    h += nssCard('Paste a message', 'Works offline. Copy the text message, paste it here, and check what was understood.',
+      '<label class="nsy-f"><span>Message text</span><textarea class="nim-ta" rows="4" data-nim-in="text" placeholder="THIS IS YOUR DUTY …">' + IE(IU.text) + '</textarea></label><div class="nss-actions"><button type="button" class="nss-btn primary" data-nim="read">Read message</button></div>'
+      + (IU.res ? (IU.res.plans.length ? IU.res.plans.map(function(p, i){ return row('p:' + i, p.date, p.duty, p, p.confidence, IU.res.parsed.warnings); }).join('') : '<p class="nsy-err">' + IE(IU.res.parsed.warnings.join(' ') || 'Nothing readable found.') + ' You can add the duty by hand with the + button.</p>') : '') + (IU.msg ? '<p class="nss-note">' + IE(IU.msg) + '</p>' : ''));
+    var hs = IM.history();
+    h += nssCard('Import history', 'The last imports on this device.', hs.length ? hs.slice(0, 15).map(function(x, i){ return '<div class="nss-row"><span><b>Duty ' + IE(x.duty) + ' · ' + IE(IM.niceDate(x.date)) + '</b><small class="nsy-sub">' + IE(({ 'sms-auto': 'Added automatically', 'sms-approved': 'Added after you approved', paste: 'Added from pasted text' })[String(x.how).split(' ')[0]] || x.how) + ' · ' + IE(iago(x.at)) + (x.removed ? ' · replaced ' + x.removed.map(function(d){ return 'duty ' + IE(d.dutyNumber); }).join(', ') : '') + '</small></span>' + (x.removed ? '<button type="button" class="nss-btn" data-nim="undo" data-k="' + i + '">Put back old duty</button>' : '') + '</div>'; }).join('') : '<p class="nss-note">Nothing imported yet.</p>');
+    h += nssCard('Set up the iPhone Shortcut', 'You already have the automation that reacts to “THIS IS YOUR DUTY”. It only needs one extra step.',
+      '<ol class="nim-steps"><li>Settings → Cloud sync → <b>Import keys</b> → <b>Create import key</b>. Copy it (shown once).</li><li>Open Shortcuts → Automation → your existing automation → add <b>Get Contents of URL</b> (POST, JSON).</li><li>URL: <code>' + IE((sy.endpoint() || 'https://YOUR-WORKER.workers.dev').replace(/\/+$/, '')) + '/v1/import</code></li><li>Header <code>Authorization</code> = <code>Bearer </code> + your import key. JSON body: <code>text</code> = the message, <code>sender</code> = its sender.</li><li>Show the reply’s <code>message</code> in your existing notification.</li></ol><p class="nss-note">Full step-by-step guide with a failure fallback: IPHONE_SHORTCUT_GUIDE.md. The key can only add messages to your inbox. It can’t read or change anything, and you can revoke it at any time.</p>');
+    return h;
+  };
+  function repaint2(){ try{ nssRender(); }catch(e){} try{ if(window.__nsyChip) window.__nsyChip(); }catch(e){} }
+  document.addEventListener('input', function(e){ var t = e.target; if(t && t.getAttribute && t.getAttribute('data-nim-in') === 'text') IU.text = t.value; });
+  document.addEventListener('change', function(e){ var t = e.target; if(t && t.matches && t.matches('[data-nim-mode]')){ IM.setMode(t.value); repaint2(); } });
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-nim]') : null; if(!el) return;
+    var a = el.getAttribute('data-nim'), k = el.getAttribute('data-k'), it = k ? itemFor(k) : null, isInbox = k && k.indexOf('i:') === 0;
+    function done(res, doneMsg){
+      if(!res.ok){ IU.msg = res.reason === 'notfound' ? 'That duty number isn\'t in the timetable for that date.' : 'Couldn\'t add it.'; repaint2(); return; }
+      try{ nssToast(doneMsg || 'Duty added'); }catch(x){}
+      if(!isInbox && IU.res){ IU.res.plans[+k.slice(2)].kind = 'duplicate'; IU.res.plans[+k.slice(2)].existing = res.duty; }
+      repaint2();
+    }
+    if(a === 'refresh'){ IM.refresh(true).then(repaint2); return; }
+    if(a === 'read'){ IU.res = IU.text.trim() ? IM.read(IU.text) : null; IU.msg = IU.text.trim() ? '' : 'Paste the message first.'; repaint2(); return; }
+    if(a === 'topaste' && it){ IU.text = it.text || ''; IU.res = null; IU.msg = 'The stored copy hides names and long numbers. Paste the original message from Messages for the best result.'; repaint2(); return; }
+    if(a === 'undo'){ if(IM.undoRemoved(+k)){ try{ nssToast('Old duty put back'); }catch(x){} } repaint2(); return; }
+    if(!it) return;
+    var date = it.date, duty = it.duty;
+    if(a === 'dismiss'){ if(isInbox) IM.decide(it, 'dismissed').then(repaint2, repaint2); else { IU.res.plans.splice(+k.slice(2), 1); repaint2(); } return; }
+    if(a === 'form'){ var pr = function(){ IM.prefill(date, duty); }; if(isInbox) IM.decide(it, 'dismissed').then(function(){ repaint2(); pr(); }, pr); else pr(); return; }
+    var opts = a === 'replace' ? { replace: true } : a === 'both' ? { keepBoth: true } : {};
+    if(isInbox) IM.addFromItem(it, opts).then(function(res){ done(res); });
+    else done(IM.apply(date, duty, 'paste', opts));
+  });
+  IM.on(function(){ try{ if(window.__nsyChip) window.__nsyChip(); var h = document.getElementById('nsSettings'); if(h && h.offsetParent !== null && !document.querySelector('.nss-ov') && window.__nssCat === 'import' && !(document.activeElement && document.activeElement.matches && document.activeElement.matches('textarea'))) nssRender(); }catch(e){} });
 
 })();
   window.__rv = { pick: rvPick, days: rvDays, versions: rvVersions, find: findDutyByNumber, detail: detailForDuty, note: rvDetailNote };
